@@ -43,6 +43,25 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 .event-image span{position:absolute;left:8px;bottom:8px;background:#080a09d9;color:#f3f5f2;border:1px solid #ffffff24;border-radius:999px;padding:5px 8px;font-size:.61rem;font-weight:700;letter-spacing:.03em}
 @media(max-width:560px){.event-card{grid-template-columns:66px minmax(0,1fr)}.event-image{grid-column:1/-1;min-height:0;aspect-ratio:16/8}.event-image img{min-height:0}.event-date{grid-column:1;grid-row:2}.event-info{grid-column:2;grid-row:2}}
 
+
+.legal-links{display:flex;justify-content:center;gap:10px 18px;flex-wrap:wrap;margin:16px auto 0;max-width:850px}
+.legal-links button{border:0;background:none;color:#b7ff00;text-decoration:underline;text-underline-offset:3px;font-size:.78rem;cursor:pointer;padding:4px}
+.legal-overlay{position:fixed;inset:0;background:#000d;z-index:60;display:none;place-items:center;padding:18px}
+.legal-overlay.open{display:grid}
+.legal-dialog{width:min(760px,100%);max-height:min(82vh,820px);overflow:auto;background:#191e1a;border:1px solid #3a4439;border-radius:20px;padding:clamp(20px,4vw,34px);position:relative}
+.legal-dialog h2{font-size:1.65rem;margin:6px 38px 16px 0}.legal-dialog h3{font-size:1rem;margin:22px 0 8px;color:#b7ff00}
+.legal-dialog p,.legal-dialog li{color:#c4cbc3;line-height:1.65;font-size:.91rem}.legal-dialog ul{padding-left:20px}
+.legal-dialog .legal-note{border-left:3px solid #b7ff00;padding:10px 14px;background:#080a09;border-radius:0 10px 10px 0}
+.legal-close{position:absolute;right:18px;top:14px;border:0;background:none;color:#f3f5f2;font-size:1.7rem;cursor:pointer}
+.cookie-banner{position:fixed;z-index:50;left:16px;right:16px;bottom:94px;max-width:760px;margin:auto;background:#191e1a;border:1px solid #485044;border-radius:16px;padding:18px;box-shadow:0 12px 50px #0009;display:none}
+.cookie-banner.show{display:block}.cookie-banner p{color:#c4cbc3;font-size:.86rem;line-height:1.55;margin:6px 0 14px}
+.cookie-actions{display:flex;gap:9px;flex-wrap:wrap}.cookie-actions button,.cookie-option button{border-radius:999px;padding:9px 15px;font-weight:750;cursor:pointer;border:1px solid #65705f;background:transparent;color:#f3f5f2}
+.cookie-actions .accept{background:#b7ff00;color:#080a09;border-color:#b7ff00}
+.cookie-option{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #303730}
+.cookie-option strong{display:block;color:#f3f5f2;font-size:.9rem}.cookie-option small{display:block;color:#a3aaa2;line-height:1.4;margin-top:3px}
+.cookie-option input{accent-color:#b7ff00;width:18px;height:18px}
+@media(max-width:560px){.cookie-banner{left:10px;right:10px;bottom:88px}.legal-links{gap:6px 12px}}
+
 </style>
 </head>
 <body>
@@ -105,7 +124,16 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 <section class="page" id="page-explorar"><div class="eyebrow">Encontre seu próximo movimento</div><h1>Explorar</h1><p>Descubra possibilidades por modalidade, grupos, locais e iniciativas esportivas. Começamos por Uberaba, com planos de ampliar a comunidade.</p><div class="cards" style="margin-top:28px"><article class="card"><div class="card-icon">01</div><h3>Corrida</h3><p>Treinos, provas e grupos de corrida.</p></article><article class="card"><div class="card-icon">02</div><h3>Caminhada</h3><p>Encontros e caminhos para começar no seu ritmo.</p></article><article class="card"><div class="card-icon">03</div><h3>Ciclismo</h3><p>Pedal recreativo, MTB e estrada.</p></article></div></section>
 <section class="page" id="page-perfil"><div class="eyebrow">Seu espaço no ÁVORA</div><h1>Perfil</h1><p>Em uma próxima etapa, seu perfil vai reunir suas modalidades favoritas, interesses e participação na comunidade.</p><div class="empty-panel"><div class="eyebrow">Perfil em desenvolvimento</div><h2>Em breve você poderá fazer parte.</h2><p>O cadastro e o acesso pessoal ainda não estão conectados a um sistema de contas nesta versão inicial.</p><button class="pill" onclick="openModal()">Quero saber do lançamento</button></div></section>
 </main>
-<footer>ÁVORA · Comunidade em Movimento · Começando por Uberaba-MG</footer>
+<footer>
+  <div>ÁVORA · Comunidade em Movimento · Começando por Uberaba-MG</div>
+  <div class="legal-links">
+    <button type="button" data-legal="terms">Termos de Uso</button>
+    <button type="button" data-legal="privacy">Privacidade e LGPD</button>
+    <button type="button" data-legal="cookies">Política de Cookies</button>
+    <button type="button" data-legal="image">Uso de Imagem e Conteúdo</button>
+    <button type="button" id="openCookieSettings">Configurar cookies</button>
+  </div>
+</footer>
 <nav class="bottom-nav" aria-label="Navegação principal"><div class="nav-inner">
 <button class="nav-item active" data-page="inicio" aria-current="page"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></button>
 <button class="nav-item" data-page="eventos"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Eventos</span></button>
@@ -114,6 +142,24 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 <button class="nav-item" data-page="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Perfil</span></button>
 </div></nav>
 <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><button class="close" id="closeModal" aria-label="Fechar">×</button><div class="eyebrow">Faça parte desde o começo</div><h2 id="modalTitle">O ÁVORA está nascendo.</h2><p>O cadastro ainda não está disponível. Estamos preparando a primeira versão e queremos reunir pessoas interessadas em corrida, caminhada e ciclismo para construir essa comunidade junto.</p><button class="pill" id="modalOk">Entendi</button></div></div>
+
+<div class="legal-overlay" id="legalOverlay" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+ <article class="legal-dialog"><button class="legal-close" id="closeLegal" aria-label="Fechar">×</button><div class="eyebrow">Transparência e confiança</div><div id="legalBody"></div></article>
+</div>
+<div class="legal-overlay" id="cookieSettings" role="dialog" aria-modal="true" aria-labelledby="cookieSettingsTitle">
+ <article class="legal-dialog"><button class="legal-close" id="closeCookieSettings" aria-label="Fechar">×</button><div class="eyebrow">Suas preferências</div><h2 id="cookieSettingsTitle">Configurações de cookies</h2>
+ <p>Os cookies/armazenamentos estritamente necessários permitem guardar preferências essenciais. Nesta versão, o ÁVORA não instala cookies de publicidade nem ferramentas próprias de analytics.</p>
+ <div class="cookie-option"><div><strong>Necessários</strong><small>Preferência de consentimento e funcionamento básico. Não podem ser desativados neste painel.</small></div><span>Ativos</span></div>
+ <div class="cookie-option"><div><strong>Estatística e desempenho</strong><small>Atualmente não utilizados pelo ÁVORA.</small></div><input type="checkbox" id="cookieAnalytics" disabled></div>
+ <div class="cookie-option"><div><strong>Publicidade e personalização</strong><small>Atualmente não utilizados pelo ÁVORA.</small></div><input type="checkbox" id="cookieAds" disabled></div>
+ <div class="cookie-actions" style="margin-top:18px"><button class="accept" id="saveCookieSettings">Salvar preferências</button><button id="rejectCookies">Rejeitar não essenciais</button></div>
+ </article>
+</div>
+<div class="cookie-banner" id="cookieBanner" role="region" aria-label="Aviso de cookies">
+ <strong>Suas escolhas importam.</strong>
+ <p>Usamos armazenamento necessário para lembrar suas preferências. Não usamos cookies de publicidade ou analytics próprios nesta versão. Você pode consultar a Política de Cookies e alterar sua escolha quando quiser.</p>
+ <div class="cookie-actions"><button class="accept" id="acceptCookies">Aceitar</button><button id="rejectBannerCookies">Rejeitar não essenciais</button><button id="customizeCookies">Configurar</button></div>
+</div>
 <script>
 function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const page=document.getElementById('page-'+name);if(page)page.classList.add('active');document.querySelectorAll('.nav-item').forEach(b=>{const active=b.dataset.page===name;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
@@ -121,5 +167,59 @@ function openModal(){document.getElementById('modal').classList.add('open')}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
 document.getElementById('createAccount').addEventListener('click',openModal);document.getElementById('closeModal').addEventListener('click',closeModal);document.getElementById('modalOk').addEventListener('click',closeModal);document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 window.addEventListener('load',()=>setTimeout(()=>document.getElementById('splash').classList.add('hide'),1900));
+
+const legalTexts = {
+ terms: `<h2 id="legalTitle">Termos de Uso</h2>
+ <p><strong>Última atualização: 2 de dezembro de 2026.</strong></p>
+ <p>O ÁVORA é um projeto em desenvolvimento que reúne e apresenta informações sobre corrida, caminhada, ciclismo, grupos e eventos, inicialmente em Uberaba-MG. Nesta versão, o conteúdo é informativo; não há cadastro de usuário, publicação de conteúdo pelo público, inscrição em eventos ou intermediação de pagamentos pelo ÁVORA.</p>
+ <h3>1. Uso do site</h3><p>Ao navegar, você concorda em utilizar o site de forma lícita, respeitosa e sem tentar comprometer sua segurança ou funcionamento. Não é permitido copiar, explorar ou distribuir materiais protegidos sem autorização.</p>
+ <h3>2. Eventos e links externos</h3><p>As informações de eventos são divulgadas para facilitar a descoberta. Datas, preços, locais, regras, inscrições, cancelamentos e realização são de responsabilidade dos respectivos organizadores. Confirme sempre os dados nos canais oficiais. Links externos seguem termos e políticas próprios. A divulgação não significa patrocínio, parceria ou endosso do ÁVORA.</p>
+ <h3>3. Conteúdo e propriedade intelectual</h3><p>Nome, identidade visual, textos e elementos próprios do ÁVORA não podem ser reproduzidos para fins comerciais sem autorização. Marcas, imagens e materiais de terceiros pertencem aos seus titulares.</p>
+ <h3>4. Disponibilidade e responsabilidade</h3><p>O projeto pode ser atualizado, suspenso ou alterado. Empregamos esforços razoáveis para manter informações corretas, mas não garantimos disponibilidade ininterrupta nem assumimos responsabilidade por serviços, inscrições ou eventos operados por terceiros, sem prejuízo dos direitos assegurados pela legislação.</p>
+ <h3>5. Contato e alterações</h3><p>Estes termos poderão ser atualizados quando novas funcionalidades forem lançadas. Antes de habilitar cadastro, mensagens ou envio de conteúdo, o ÁVORA deverá publicar os canais de contato e regras específicas aplicáveis.</p>`,
+ privacy: `<h2 id="legalTitle">Política de Privacidade e LGPD</h2>
+ <p><strong>Última atualização: 2 de dezembro de 2026.</strong></p>
+ <p>Esta política explica, de forma transparente, o tratamento de dados relacionado à versão atual do site ÁVORA, observando a Lei nº 13.709/2018 (Lei Geral de Proteção de Dados — LGPD).</p>
+ <h3>1. Quem é o controlador</h3><p>O controlador é a pessoa ou entidade responsável pelas decisões sobre o tratamento de dados do ÁVORA. <strong>Identificação e canal de contato do controlador ainda precisam ser preenchidos antes da abertura de cadastros ou coleta direta de dados pessoais.</strong> Não envie dados pessoais sensíveis por meio deste site.</p>
+ <h3>2. Dados tratados nesta versão</h3><p>O site não oferece cadastro, perfil autenticado, formulário de contato, comentários ou publicação de conteúdo nesta versão. A preferência de cookies pode ser guardada localmente no navegador. O provedor de hospedagem e a infraestrutura técnica podem tratar dados técnicos de conexão e registros de acesso, como endereço IP, data/hora, navegador e informações de segurança, conforme suas próprias condições e obrigações legais.</p>
+ <h3>3. Finalidades e bases legais</h3><p>Dados técnicos podem ser tratados para disponibilizar o site, garantir segurança, prevenir abusos e cumprir obrigações legais, conforme a base legal aplicável em cada situação (por exemplo, legítimo interesse devidamente avaliado, execução de serviço ou cumprimento de obrigação legal). Preferências locais são usadas para lembrar sua escolha.</p>
+ <h3>4. Compartilhamento e links externos</h3><p>Não comercializamos dados pessoais. Dados técnicos podem ser tratados por fornecedores de hospedagem e infraestrutura necessários ao funcionamento. Ao acessar links de organizadores ou outros sites, você passa a estar sujeito às políticas desses terceiros.</p>
+ <h3>5. Retenção e segurança</h3><p>Os dados são mantidos pelo período necessário às finalidades informadas ou exigido por lei. Adotamos medidas técnicas razoáveis, mas nenhum serviço conectado à internet é totalmente livre de riscos.</p>
+ <h3>6. Seus direitos</h3><p>Nos termos da LGPD, você pode solicitar confirmação de tratamento, acesso, correção, anonimização, bloqueio, eliminação quando cabível, informação sobre compartilhamento, revogação de consentimento e demais direitos previstos em lei. Um canal de atendimento do controlador deverá ser divulgado antes de recebermos solicitações por meio do site.</p>
+ <h3>7. Crianças e adolescentes</h3><p>O ÁVORA não solicita dados de crianças nesta versão. Qualquer funcionalidade futura destinada a crianças ou adolescentes deverá observar as exigências legais específicas e o melhor interesse da criança e do adolescente.</p>
+ <p class="legal-note">Importante: esta política descreve a versão atual do site. Antes de ativar contas, formulários, comunidade, analytics ou uploads, ela deverá ser revisada para refletir exatamente os dados, fornecedores, finalidades, prazos e canais de atendimento efetivamente utilizados.</p>`,
+ cookies: `<h2 id="legalTitle">Política de Cookies</h2>
+ <p><strong>Última atualização: 2 de dezembro de 2026.</strong></p>
+ <p>Cookies são pequenos arquivos armazenados pelo navegador. Tecnologias semelhantes, como localStorage, também podem guardar preferências no dispositivo.</p>
+ <h3>1. O que usamos agora</h3><p>Nesta versão do ÁVORA, não configuramos ferramentas próprias de publicidade ou analytics. O aviso de cookies guarda a escolha do visitante no armazenamento local do navegador (localStorage), para não exibir o aviso repetidamente. A infraestrutura de hospedagem pode utilizar recursos técnicos próprios, sujeitos às políticas do fornecedor.</p>
+ <h3>2. Categorias</h3><ul><li><strong>Necessários:</strong> lembram a preferência de consentimento e apoiam funções básicas.</li><li><strong>Estatística:</strong> não ativada nesta versão.</li><li><strong>Publicidade/personalização:</strong> não ativada nesta versão.</li></ul>
+ <h3>3. Controle</h3><p>Você pode rejeitar usos não essenciais e reabrir as configurações pelo link “Configurar cookies” no rodapé. Também pode apagar dados do site nas configurações do navegador. Bloquear armazenamento necessário pode impedir que a sua escolha seja lembrada.</p>
+ <h3>4. Mudanças</h3><p>Se ferramentas de análise, publicidade ou integração forem adicionadas no futuro, esta política e o mecanismo de consentimento deverão ser atualizados antes de sua ativação, quando exigido pela legislação.</p>`,
+ image: `<h2 id="legalTitle">Autorização de Uso de Imagem, Voz e Conteúdo</h2>
+ <p><strong>Orientação para futuras publicações do ÁVORA.</strong></p>
+ <p>O ÁVORA pretende dar visibilidade a histórias, experiências e conquistas de pessoas e grupos ligados à corrida, caminhada e ciclismo. O envio de uma foto, vídeo, depoimento ou história não significa, por si só, autorização automática para publicação.</p>
+ <h3>1. Autorização específica</h3><p>Antes de publicar imagem, voz, nome, depoimento ou conteúdo identificável enviado por uma pessoa, o ÁVORA deverá solicitar autorização prévia, livre, informada e destacada, indicando o material, a finalidade, os canais de divulgação e o prazo ou condições de uso.</p>
+ <h3>2. Uso e limites</h3><p>A autorização deverá especificar se permite edição, cortes, legendas, adaptação de formato, divulgação no site e redes sociais do ÁVORA e eventual uso em materiais promocionais. Não se presume autorização para usos diferentes daqueles informados.</p>
+ <h3>3. Gratuidade e revogação</h3><p>Salvo acordo escrito em sentido diverso, a autorização será gratuita e não exclusiva. A pessoa poderá solicitar a revogação para usos futuros por meio do canal de contato do controlador, respeitados os limites legais e a impossibilidade técnica de recolher materiais já compartilhados por terceiros.</p>
+ <h3>4. Menores de idade</h3><p>Imagem, voz ou dados de crianças e adolescentes somente poderão ser utilizados após procedimento específico, autorização do responsável legal quando exigida e avaliação do melhor interesse do menor. O ÁVORA não deve publicar imagens identificáveis de menores sem essas cautelas.</p>
+ <h3>5. Materiais de terceiros</h3><p>Quem enviar material deverá ter os direitos ou as autorizações necessárias de todas as pessoas identificáveis e do titular dos direitos autorais. Dar crédito não substitui autorização.</p>
+ <p class="legal-note">Esta página é uma política informativa, não um formulário de autorização. Quando o envio de fotos e depoimentos for habilitado, será criado um consentimento separado, opcional e específico, com identificação do responsável e possibilidade de guardar prova da autorização.</p>`
+};
+document.querySelectorAll('[data-legal]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('legalBody').innerHTML=legalTexts[b.dataset.legal];document.getElementById('legalOverlay').classList.add('open')}));
+function closeLegal(){document.getElementById('legalOverlay').classList.remove('open')}
+document.getElementById('closeLegal').addEventListener('click',closeLegal);
+document.getElementById('legalOverlay').addEventListener('click',e=>{if(e.target.id==='legalOverlay')closeLegal()});
+const COOKIE_KEY='avora_cookie_choice_v1';
+function readCookieChoice(){try{return localStorage.getItem(COOKIE_KEY)}catch(e){return null}}
+function saveCookieChoice(value){try{localStorage.setItem(COOKIE_KEY,JSON.stringify({necessary:true,analytics:false,ads:false,choice:value,savedAt:new Date().toISOString()}))}catch(e){}document.getElementById('cookieBanner').classList.remove('show');document.getElementById('cookieSettings').classList.remove('open')}
+if(!readCookieChoice())document.getElementById('cookieBanner').classList.add('show');
+document.getElementById('acceptCookies').addEventListener('click',()=>saveCookieChoice('accepted'));
+document.getElementById('rejectBannerCookies').addEventListener('click',()=>saveCookieChoice('rejected'));
+document.getElementById('openCookieSettings').addEventListener('click',()=>document.getElementById('cookieSettings').classList.add('open'));
+document.getElementById('customizeCookies').addEventListener('click',()=>document.getElementById('cookieSettings').classList.add('open'));
+document.getElementById('closeCookieSettings').addEventListener('click',()=>document.getElementById('cookieSettings').classList.remove('open'));
+document.getElementById('saveCookieSettings').addEventListener('click',()=>saveCookieChoice('custom'));
+document.getElementById('rejectCookies').addEventListener('click',()=>saveCookieChoice('rejected'));
+
 </script>
 </body></html>
