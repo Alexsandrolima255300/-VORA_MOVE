@@ -322,6 +322,11 @@ button,.event-link,.text-link,.legal-links button,.entry-legal-bar button{touch-
 <div class="auth-tabs"><button type="button" class="auth-tab active" data-auth-tab="signup">Criar conta</button><button type="button" class="auth-tab" data-auth-tab="signin">Entrar</button></div>
 <div id="authSignup" class="auth-panel"><form class="auth-form" id="signupForm"><label>Nome<input id="signupName" type="text" autocomplete="name" maxlength="80" placeholder="Como podemos te chamar?" required></label><label>E-mail<input id="signupEmail" type="email" autocomplete="email" placeholder="seu@email.com" required></label><label>Senha<input id="signupPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo de 8 caracteres" required></label><label>Confirmar senha<input id="signupConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="Digite a senha novamente" required></label><button class="pill auth-submit" type="submit">Criar minha conta</button></form></div>
 <div id="authSignin" class="auth-panel" hidden><form class="auth-form" id="signinForm"><label>E-mail<input id="signinEmail" type="email" autocomplete="email" placeholder="seu@email.com" required></label><label>Senha<input id="signinPassword" type="password" autocomplete="current-password" placeholder="Sua senha" required></label><button class="pill auth-submit" type="submit">Entrar</button></form><div class="auth-links"><button type="button" class="auth-link" id="showForgot">Esqueci minha senha</button></div></div>
+<form class="auth-form" id="forgotPasswordForm" hidden>
+ <label>E-mail da sua conta<input id="forgotEmail" type="email" autocomplete="email" placeholder="seu@email.com" required></label>
+ <p class="field-help">Enviaremos um link seguro para você criar uma nova senha.</p>
+ <button class="pill auth-submit" type="submit">Enviar link de recuperação</button>
+</form>
 <div class="auth-divider">ou continue com</div><button type="button" class="auth-google" id="googleSignIn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.95 46.98 31.78 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.44-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 43.62 14.62 48 24 48z"/></svg>Entrar com Google</button>
 <div id="authMessage" class="auth-message" role="status" aria-live="polite"></div>
 <div class="auth-links"><button type="button" class="auth-link" id="backToSignIn" hidden>Voltar para entrar</button><button type="button" class="auth-link" id="closeAuth">Agora não</button></div>
@@ -377,6 +382,17 @@ async function ensureProfile(user){
 async function refreshAuthUi(){
  const {data:{session},error}=await avoraSupabase.auth.getSession();
  if(error)throw error;
+ const recoveryActive=!document.getElementById('resetPasswordForm').hidden;
+ if(recoveryActive){
+  document.querySelector('.auth-tabs').hidden=true;
+  document.getElementById('authSignup').hidden=true;
+  document.getElementById('authSignin').hidden=true;
+  document.getElementById('forgotPasswordForm').hidden=true;
+  document.querySelector('.auth-divider').hidden=true;
+  document.getElementById('googleSignIn').hidden=true;
+  document.getElementById('signedInPanel').hidden=true;
+  return;
+ }
  const signed=!!session;
  document.querySelector('.auth-tabs').hidden=signed;
  document.getElementById('authSignup').hidden=signed||!document.querySelector('[data-auth-tab="signup"]').classList.contains('active');
@@ -398,10 +414,9 @@ async function refreshAuthUi(){
 }
 avoraSupabase.auth.onAuthStateChange((event,session)=>{
  if(event==='PASSWORD_RECOVERY'){
-  document.getElementById('authSignup').hidden=true;document.getElementById('authSignin').hidden=true;
-  document.querySelector('.auth-tabs').hidden=true;document.querySelector('.auth-divider').hidden=true;
-  document.getElementById('googleSignIn').hidden=true;document.getElementById('resetPasswordForm').hidden=false;
-  setAuthMessage('Defina uma nova senha para sua conta.');
+  document.getElementById('modal').classList.add('open');
+  showRecoveryPanel();
+  setAuthMessage('Link validado. Defina e confirme sua nova senha.');
  }
  if(session){
   document.getElementById('createAccount').textContent='Minha conta';
@@ -435,19 +450,67 @@ document.getElementById('googleSignIn').addEventListener('click',async()=>{
  const {error}=await avoraSupabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin}});
  if(error)setAuthMessage(error.message,true);
 });
-document.getElementById('showForgot').addEventListener('click',async()=>{
+document.getElementById('showForgot').addEventListener('click',()=>{
  const email=document.getElementById('signinEmail').value.trim();
- if(!email)return setAuthMessage('Digite seu e-mail no campo acima para receber o link de recuperação.',true);
- const {error}=await avoraSupabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
- if(error)return setAuthMessage(error.message,true);
- setAuthMessage('Se o e-mail estiver cadastrado, enviaremos um link para redefinir sua senha.');
+ document.getElementById('forgotEmail').value=email;
+ showForgotPanel();
 });
-document.getElementById('resetPasswordForm').addEventListener('submit',async e=>{e.preventDefault();const p=document.getElementById('newPassword').value,q=document.getElementById('newPasswordConfirm').value;if(p.length<8)return setAuthMessage('A senha precisa ter pelo menos 8 caracteres.',true);if(p!==q)return setAuthMessage('As senhas não conferem.',true);const {error}=await avoraSupabase.auth.updateUser({password:p});if(error)return setAuthMessage(error.message,true);document.getElementById('resetPasswordForm').hidden=true;document.querySelector('.auth-tabs').hidden=false;showAuthPanel('signin');setAuthMessage('Senha alterada. Entre com sua nova senha.');});
+document.getElementById('forgotPasswordForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const email=document.getElementById('forgotEmail').value.trim();
+ const button=event.submitter;
+ button.disabled=true;button.textContent='Enviando...';
+ const {error}=await avoraSupabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
+ button.disabled=false;button.textContent='Enviar link de recuperação';
+ if(error){
+  const message=/rate limit|too many requests/i.test(error.message||'')
+   ?'Você solicitou muitos links em pouco tempo. Aguarde alguns minutos e tente novamente.'
+   :'Não foi possível enviar o link agora. Confira o e-mail e tente novamente.';
+  return setAuthMessage(message,true);
+ }
+ setAuthMessage('Se esse e-mail estiver cadastrado, enviaremos um link para redefinir sua senha. Confira também a caixa de spam.');
+});
+document.getElementById('resetPasswordForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const password=document.getElementById('newPassword').value;
+ const confirmation=document.getElementById('newPasswordConfirm').value;
+ const button=event.submitter;
+ if(password.length<8)return setAuthMessage('A nova senha precisa ter pelo menos 8 caracteres.',true);
+ if(password!==confirmation)return setAuthMessage('As senhas não conferem. Digite novamente.',true);
+ button.disabled=true;button.textContent='Salvando...';
+ const {error}=await avoraSupabase.auth.updateUser({password});
+ button.disabled=false;button.textContent='Salvar nova senha';
+ if(error){
+  const message=/session|expired|invalid|token/i.test(error.message||'')
+   ?'Este link é inválido ou expirou. Solicite um novo link de recuperação.'
+   :'Não foi possível alterar a senha. Solicite um novo link e tente novamente.';
+  return setAuthMessage(message,true);
+ }
+ document.getElementById('resetPasswordForm').hidden=true;
+ document.getElementById('newPassword').value='';
+ document.getElementById('newPasswordConfirm').value='';
+ await refreshAuthUi();
+ setAuthMessage('Senha atualizada com sucesso. Sua conta continua conectada.');
+});
 document.getElementById('signOutButton').addEventListener('click',async()=>{
  const {error}=await avoraSupabase.auth.signOut();if(error)return setAuthMessage(error.message,true);
  setAuthMessage('Você saiu da sua conta.');showAuthPanel('signin');await refreshAuthUi();
 });
 document.getElementById('createAccount').addEventListener('click',refreshAuthUi);
+// Trata retornos de links inválidos/expirados sem deixar o erro preso na URL.
+(()=>{
+ const params=new URLSearchParams(window.location.search);
+ const hashParams=new URLSearchParams(window.location.hash.replace(/^#/,''));
+ const code=params.get('error_code')||hashParams.get('error_code')||'';
+ const description=(params.get('error_description')||hashParams.get('error_description')||'').toLowerCase();
+ const isExpired=code==='otp_expired'||code==='access_denied'||/expired|invalid|token has expired/i.test(description);
+ if(isExpired){
+  document.getElementById('modal').classList.add('open');
+  showAuthPanel('signin');
+  setAuthMessage('Este link de recuperação é inválido ou expirou. Solicite um novo link para continuar.',true);
+  window.history.replaceState({},document.title,window.location.pathname);
+ }
+})();
 refreshAuthUi();
 </script>
 
@@ -457,7 +520,48 @@ document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=
 function openModal(){document.getElementById('modal').classList.add('open');showAuthPanel('signup');refreshAuthUi()}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
 document.getElementById('createAccount').addEventListener('click',openModal);document.getElementById('closeModal').addEventListener('click',closeModal);document.getElementById('closeAuth').addEventListener('click',closeModal);document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
-function showAuthPanel(mode){document.querySelectorAll('[data-auth-tab]').forEach(b=>b.classList.toggle('active',b.dataset.authTab===mode));document.getElementById('authSignup').hidden=mode!=='signup';document.getElementById('authSignin').hidden=mode!=='signin';document.getElementById('authIntro').textContent=mode==='signup'?'Crie sua conta para começar a fazer parte da comunidade.':'Acesse sua conta para continuar no ÁVORA';document.getElementById('backToSignIn').hidden=true;setAuthMessage('')}
+function showAuthPanel(mode){
+ document.querySelectorAll('[data-auth-tab]').forEach(button=>button.classList.toggle('active',button.dataset.authTab===mode));
+ document.getElementById('authSignup').hidden=mode!=='signup';
+ document.getElementById('authSignin').hidden=mode!=='signin';
+ document.getElementById('forgotPasswordForm').hidden=true;
+ document.getElementById('resetPasswordForm').hidden=true;
+ document.querySelector('.auth-tabs').hidden=false;
+ document.querySelector('.auth-divider').hidden=false;
+ document.getElementById('googleSignIn').hidden=false;
+ document.getElementById('signedInPanel').hidden=true;
+ document.getElementById('backToSignIn').hidden=true;
+ document.getElementById('authIntro').textContent=mode==='signup'?'Crie sua conta para começar a fazer parte da comunidade.':'Acesse sua conta para continuar no ÁVORA';
+ setAuthMessage('');
+}
+function showForgotPanel(){
+ document.getElementById('authSignup').hidden=true;
+ document.getElementById('authSignin').hidden=true;
+ document.getElementById('forgotPasswordForm').hidden=false;
+ document.getElementById('resetPasswordForm').hidden=true;
+ document.querySelector('.auth-tabs').hidden=true;
+ document.querySelector('.auth-divider').hidden=true;
+ document.getElementById('googleSignIn').hidden=true;
+ document.getElementById('signedInPanel').hidden=true;
+ document.getElementById('backToSignIn').hidden=false;
+ document.getElementById('authIntro').textContent='Informe o e-mail associado à sua conta.';
+ setAuthMessage('');
+ document.getElementById('forgotEmail').focus();
+}
+function showRecoveryPanel(){
+ document.getElementById('authSignup').hidden=true;
+ document.getElementById('authSignin').hidden=true;
+ document.getElementById('forgotPasswordForm').hidden=true;
+ document.getElementById('resetPasswordForm').hidden=false;
+ document.querySelector('.auth-tabs').hidden=true;
+ document.querySelector('.auth-divider').hidden=true;
+ document.getElementById('googleSignIn').hidden=true;
+ document.getElementById('signedInPanel').hidden=true;
+ document.getElementById('backToSignIn').hidden=true;
+ document.getElementById('authIntro').textContent='Crie uma nova senha para recuperar o acesso à sua conta.';
+ document.getElementById('newPassword').focus();
+}
+document.getElementById('backToSignIn').addEventListener('click',()=>showAuthPanel('signin'));
 document.querySelectorAll('[data-auth-tab]').forEach(b=>b.addEventListener('click',()=>showAuthPanel(b.dataset.authTab)));
 function setAuthMessage(message,isError=false){const el=document.getElementById('authMessage');el.textContent=message;el.style.color=isError?'#ff9b8f':'var(--green)'}
 
