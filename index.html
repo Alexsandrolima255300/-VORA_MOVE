@@ -503,7 +503,7 @@ document.getElementById('createAccount').addEventListener('click',refreshAuthUi)
  const hashParams=new URLSearchParams(window.location.hash.replace(/^#/,''));
  const code=params.get('error_code')||hashParams.get('error_code')||'';
  const description=(params.get('error_description')||hashParams.get('error_description')||'').toLowerCase();
- const isExpired=code==='otp_expired'||code==='access_denied'||/expired|invalid|token has expired/i.test(description);
+ const isExpired=code==='otp_expired'||/expired|invalid|token has expired/i.test(description);
  if(isExpired){
   document.getElementById('modal').classList.add('open');
   showAuthPanel('signin');
