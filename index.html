@@ -215,7 +215,7 @@ let entryTermsActive=false;
 function showEntryTerms(){
   entryTermsActive=true;
   const body=document.getElementById('legalBody');
-  body.innerHTML=legalTexts.terms+`<div class="cookie-actions" style="margin-top:22px"><button type="button" class="pill" id="agreeEntryTerms">Li e concordo com os Termos de Uso</button></div><p style="font-size:.78rem;color:#a3aaa2;margin-top:12px">Os termos serão apresentados novamente sempre que você entrar no site.</p>`;
+  body.innerHTML=legalTexts.terms+legalTexts.privacy+legalTexts.cookies+legalTexts.image+`<div class="cookie-actions" style="margin-top:22px"><button type="button" class="pill" id="agreeEntryTerms">Li e concordo com os termos e políticas</button></div><p style="font-size:.78rem;color:#a3aaa2;margin-top:12px">Os documentos serão apresentados novamente sempre que você entrar no site.</p>`;
   document.getElementById('closeLegal').style.display='none';
   document.getElementById('legalOverlay').classList.add('open');
   document.getElementById('agreeEntryTerms').addEventListener('click',finishEntryTerms);
