@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="ÁVORA">
 <meta property="og:title" content="ÁVORA — Comunidade em Movimento">
 <meta property="og:description" content="Conecte-se por meio da corrida, caminhada e ciclismo. Descubra eventos e grupos em Uberaba e região.">
-<meta property="og:url" content="https://avora-azure-six.vercel.app/">
+<meta property="og:url" content="https://avora-azure-six.vercel.app/">\n<meta property="og:image" content="https://raw.githubusercontent.com/Alexsandrolima255300/-VORA_MOVE/3fc9de670abcda0c97adc48a9bd029e6e09141bc/IMG_20261202_092256.png">
 <meta name="twitter:card" content="summary_large_image">
 <title>ÁVORA — Corrida, Caminhada e Ciclismo em Uberaba</title>
 <style>
@@ -159,7 +159,17 @@ button,.event-link,.text-link,.legal-links button,.entry-legal-bar button{touch-
 @media(max-width:560px){.form-row{display:grid;grid-template-columns:1fr}.form-row .pill{width:100%}.comment-form{display:grid}.comment-form button{min-height:42px}.account-panel{align-items:flex-start;flex-direction:column}.profile-summary{align-items:flex-start}.profile-stats{gap:8px}}
 
 </style>
-</head>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebSite",
+ "name":"ÁVORA",
+ "url":"https://avora-azure-six.vercel.app/",
+ "description":"Comunidade para conectar pessoas por meio da corrida, caminhada e ciclismo em Uberaba e região.",
+ "inLanguage":"pt-BR",
+ "areaServed":{"@type":"City","name":"Uberaba","address":{"@type":"PostalAddress","addressRegion":"MG","addressCountry":"BR"}}
+}
+</script>\n</head>
 <body>
 <div class="splash" id="splash" aria-label="Carregando ÁVORA"><img class="splash-name" src="https://raw.githubusercontent.com/Alexsandrolima255300/-VORA_MOVE/3fc9de670abcda0c97adc48a9bd029e6e09141bc/IMG_20261202_092256.png" alt="ÁVORA"></div>
 <header>
@@ -453,7 +463,7 @@ window.addEventListener('load',()=>{
 const legalTexts = {
  terms: `<h2 id="legalTitle">Termos de Uso</h2>
  <p><strong>Última atualização: 2 de dezembro de 2026.</strong></p>
- <p>O ÁVORA é um projeto em desenvolvimento que reúne e apresenta informações sobre corrida, caminhada, ciclismo, grupos e eventos, inicialmente em Uberaba-MG. O site permite criar conta e autenticar-se por e-mail/senha ou, quando habilitado, por Google. As áreas de comunidade e publicação ainda podem estar em desenvolvimento; não há intermediação de pagamentos pelo ÁVORA.</p>
+ <p>O ÁVORA reúne informações sobre corrida, caminhada, ciclismo e eventos, inicialmente em Uberaba-MG. Usuários com conta podem criar perfil público, publicar textos, comentar publicações e cadastrar grupos esportivos públicos. O ÁVORA não intermedeia pagamentos nem garante a organização de eventos ou grupos de terceiros.</p>
  <h3>1. Uso do site</h3><p>Ao navegar, você concorda em utilizar o site de forma lícita, respeitosa e sem tentar comprometer sua segurança ou funcionamento. Não é permitido copiar, explorar ou distribuir materiais protegidos sem autorização.</p>
  <h3>2. Eventos e links externos</h3><p>As informações de eventos são divulgadas para facilitar a descoberta. Datas, preços, locais, regras, inscrições, cancelamentos e realização são de responsabilidade dos respectivos organizadores. Confirme sempre os dados nos canais oficiais. Links externos seguem termos e políticas próprios. A divulgação não significa patrocínio, parceria ou endosso do ÁVORA.</p>
  <h3>3. Conteúdo e propriedade intelectual</h3><p>Nome, identidade visual, textos e elementos próprios do ÁVORA não podem ser reproduzidos para fins comerciais sem autorização. Marcas, imagens e materiais de terceiros pertencem aos seus titulares.</p>
@@ -463,7 +473,7 @@ const legalTexts = {
  <p><strong>Última atualização: 2 de dezembro de 2026.</strong></p>
  <p>Esta política explica, de forma transparente, o tratamento de dados relacionado à versão atual do site ÁVORA, observando a Lei nº 13.709/2018 (Lei Geral de Proteção de Dados — LGPD).</p>
  <h3>1. Quem é o controlador</h3><p>O controlador é a pessoa ou entidade responsável pelas decisões sobre o tratamento de dados do ÁVORA. <strong>Identificação e canal de contato do controlador ainda precisam ser preenchidos antes da abertura de cadastros ou coleta direta de dados pessoais.</strong> Não envie dados pessoais sensíveis por meio deste site.</p>
- <h3>2. Dados tratados nesta versão</h3><p>Quando você cria uma conta, tratamos nome informado no cadastro, endereço de e-mail, identificador de usuário gerado pelo Supabase Auth, dados de autenticação e registros técnicos relacionados à sessão e segurança. Se optar pelo Google, recebemos os dados básicos disponibilizados pelo provedor, como e-mail, nome e identificador. Senhas são processadas pelo Supabase Auth e não ficam disponíveis em texto aberto para o ÁVORA. A preferência de cookies pode ser guardada localmente no navegador. O provedor de hospedagem e a infraestrutura técnica podem tratar dados técnicos de conexão e registros de acesso, como endereço IP, data/hora, navegador e informações de segurança, conforme suas próprias condições e obrigações legais.</p>
+ <h3>2. Dados tratados nesta versão</h3><p>Quando você cria uma conta, tratamos nome informado no cadastro, endereço de e-mail e identificador gerado pelo Supabase Auth. Se você preencher seu perfil, também tratamos nome de exibição, biografia, cidade e modalidades de interesse. Se publicar ou comentar na comunidade, tratamos o conteúdo, modalidade e data/hora da publicação. Ao cadastrar um grupo, tratamos nome, descrição, modalidade, cidade e informações de encontro. O nome de exibição, perfil, publicações, comentários e grupos marcados como públicos podem ser visualizados por visitantes do site. Dados de autenticação e registros técnicos são tratados para sessão e segurança. Se optar pelo Google, recebemos os dados básicos disponibilizados pelo provedor, como e-mail, nome e identificador. Senhas são processadas pelo Supabase Auth e não ficam disponíveis em texto aberto para o ÁVORA. A preferência de cookies pode ser guardada localmente no navegador. O provedor de hospedagem e a infraestrutura técnica podem tratar dados técnicos de conexão e registros de acesso, como endereço IP, data/hora, navegador e informações de segurança, conforme suas próprias condições e obrigações legais.</p>
  <h3>3. Finalidades e bases legais</h3><p>Os dados de conta são usados para criar e manter seu acesso, autenticar sua identidade, proteger a plataforma, prestar funcionalidades vinculadas à conta e atender solicitações. O tratamento necessário à prestação da conta pode se basear na execução de contrato ou procedimentos preliminares; segurança e prevenção a fraudes podem envolver legítimo interesse devidamente avaliado; obrigações legais são atendidas conforme a hipótese aplicável. Preferências locais são usadas para lembrar sua escolha.</p>
  <h3>4. Compartilhamento e links externos</h3><p>O ÁVORA utiliza Supabase para autenticação e infraestrutura de banco de dados e Vercel para hospedagem. Esses fornecedores podem tratar dados técnicos e dados necessários à operação, conforme seus contratos e políticas. O login Google também envolve o tratamento pelo Google, conforme as escolhas feitas pelo usuário e as políticas do provedor. Não comercializamos dados pessoais. Links externos seguem políticas próprias.</p>
  <h3>5. Retenção, exclusão e segurança</h3><p>Os dados da conta são mantidos enquanto ela estiver ativa e pelo período adicional necessário para cumprir obrigações legais, resolver disputas e proteger direitos. Você pode solicitar a exclusão da conta pelo canal do controlador; a exclusão poderá preservar dados cuja retenção seja legalmente exigida. Adotamos medidas técnicas razoáveis, mas nenhum serviço conectado à internet é totalmente livre de riscos.</p>
