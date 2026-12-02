@@ -61,6 +61,13 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 .cookie-option strong{display:block;color:#f3f5f2;font-size:.9rem}.cookie-option small{display:block;color:#a3aaa2;line-height:1.4;margin-top:3px}
 .cookie-option input{accent-color:#b7ff00;width:18px;height:18px}
 @media(max-width:560px){.cookie-banner{left:10px;right:10px;bottom:88px}.legal-links{gap:6px 12px}}
+.entry-legal-bar{position:fixed;z-index:55;left:12px;right:12px;bottom:88px;max-width:820px;margin:auto;padding:11px 14px;background:#191e1af5;border:1px solid #485044;border-radius:13px;box-shadow:0 8px 32px #0009;display:none;align-items:center;gap:10px;flex-wrap:wrap}
+.entry-legal-bar.show{display:flex}.entry-legal-bar p{margin:0;color:#c4cbc3;font-size:.76rem;line-height:1.45;flex:1 1 220px}
+.entry-legal-bar .entry-links{display:flex;gap:7px 12px;align-items:center;flex-wrap:wrap}
+.entry-legal-bar button{border:0;background:none;color:#b7ff00;text-decoration:underline;text-underline-offset:3px;font-size:.75rem;font-weight:750;padding:3px;cursor:pointer}
+.entry-legal-bar .entry-dismiss{color:#f3f5f2;text-decoration:none;font-size:1.2rem;padding:2px 6px}
+@media(max-width:560px){.entry-legal-bar{bottom:86px;left:8px;right:8px;padding:10px 12px;gap:7px}.entry-legal-bar p{flex-basis:100%}.entry-legal-bar .entry-links{gap:5px 10px}}
+
 
 </style>
 </head>
@@ -155,6 +162,16 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
  <div class="cookie-actions" style="margin-top:18px"><button class="accept" id="saveCookieSettings">Salvar preferências</button><button id="rejectCookies">Rejeitar não essenciais</button></div>
  </article>
 </div>
+<div class="entry-legal-bar" id="entryLegalBar" role="region" aria-label="Informações legais do ÁVORA">
+ <p><strong>Transparência:</strong> consulte nossos termos e políticas quando quiser.</p>
+ <div class="entry-links">
+  <button type="button" data-legal="terms">Termos de Uso</button>
+  <button type="button" data-legal="privacy">Privacidade e LGPD</button>
+  <button type="button" data-legal="cookies">Cookies</button>
+  <button type="button" data-legal="image">Uso de Imagem</button>
+ </div>
+ <button type="button" class="entry-dismiss" aria-label="Fechar aviso" onclick="finishEntryTerms()">×</button>
+</div>
 <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Aviso de cookies">
  <strong>Suas escolhas importam.</strong>
  <p>Usamos armazenamento necessário para lembrar suas preferências. Não usamos cookies de publicidade ou analytics próprios nesta versão. Você pode consultar a Política de Cookies e alterar sua escolha quando quiser.</p>
@@ -213,18 +230,11 @@ const legalTexts = {
 };
 let entryTermsActive=false;
 function showEntryTerms(){
-  entryTermsActive=true;
-  const body=document.getElementById('legalBody');
-  body.innerHTML=legalTexts.terms+legalTexts.privacy+legalTexts.cookies+legalTexts.image+`<div class="cookie-actions" style="margin-top:22px"><button type="button" class="pill" id="agreeEntryTerms">Li e concordo com os termos e políticas</button></div><p style="font-size:.78rem;color:#a3aaa2;margin-top:12px">Os documentos serão apresentados novamente sempre que você entrar no site.</p>`;
-  document.getElementById('closeLegal').style.display='none';
-  document.getElementById('legalOverlay').classList.add('open');
-  document.getElementById('agreeEntryTerms').addEventListener('click',finishEntryTerms);
+  // Aviso compacto no rodapé: os documentos só abrem se a pessoa tocar nos links.
+  document.getElementById('entryLegalBar').classList.add('show');
 }
 function finishEntryTerms(){
-  entryTermsActive=false;
-  document.getElementById('legalOverlay').classList.remove('open');
-  document.getElementById('closeLegal').style.display='';
-  if(!readCookieChoice()) document.getElementById('cookieBanner').classList.add('show');
+  document.getElementById('entryLegalBar').classList.remove('show');
 }
 document.querySelectorAll('[data-legal]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('legalBody').innerHTML=legalTexts[b.dataset.legal];document.getElementById('legalOverlay').classList.add('open')}));
 function closeLegal(){if(entryTermsActive)return;document.getElementById('legalOverlay').classList.remove('open')}
