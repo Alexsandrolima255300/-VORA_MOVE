@@ -170,9 +170,7 @@ window.addEventListener('load',()=>{
   setTimeout(()=>{
     const splash=document.getElementById('splash');
     splash.classList.add('hide');
-    setTimeout(()=>{
-      if(!readCookieChoice()) document.getElementById('cookieBanner').classList.add('show');
-    },560);
+    setTimeout(()=>showEntryTerms(),560);
   },1900);
 });
 
@@ -213,10 +211,25 @@ const legalTexts = {
  <h3>5. Materiais de terceiros</h3><p>Quem enviar material deverá ter os direitos ou as autorizações necessárias de todas as pessoas identificáveis e do titular dos direitos autorais. Dar crédito não substitui autorização.</p>
  <p class="legal-note">Esta página é uma política informativa, não um formulário de autorização. Quando o envio de fotos e depoimentos for habilitado, será criado um consentimento separado, opcional e específico, com identificação do responsável e possibilidade de guardar prova da autorização.</p>`
 };
+let entryTermsActive=false;
+function showEntryTerms(){
+  entryTermsActive=true;
+  const body=document.getElementById('legalBody');
+  body.innerHTML=legalTexts.terms+`<div class="cookie-actions" style="margin-top:22px"><button type="button" class="pill" id="agreeEntryTerms">Li e concordo com os Termos de Uso</button></div><p style="font-size:.78rem;color:#a3aaa2;margin-top:12px">Os termos serão apresentados novamente sempre que você entrar no site.</p>`;
+  document.getElementById('closeLegal').style.display='none';
+  document.getElementById('legalOverlay').classList.add('open');
+  document.getElementById('agreeEntryTerms').addEventListener('click',finishEntryTerms);
+}
+function finishEntryTerms(){
+  entryTermsActive=false;
+  document.getElementById('legalOverlay').classList.remove('open');
+  document.getElementById('closeLegal').style.display='';
+  if(!readCookieChoice()) document.getElementById('cookieBanner').classList.add('show');
+}
 document.querySelectorAll('[data-legal]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('legalBody').innerHTML=legalTexts[b.dataset.legal];document.getElementById('legalOverlay').classList.add('open')}));
-function closeLegal(){document.getElementById('legalOverlay').classList.remove('open')}
+function closeLegal(){if(entryTermsActive)return;document.getElementById('legalOverlay').classList.remove('open')}
 document.getElementById('closeLegal').addEventListener('click',closeLegal);
-document.getElementById('legalOverlay').addEventListener('click',e=>{if(e.target.id==='legalOverlay')closeLegal()});
+document.getElementById('legalOverlay').addEventListener('click',e=>{if(e.target.id==='legalOverlay'&&!entryTermsActive)closeLegal()});
 const COOKIE_KEY='avora_cookie_choice_v1';
 function readCookieChoice(){try{return localStorage.getItem(COOKIE_KEY)}catch(e){return null}}
 function saveCookieChoice(value){try{localStorage.setItem(COOKIE_KEY,JSON.stringify({necessary:true,analytics:false,ads:false,choice:value,savedAt:new Date().toISOString()}))}catch(e){}document.getElementById('cookieBanner').classList.remove('show');document.getElementById('cookieSettings').classList.remove('open')}
