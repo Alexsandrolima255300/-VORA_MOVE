@@ -72,6 +72,9 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 @media(max-width:560px){.entry-legal-bar{bottom:86px;left:8px;right:8px;padding:10px 12px;gap:7px}.entry-legal-bar p{flex-basis:100%}.entry-legal-bar .entry-links{gap:5px 10px}.entry-legal-bar .entry-actions{width:100%;margin-left:0}.entry-legal-bar .entry-actions button{flex:1}}
 
 
+
+.auth-tabs{display:flex;gap:8px;margin:18px 0}.auth-tab{flex:1;border:1px solid var(--line);background:#080a09;color:var(--muted);border-radius:999px;padding:10px;font-weight:800;cursor:pointer}.auth-tab.active{background:var(--green);border-color:var(--green);color:var(--black)}
+.auth-form{display:grid;gap:12px}.auth-form[hidden],.auth-panel[hidden]{display:none!important}.auth-form label{display:grid;gap:6px;color:#d8ded6;font-size:.82rem;font-weight:700}.auth-form input{width:100%;border:1px solid #465044;background:#080a09;color:var(--white);border-radius:11px;padding:13px 14px;font:inherit;outline:none}.auth-form input:focus{border-color:var(--green);box-shadow:0 0 0 3px #b7ff0020}.auth-submit{width:100%;margin-top:4px}.auth-google{width:100%;background:#f3f5f2;color:#171a17;border:0;border-radius:999px;padding:12px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}.auth-google svg{width:18px;height:18px}.auth-divider{display:flex;align-items:center;gap:12px;color:#899187;font-size:.75rem;margin:15px 0}.auth-divider:before,.auth-divider:after{content:"";height:1px;background:var(--line);flex:1}.auth-message{min-height:20px;color:var(--green);font-size:.83rem;line-height:1.45;margin:10px 0 0!important}.auth-links{display:flex;justify-content:space-between;gap:10px;margin-top:14px}.auth-link{border:0;background:none;color:var(--green);font-size:.82rem;text-decoration:underline;cursor:pointer;padding:4px}.auth-user{font-size:.86rem;color:var(--muted);overflow-wrap:anywhere}.auth-logout{margin-top:14px}
 </style>
 </head>
 <body>
@@ -151,7 +154,15 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 <button class="nav-item" data-page="explorar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35M11 7v8M7 11h8"/></svg><span>Explorar</span></button>
 <button class="nav-item" data-page="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Perfil</span></button>
 </div></nav>
-<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><button class="close" id="closeModal" aria-label="Fechar">×</button><div class="eyebrow">Faça parte desde o começo</div><h2 id="modalTitle">O ÁVORA está nascendo.</h2><p>O cadastro ainda não está disponível. Estamos preparando a primeira versão e queremos reunir pessoas interessadas em corrida, caminhada e ciclismo para construir essa comunidade junto.</p><button class="pill" id="modalOk">Entendi</button></div></div>
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><button class="close" id="closeModal" aria-label="Fechar">×</button><div class="eyebrow">Sua jornada começa aqui</div><h2 id="modalTitle">Entre para o ÁVORA.</h2><p id="authIntro">Crie sua conta ou entre para acompanhar sua comunidade.</p>
+<div class="auth-tabs"><button type="button" class="auth-tab active" data-auth-tab="signup">Criar conta</button><button type="button" class="auth-tab" data-auth-tab="signin">Entrar</button></div>
+<div id="authSignup" class="auth-panel"><form class="auth-form" id="signupForm"><label>Nome<input id="signupName" type="text" autocomplete="name" maxlength="80" placeholder="Como podemos te chamar?" required></label><label>E-mail<input id="signupEmail" type="email" autocomplete="email" placeholder="seu@email.com" required></label><label>Senha<input id="signupPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo de 8 caracteres" required></label><label>Confirmar senha<input id="signupConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="Digite a senha novamente" required></label><button class="pill auth-submit" type="submit">Criar minha conta</button></form></div>
+<div id="authSignin" class="auth-panel" hidden><form class="auth-form" id="signinForm"><label>E-mail<input id="signinEmail" type="email" autocomplete="email" placeholder="seu@email.com" required></label><label>Senha<input id="signinPassword" type="password" autocomplete="current-password" placeholder="Sua senha" required></label><button class="pill auth-submit" type="submit">Entrar</button></form><div class="auth-links"><button type="button" class="auth-link" id="showForgot">Esqueci minha senha</button></div></div>
+<div class="auth-divider">ou continue com</div><button type="button" class="auth-google" id="googleSignIn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.95 46.98 31.78 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.44-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 43.62 14.62 48 24 48z"/></svg>Entrar com Google</button>
+<div id="authMessage" class="auth-message" role="status" aria-live="polite"></div>
+<div class="auth-links"><button type="button" class="auth-link" id="backToSignIn" hidden>Voltar para entrar</button><button type="button" class="auth-link" id="closeAuth">Agora não</button></div>
+<div id="signedInPanel" hidden><p class="auth-user" id="signedInEmail"></p><button class="pill auth-logout" id="signOutButton" type="button">Sair da conta</button></div>
+</div></div>
 
 <div class="legal-overlay" id="legalOverlay" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
  <article class="legal-dialog"><button class="legal-close" id="closeLegal" aria-label="Fechar">×</button><div class="eyebrow">Transparência e confiança</div><div id="legalBody"></div></article>
@@ -184,12 +195,74 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
  <p>Usamos armazenamento necessário para lembrar suas preferências. Não usamos cookies de publicidade ou analytics próprios nesta versão. Você pode consultar a Política de Cookies e alterar sua escolha quando quiser.</p>
  <div class="cookie-actions"><button class="accept" id="acceptCookies">Aceitar</button><button id="rejectBannerCookies">Rejeitar não essenciais</button><button id="customizeCookies">Configurar</button></div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const AVORA_SUPABASE_URL='https://hpkbftyqqagqifcndtcl.supabase.co';
+const AVORA_SUPABASE_KEY='sb_publishable_xJRhEyTCyBOrPNjDm18pEQ_ZVmS2Nnv';
+const avoraSupabase=window.supabase.createClient(AVORA_SUPABASE_URL,AVORA_SUPABASE_KEY);
+async function refreshAuthUi(){
+ const {data:{session}}=await avoraSupabase.auth.getSession();
+ const signed=!!session;
+ document.querySelector('.auth-tabs').hidden=signed;
+ document.getElementById('authSignup').hidden=signed||!document.getElementById('authSignup').hidden? signed:document.getElementById('authSignup').hidden;
+ document.getElementById('authSignin').hidden=signed||!document.getElementById('authSignin').hidden? signed:document.getElementById('authSignin').hidden;
+ document.querySelector('.auth-divider').hidden=signed;
+ document.getElementById('googleSignIn').hidden=signed;
+ document.getElementById('signedInPanel').hidden=!signed;
+ document.getElementById('signedInEmail').textContent=signed?(session.user.email||'Conta conectada'):'';
+ document.getElementById('createAccount').textContent=signed?'Minha conta':'Criar conta';
+ if(signed){document.getElementById('authIntro').textContent='Você está conectado ao ÁVORA.';document.getElementById('authMessage').textContent='Sessão ativa.'}
+}
+avoraSupabase.auth.onAuthStateChange((_event,session)=>{if(session){document.getElementById('createAccount').textContent='Minha conta';document.getElementById('signedInEmail').textContent=session.user.email||'Conta conectada'}else{document.getElementById('createAccount').textContent='Criar conta'}});
+document.getElementById('signupForm').addEventListener('submit',async e=>{
+ e.preventDefault();const name=document.getElementById('signupName').value.trim(),email=document.getElementById('signupEmail').value.trim(),password=document.getElementById('signupPassword').value,confirm=document.getElementById('signupConfirm').value;
+ if(password.length<8)return setAuthMessage('Use uma senha com pelo menos 8 caracteres.',true);
+ if(password!==confirm)return setAuthMessage('As senhas não conferem.',true);
+ const btn=e.submitter;btn.disabled=true;btn.textContent='Criando conta...';
+ const {data,error}=await avoraSupabase.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:window.location.origin}});
+ btn.disabled=false;btn.textContent='Criar minha conta';
+ if(error)return setAuthMessage(error.message,true);
+ if(data.session){setAuthMessage('Conta criada e acesso realizado.');await refreshAuthUi()}
+ else setAuthMessage('Cadastro iniciado! Confira seu e-mail para confirmar a conta antes de entrar.');
+});
+document.getElementById('signinForm').addEventListener('submit',async e=>{
+ e.preventDefault();const btn=e.submitter;btn.disabled=true;btn.textContent='Entrando...';
+ const {error}=await avoraSupabase.auth.signInWithPassword({email:document.getElementById('signinEmail').value.trim(),password:document.getElementById('signinPassword').value});
+ btn.disabled=false;btn.textContent='Entrar';
+ if(error)return setAuthMessage(error.message,true);
+ setAuthMessage('Login realizado com sucesso.');await refreshAuthUi();
+});
+document.getElementById('googleSignIn').addEventListener('click',async()=>{
+ setAuthMessage('Conectando ao Google...');
+ const {error}=await avoraSupabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin}});
+ if(error)setAuthMessage(error.message,true);
+});
+document.getElementById('showForgot').addEventListener('click',async()=>{
+ const email=document.getElementById('signinEmail').value.trim();
+ if(!email)return setAuthMessage('Digite seu e-mail no campo acima para receber o link de recuperação.',true);
+ const {error}=await avoraSupabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
+ if(error)return setAuthMessage(error.message,true);
+ setAuthMessage('Se o e-mail estiver cadastrado, enviaremos um link para redefinir sua senha.');
+});
+document.getElementById('signOutButton').addEventListener('click',async()=>{
+ const {error}=await avoraSupabase.auth.signOut();if(error)return setAuthMessage(error.message,true);
+ setAuthMessage('Você saiu da sua conta.');showAuthPanel('signin');await refreshAuthUi();
+});
+document.getElementById('createAccount').addEventListener('click',refreshAuthUi);
+refreshAuthUi();
+</script>
+
 <script>
 function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const page=document.getElementById('page-'+name);if(page)page.classList.add('active');document.querySelectorAll('.nav-item').forEach(b=>{const active=b.dataset.page===name;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-function openModal(){document.getElementById('modal').classList.add('open')}
+function openModal(){document.getElementById('modal').classList.add('open');showAuthPanel('signup');refreshAuthUi()}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
-document.getElementById('createAccount').addEventListener('click',openModal);document.getElementById('closeModal').addEventListener('click',closeModal);document.getElementById('modalOk').addEventListener('click',closeModal);document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.getElementById('createAccount').addEventListener('click',openModal);document.getElementById('closeModal').addEventListener('click',closeModal);document.getElementById('closeAuth').addEventListener('click',closeModal);document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+function showAuthPanel(mode){document.querySelectorAll('[data-auth-tab]').forEach(b=>b.classList.toggle('active',b.dataset.authTab===mode));document.getElementById('authSignup').hidden=mode!=='signup';document.getElementById('authSignin').hidden=mode!=='signin';document.getElementById('authIntro').textContent=mode==='signup'?'Crie sua conta para começar a fazer parte da comunidade.':'Acesse sua conta para continuar no ÁVORA';document.getElementById('backToSignIn').hidden=true;setAuthMessage('')}
+document.querySelectorAll('[data-auth-tab]').forEach(b=>b.addEventListener('click',()=>showAuthPanel(b.dataset.authTab)));
+function setAuthMessage(message,isError=false){const el=document.getElementById('authMessage');el.textContent=message;el.style.color=isError?'#ff9b8f':'var(--green)'}
+
 window.addEventListener('load',()=>{
   setTimeout(()=>{
     const splash=document.getElementById('splash');
@@ -201,7 +274,7 @@ window.addEventListener('load',()=>{
 const legalTexts = {
  terms: `<h2 id="legalTitle">Termos de Uso</h2>
  <p><strong>Última atualização: 2 de dezembro de 2026.</strong></p>
- <p>O ÁVORA é um projeto em desenvolvimento que reúne e apresenta informações sobre corrida, caminhada, ciclismo, grupos e eventos, inicialmente em Uberaba-MG. Nesta versão, o conteúdo é informativo; não há cadastro de usuário, publicação de conteúdo pelo público, inscrição em eventos ou intermediação de pagamentos pelo ÁVORA.</p>
+ <p>O ÁVORA é um projeto em desenvolvimento que reúne e apresenta informações sobre corrida, caminhada, ciclismo, grupos e eventos, inicialmente em Uberaba-MG. O site permite criar conta e autenticar-se por e-mail/senha ou, quando habilitado, por Google. As áreas de comunidade e publicação ainda podem estar em desenvolvimento; não há intermediação de pagamentos pelo ÁVORA.</p>
  <h3>1. Uso do site</h3><p>Ao navegar, você concorda em utilizar o site de forma lícita, respeitosa e sem tentar comprometer sua segurança ou funcionamento. Não é permitido copiar, explorar ou distribuir materiais protegidos sem autorização.</p>
  <h3>2. Eventos e links externos</h3><p>As informações de eventos são divulgadas para facilitar a descoberta. Datas, preços, locais, regras, inscrições, cancelamentos e realização são de responsabilidade dos respectivos organizadores. Confirme sempre os dados nos canais oficiais. Links externos seguem termos e políticas próprios. A divulgação não significa patrocínio, parceria ou endosso do ÁVORA.</p>
  <h3>3. Conteúdo e propriedade intelectual</h3><p>Nome, identidade visual, textos e elementos próprios do ÁVORA não podem ser reproduzidos para fins comerciais sem autorização. Marcas, imagens e materiais de terceiros pertencem aos seus titulares.</p>
@@ -211,11 +284,11 @@ const legalTexts = {
  <p><strong>Última atualização: 2 de dezembro de 2026.</strong></p>
  <p>Esta política explica, de forma transparente, o tratamento de dados relacionado à versão atual do site ÁVORA, observando a Lei nº 13.709/2018 (Lei Geral de Proteção de Dados — LGPD).</p>
  <h3>1. Quem é o controlador</h3><p>O controlador é a pessoa ou entidade responsável pelas decisões sobre o tratamento de dados do ÁVORA. <strong>Identificação e canal de contato do controlador ainda precisam ser preenchidos antes da abertura de cadastros ou coleta direta de dados pessoais.</strong> Não envie dados pessoais sensíveis por meio deste site.</p>
- <h3>2. Dados tratados nesta versão</h3><p>O site não oferece cadastro, perfil autenticado, formulário de contato, comentários ou publicação de conteúdo nesta versão. A preferência de cookies pode ser guardada localmente no navegador. O provedor de hospedagem e a infraestrutura técnica podem tratar dados técnicos de conexão e registros de acesso, como endereço IP, data/hora, navegador e informações de segurança, conforme suas próprias condições e obrigações legais.</p>
- <h3>3. Finalidades e bases legais</h3><p>Dados técnicos podem ser tratados para disponibilizar o site, garantir segurança, prevenir abusos e cumprir obrigações legais, conforme a base legal aplicável em cada situação (por exemplo, legítimo interesse devidamente avaliado, execução de serviço ou cumprimento de obrigação legal). Preferências locais são usadas para lembrar sua escolha.</p>
- <h3>4. Compartilhamento e links externos</h3><p>Não comercializamos dados pessoais. Dados técnicos podem ser tratados por fornecedores de hospedagem e infraestrutura necessários ao funcionamento. Ao acessar links de organizadores ou outros sites, você passa a estar sujeito às políticas desses terceiros.</p>
- <h3>5. Retenção e segurança</h3><p>Os dados são mantidos pelo período necessário às finalidades informadas ou exigido por lei. Adotamos medidas técnicas razoáveis, mas nenhum serviço conectado à internet é totalmente livre de riscos.</p>
- <h3>6. Seus direitos</h3><p>Nos termos da LGPD, você pode solicitar confirmação de tratamento, acesso, correção, anonimização, bloqueio, eliminação quando cabível, informação sobre compartilhamento, revogação de consentimento e demais direitos previstos em lei. Um canal de atendimento do controlador deverá ser divulgado antes de recebermos solicitações por meio do site.</p>
+ <h3>2. Dados tratados nesta versão</h3><p>Quando você cria uma conta, tratamos nome informado no cadastro, endereço de e-mail, identificador de usuário gerado pelo Supabase Auth, dados de autenticação e registros técnicos relacionados à sessão e segurança. Se optar pelo Google, recebemos os dados básicos disponibilizados pelo provedor, como e-mail, nome e identificador. Senhas são processadas pelo Supabase Auth e não ficam disponíveis em texto aberto para o ÁVORA. A preferência de cookies pode ser guardada localmente no navegador. O provedor de hospedagem e a infraestrutura técnica podem tratar dados técnicos de conexão e registros de acesso, como endereço IP, data/hora, navegador e informações de segurança, conforme suas próprias condições e obrigações legais.</p>
+ <h3>3. Finalidades e bases legais</h3><p>Os dados de conta são usados para criar e manter seu acesso, autenticar sua identidade, proteger a plataforma, prestar funcionalidades vinculadas à conta e atender solicitações. O tratamento necessário à prestação da conta pode se basear na execução de contrato ou procedimentos preliminares; segurança e prevenção a fraudes podem envolver legítimo interesse devidamente avaliado; obrigações legais são atendidas conforme a hipótese aplicável. Preferências locais são usadas para lembrar sua escolha.</p>
+ <h3>4. Compartilhamento e links externos</h3><p>O ÁVORA utiliza Supabase para autenticação e infraestrutura de banco de dados e Vercel para hospedagem. Esses fornecedores podem tratar dados técnicos e dados necessários à operação, conforme seus contratos e políticas. O login Google também envolve o tratamento pelo Google, conforme as escolhas feitas pelo usuário e as políticas do provedor. Não comercializamos dados pessoais. Links externos seguem políticas próprias.</p>
+ <h3>5. Retenção, exclusão e segurança</h3><p>Os dados da conta são mantidos enquanto ela estiver ativa e pelo período adicional necessário para cumprir obrigações legais, resolver disputas e proteger direitos. Você pode solicitar a exclusão da conta pelo canal do controlador; a exclusão poderá preservar dados cuja retenção seja legalmente exigida. Adotamos medidas técnicas razoáveis, mas nenhum serviço conectado à internet é totalmente livre de riscos.</p>
+ <h3>6. Seus direitos</h3><p>Nos termos da LGPD, você pode solicitar confirmação de tratamento, acesso, correção, anonimização, bloqueio, eliminação quando cabível, informação sobre compartilhamento, revogação de consentimento e demais direitos previstos em lei. O canal de atendimento do controlador ainda precisa ser divulgado antes da abertura pública do cadastro. Até lá, a operação não deve ser considerada pronta para lançamento amplo.</p>
  <h3>7. Crianças e adolescentes</h3><p>O ÁVORA não solicita dados de crianças nesta versão. Qualquer funcionalidade futura destinada a crianças ou adolescentes deverá observar as exigências legais específicas e o melhor interesse da criança e do adolescente.</p>
  <p class="legal-note">Importante: esta política descreve a versão atual do site. Antes de ativar contas, formulários, comunidade, analytics ou uploads, ela deverá ser revisada para refletir exatamente os dados, fornecedores, finalidades, prazos e canais de atendimento efetivamente utilizados.</p>`,
  cookies: `<h2 id="legalTitle">Política de Cookies</h2>
