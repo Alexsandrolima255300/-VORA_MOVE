@@ -65,8 +65,11 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 .entry-legal-bar.show{display:flex}.entry-legal-bar p{margin:0;color:#c4cbc3;font-size:.76rem;line-height:1.45;flex:1 1 220px}
 .entry-legal-bar .entry-links{display:flex;gap:7px 12px;align-items:center;flex-wrap:wrap}
 .entry-legal-bar button{border:0;background:none;color:#b7ff00;text-decoration:underline;text-underline-offset:3px;font-size:.75rem;font-weight:750;padding:3px;cursor:pointer}
-.entry-legal-bar .entry-dismiss{color:#f3f5f2;text-decoration:none;font-size:1.2rem;padding:2px 6px}
-@media(max-width:560px){.entry-legal-bar{bottom:86px;left:8px;right:8px;padding:10px 12px;gap:7px}.entry-legal-bar p{flex-basis:100%}.entry-legal-bar .entry-links{gap:5px 10px}}
+.entry-legal-bar .entry-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-left:auto}
+.entry-legal-bar .entry-actions button{border:1px solid #65705f;border-radius:999px;padding:8px 12px;text-decoration:none;color:#f3f5f2;font-size:.73rem}
+.entry-legal-bar .entry-actions .entry-accept{background:#b7ff00;border-color:#b7ff00;color:#080a09}
+.entry-legal-bar .entry-actions .entry-ignore{background:transparent;color:#c4cbc3}
+@media(max-width:560px){.entry-legal-bar{bottom:86px;left:8px;right:8px;padding:10px 12px;gap:7px}.entry-legal-bar p{flex-basis:100%}.entry-legal-bar .entry-links{gap:5px 10px}.entry-legal-bar .entry-actions{width:100%;margin-left:0}.entry-legal-bar .entry-actions button{flex:1}}
 
 
 </style>
@@ -170,7 +173,11 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
   <button type="button" data-legal="cookies">Cookies</button>
   <button type="button" data-legal="image">Uso de Imagem</button>
  </div>
- <button type="button" class="entry-dismiss" aria-label="Fechar aviso" onclick="finishEntryTerms()">×</button>
+ <div class="entry-actions">
+  <button type="button" class="entry-accept" id="entryAccept">Aceitar</button>
+  <button type="button" id="entryReject">Rejeitar</button>
+  <button type="button" class="entry-ignore" id="entryIgnore">Ignorar</button>
+ </div>
 </div>
 <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Aviso de cookies">
  <strong>Suas escolhas importam.</strong>
@@ -242,8 +249,11 @@ document.getElementById('closeLegal').addEventListener('click',closeLegal);
 document.getElementById('legalOverlay').addEventListener('click',e=>{if(e.target.id==='legalOverlay'&&!entryTermsActive)closeLegal()});
 const COOKIE_KEY='avora_cookie_choice_v1';
 function readCookieChoice(){try{return localStorage.getItem(COOKIE_KEY)}catch(e){return null}}
-function saveCookieChoice(value){try{localStorage.setItem(COOKIE_KEY,JSON.stringify({necessary:true,analytics:false,ads:false,choice:value,savedAt:new Date().toISOString()}))}catch(e){}document.getElementById('cookieBanner').classList.remove('show');document.getElementById('cookieSettings').classList.remove('open')}
+function saveCookieChoice(value){try{localStorage.setItem(COOKIE_KEY,JSON.stringify({necessary:true,analytics:false,ads:false,choice:value,savedAt:new Date().toISOString()}))}catch(e){}document.getElementById('cookieBanner').classList.remove('show');document.getElementById('cookieSettings').classList.remove('open');document.getElementById('entryLegalBar').classList.remove('show')}
 // O aviso de cookies só é exibido depois que a tela de carregamento termina.
+document.getElementById('entryAccept').addEventListener('click',()=>saveCookieChoice('accepted'));
+document.getElementById('entryReject').addEventListener('click',()=>saveCookieChoice('rejected'));
+document.getElementById('entryIgnore').addEventListener('click',finishEntryTerms);
 document.getElementById('acceptCookies').addEventListener('click',()=>saveCookieChoice('accepted'));
 document.getElementById('rejectBannerCookies').addEventListener('click',()=>saveCookieChoice('rejected'));
 document.getElementById('openCookieSettings').addEventListener('click',()=>document.getElementById('cookieSettings').classList.add('open'));
