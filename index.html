@@ -18,6 +18,24 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 .modal-backdrop{position:fixed;inset:0;background:#000b;z-index:30;display:none;place-items:center;padding:20px}.modal-backdrop.open{display:grid}.modal{width:min(440px,100%);background:var(--graphite);border:1px solid var(--line);border-radius:22px;padding:28px;position:relative}.modal h2{margin:8px 0 10px}.modal p{color:var(--muted);line-height:1.6}.close{position:absolute;right:18px;top:16px;border:0;background:none;color:var(--white);font-size:1.5rem;cursor:pointer}
 @media(max-width:720px){header{height:66px;padding:0 18px}.brand{font-size:1.4rem}.pill{padding:10px 17px}.hero{min-height:440px;padding:30px 0 42px}.hero:before{width:340px;height:340px;right:-190px;top:180px}.hero:after{width:280px;height:54px;right:-100px;top:310px}.cards{grid-template-columns:1fr}.card{min-height:auto}.community-band{display:block}.community-band .pill{margin-top:12px}.section{padding:42px 0}.section-head{display:block}.hero p{font-size:1rem}body{padding-bottom:88px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+.events-list{display:grid;gap:16px;margin-top:30px}
+.event-card{display:grid;grid-template-columns:92px 1fr;gap:22px;background:var(--graphite);border:1px solid var(--line);border-radius:18px;padding:22px;align-items:start}
+.event-date{min-height:100px;border-radius:14px;background:#080A09;border:1px solid #b7ff0045;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--green);padding:10px}
+.event-date strong{font-size:2.15rem;line-height:1;font-weight:900;letter-spacing:-.06em}
+.event-date span{font-size:.78rem;font-weight:850;letter-spacing:.14em;margin-top:5px}
+.event-date small{font-size:.62rem;color:var(--muted);margin-top:7px;letter-spacing:.08em}
+.event-info h2{font-size:1.22rem;margin:8px 0 9px;letter-spacing:-.025em}
+.event-meta{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.event-type{font-size:.68rem;font-weight:850;letter-spacing:.13em;color:var(--green)}
+.event-status{font-size:.62rem;font-weight:800;letter-spacing:.08em;color:var(--black);background:var(--green);border-radius:999px;padding:5px 8px}
+.event-status-muted{background:#303730;color:var(--white)}
+.event-detail{color:var(--white)!important;font-weight:750;margin:0 0 6px!important;font-size:.91rem}
+.event-place,.event-extra{font-size:.87rem;margin:0 0 7px!important;color:var(--muted)}
+.event-link{display:inline-flex;gap:8px;align-items:center;color:var(--green);font-size:.87rem;font-weight:800;text-decoration:none;margin-top:9px;border-bottom:1px solid #b7ff0060;padding-bottom:4px}
+.events-disclaimer{font-size:.78rem!important;color:#899187!important;margin-top:22px}
+@media(max-width:560px){.event-card{grid-template-columns:66px 1fr;gap:13px;padding:15px}.event-date{min-height:86px}.event-date strong{font-size:1.8rem}.event-info h2{font-size:1.03rem}.event-place,.event-extra{font-size:.8rem}.event-detail{font-size:.84rem}}
+
 </style>
 </head>
 <body>
@@ -44,7 +62,34 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 </div></section>
 <div class="community-band"><div><div class="eyebrow">Todo começo importa</div><h2>Não importa de onde você começa.</h2><p>Existe um lugar para você nesse movimento. O ÁVORA está no início e queremos construir essa comunidade ouvindo quem vive o esporte.</p><div class="tag-row"><span class="tag">Corrida</span><span class="tag">Caminhada</span><span class="tag">Ciclismo</span></div></div><button class="pill" onclick="showPage('explorar')">Explorar o ÁVORA</button></div>
 </section>
-<section class="page" id="page-eventos"><div class="eyebrow">Descubra o que acontece</div><h1>Eventos</h1><p>Corridas, caminhadas, pedais, provas e encontros esportivos. A proposta é reunir informações úteis para você encontrar sua próxima experiência.</p><div class="empty-panel"><div class="eyebrow">Estamos preparando esta área</div><h2>Em breve, mais movimento por aqui.</h2><p>Os eventos serão organizados com data, local, modalidade e informações de inscrição. Esta primeira versão ainda não possui agenda publicada.</p></div></section>
+<section class="page" id="page-eventos">
+<div class="eyebrow">Calendário esportivo · Uberaba e região</div>
+<h1>Eventos</h1>
+<p>Encontre sua próxima experiência. Confira datas, locais, modalidades e informações de inscrição diretamente com os organizadores.</p>
+<div class="events-list">
+<article class="event-card">
+<div class="event-date"><strong>05</strong><span>DEZ</span><small>SÁBADO</small></div>
+<div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA · TREINÃO</span><span class="event-status">PRÓXIMO EVENTO</span></div>
+<h2>Treinão Sportbro — Etapa Lua</h2><p class="event-detail">18h30 · 5 km</p><p class="event-place">Av. Randolfo Borges Júnior, 1000 — Univerdecidade, Uberaba</p><p class="event-extra">Treino beneficente. Inscrição: R$ 60 + doação de 1 kg de alimento.</p><a class="event-link" href="https://sportbro.com.br/v3/treino-sportbro-etapa-lua-2026" target="_blank" rel="noopener noreferrer">Inscrições e regulamento <span>↗</span></a></div>
+</article>
+<article class="event-card">
+<div class="event-date"><strong>13</strong><span>DEZ</span><small>DOMINGO</small></div>
+<div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA DE RUA</span></div>
+<h2>Gerê Run Fest 2026</h2><p class="event-detail">07h · 5 km e 8 km</p><p class="event-place">Parque Fernando Costa — ABCZ, Uberaba</p><p class="event-extra">Prova com cronometragem eletrônica e opções de kits.</p><a class="event-link" href="https://sportbro.com.br/v3/gere-run-fest-2026" target="_blank" rel="noopener noreferrer">Inscrições e regulamento <span>↗</span></a></div>
+</article>
+<article class="event-card">
+<div class="event-date"><strong>16</strong><span>DEZ</span><small>QUARTA</small></div>
+<div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA INFANTIL</span><span class="event-status event-status-muted">KIDS</span></div>
+<h2>ABCZ Walk’n Run — 1ª Kids</h2><p class="event-detail">19h · evento infantil</p><p class="event-place">Parque Fernando Costa, Uberaba</p><p class="event-extra">Inscrição solidária: entrega de 5 kg de arroz por criança inscrita. Horário conforme página da organização.</p><a class="event-link" href="https://sportbro.com.br/v3/abcz-walk-n-run-kids-2026" target="_blank" rel="noopener noreferrer">Inscrições e regulamento <span>↗</span></a></div>
+</article>
+<article class="event-card">
+<div class="event-date"><strong>19</strong><span>DEZ</span><small>SÁBADO</small></div>
+<div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA · CAMINHADA</span></div>
+<h2>1º Treinão da Nutri — Corra com Propósito</h2><p class="event-detail">Concentração 17h30 · largada 18h · 5 km caminhada, 5 km ou 10 km corrida</p><p class="event-place">Praça Pôr do Sol — Av. Nenê Sabino, Olinda, Uberaba</p><p class="event-extra">Ação solidária. Inscrição: R$ 45 + taxa; participantes também podem contribuir com doações.</p><a class="event-link" href="https://sportbro.com.br/v3/1-treino-da-nutri-corra-com-proposito" target="_blank" rel="noopener noreferrer">Inscrições e informações <span>↗</span></a></div>
+</article>
+</div>
+<p class="events-disclaimer">O ÁVORA reúne informações públicas para facilitar a descoberta de eventos. A organização, as inscrições e eventuais alterações são de responsabilidade dos organizadores. Confira os detalhes no link oficial antes de participar.</p>
+</section>
 <section class="page" id="page-comunidade"><div class="eyebrow">Pessoas que movimentam pessoas</div><h1>Comunidade</h1><p>Um espaço para aproximar corredores, caminhantes, ciclistas, grupos esportivos e quem está pensando em começar.</p><div class="empty-panel"><div class="eyebrow">Construindo juntos</div><h2>Sua história também faz parte.</h2><p>Queremos abrir espaço para grupos, encontros, experiências e conquistas de todos os níveis. As conexões e publicações da comunidade ainda estão em desenvolvimento.</p></div></section>
 <section class="page" id="page-explorar"><div class="eyebrow">Encontre seu próximo movimento</div><h1>Explorar</h1><p>Descubra possibilidades por modalidade, grupos, locais e iniciativas esportivas. Começamos por Uberaba, com planos de ampliar a comunidade.</p><div class="cards" style="margin-top:28px"><article class="card"><div class="card-icon">01</div><h3>Corrida</h3><p>Treinos, provas e grupos de corrida.</p></article><article class="card"><div class="card-icon">02</div><h3>Caminhada</h3><p>Encontros e caminhos para começar no seu ritmo.</p></article><article class="card"><div class="card-icon">03</div><h3>Ciclismo</h3><p>Pedal recreativo, MTB e estrada.</p></article></div></section>
 <section class="page" id="page-perfil"><div class="eyebrow">Seu espaço no ÁVORA</div><h1>Perfil</h1><p>Em uma próxima etapa, seu perfil vai reunir suas modalidades favoritas, interesses e participação na comunidade.</p><div class="empty-panel"><div class="eyebrow">Perfil em desenvolvimento</div><h2>Em breve você poderá fazer parte.</h2><p>O cadastro e o acesso pessoal ainda não estão conectados a um sistema de contas nesta versão inicial.</p><button class="pill" onclick="openModal()">Quero saber do lançamento</button></div></section>
