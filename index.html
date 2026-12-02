@@ -159,6 +159,13 @@ button,.event-link,.text-link,.legal-links button,.entry-legal-bar button{touch-
 .group-create{margin-top:28px}.group-create form[hidden]{display:none}
 @media(max-width:560px){.form-row{display:grid;grid-template-columns:1fr}.form-row .pill{width:100%}.comment-form{display:grid}.comment-form button{min-height:42px}.account-panel{align-items:flex-start;flex-direction:column}.profile-summary{align-items:flex-start}.profile-stats{gap:8px}}
 
+
+.community-guidelines{margin:16px 0 0;padding:12px 15px;border-left:3px solid var(--green);background:#191e1a;border-radius:0 10px 10px 0;color:var(--muted);font-size:.82rem;line-height:1.55}
+.community-guidelines strong{color:var(--white)}
+.content-delete{margin:4px 0 10px;border:1px solid #5b403d;border-radius:999px;background:transparent;color:#ffb1a8;padding:7px 12px;font-size:.73rem;font-weight:750;cursor:pointer;min-height:36px}
+.content-delete:hover{border-color:#ff9b8f;color:#ff9b8f}
+.comment-item .content-delete{float:right;margin:0 0 0 8px;padding:3px 9px;min-height:28px}
+
 </style>
 <script type="application/ld+json">
 {
@@ -241,7 +248,7 @@ button,.event-link,.text-link,.legal-links button,.entry-legal-bar button{touch-
 </section>
 <section class="page" id="page-comunidade">
 <div class="eyebrow">Pessoas que movimentam pessoas</div><h1>Comunidade</h1>
-<p>Compartilhe treinos, dúvidas e conquistas. Um espaço para quem está começando e para quem já vive o esporte.</p>
+<p>Compartilhe treinos, dúvidas e conquistas. Um espaço para quem está começando e para quem já vive o esporte.</p><div class="community-guidelines"><strong>Combinados da comunidade:</strong> respeito em primeiro lugar. Não publique spam, ofensas, discriminação, dados pessoais de terceiros ou conteúdo que coloque alguém em risco.</div>
 <div class="community-composer panel" id="communityComposer">
  <div class="panel-heading"><div><div class="eyebrow">Sua voz no movimento</div><h2>O que você quer compartilhar?</h2></div></div>
  <form id="postForm" class="data-form">
@@ -627,22 +634,22 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
   if(commentAuthorIds.length){const {data:cp}=await avoraSupabase.from('profiles').select('id,display_name').in('id',commentAuthorIds);commentNames=new Map((cp||[]).map(p=>[p.id,p.display_name]))}
   feed.innerHTML=posts.map(post=>{
    const name=names.get(post.author_id)||'Pessoa da comunidade';const postComments=commentsByPost.get(post.id)||[];
-   const commentsHtml=postComments.map(c=>'<div class="comment-item"><strong>'+escapeHtml(commentNames.get(c.author_id)||'Participante')+'</strong>'+escapeHtml(c.content)+'</div>').join('');
+   const commentsHtml=postComments.map(c=>'<div class="comment-item"><strong>'+escapeHtml(commentNames.get(c.author_id)||'Participante')+'</strong>'+escapeHtml(c.content)+(user&&user.id===c.author_id?'<button type="button" class="content-delete" data-delete-comment="'+c.id+'">Excluir</button>':'')+'</div>').join('');
    const commentControl=user?'<form class="comment-form" data-comment-post="'+post.id+'"><input name="comment" maxlength="500" required placeholder="Escreva um comentário..." aria-label="Comentário"><button type="submit">Comentar</button></form>':'<p>Entre na sua conta para comentar.</p>';
-   return '<article class="feed-post"><div class="post-author"><span class="mini-avatar">'+escapeHtml(initials(name))+'</span><div><strong>'+escapeHtml(name)+'</strong><small>'+new Date(post.created_at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})+'</small></div><span class="post-modality">'+escapeHtml(modalityNames[post.modality]||'Geral')+'</span></div><p class="post-content">'+escapeHtml(post.content)+'</p><details class="post-comments"><summary>'+postComments.length+' comentários</summary><div class="comment-list">'+(commentsHtml||'<p>Ainda não há comentários.</p>')+'</div>'+commentControl+'</details></article>';
+   const postDelete=user&&user.id===post.author_id?'<button type="button" class="content-delete" data-delete-post="'+post.id+'">Excluir publicação</button>':'';
+   return '<article class="feed-post"><div class="post-author"><span class="mini-avatar">'+escapeHtml(initials(name))+'</span><div><strong>'+escapeHtml(name)+'</strong><small>'+new Date(post.created_at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})+'</small></div><span class="post-modality">'+escapeHtml(modalityNames[post.modality]||'Geral')+'</span></div><p class="post-content">'+escapeHtml(post.content)+'</p>'+postDelete+'<details class="post-comments"><summary>'+postComments.length+' comentários</summary><div class="comment-list">'+(commentsHtml||'<p>Ainda não há comentários.</p>')+'</div>'+commentControl+'</details></article>';
   }).join('');
  }
  async function renderGroups(){
   const {data,error}=await avoraSupabase.from('activity_groups').select('id,owner_id,name,description,modality,city,meeting_info,created_at').eq('is_public',true).order('created_at',{ascending:false}).limit(60);
   const root=$('groupDirectory');if(error){root.innerHTML='<div class="empty-panel">Não foi possível carregar os grupos.</div>';return}
-  groupsCache=data||[];applyGroupFilters();
-  const user=await getUser();$('groupForm').hidden=!user;$('groupLoginHint').hidden=!!user;
+  groupsCache=data||[];const user=await getUser();applyGroupFilters();$('groupForm').hidden=!user;$('groupLoginHint').hidden=!!user;
  }
  function applyGroupFilters(){
   const term=($('groupSearch')?.value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   const list=groupsCache.filter(g=>(activeGroupFilter==='todos'||g.modality===activeGroupFilter)&&(!term||[g.name,g.description,g.city,g.modality].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(term)));
   $('groupCount').textContent=list.length+' grupos';
-  $('groupDirectory').innerHTML=list.length?list.map(g=>'<article class="group-card"><div class="group-meta"><span>'+escapeHtml(modalityNames[g.modality]||g.modality)+'</span><span>'+escapeHtml(g.city||'Cidade não informada')+'</span></div><h3>'+escapeHtml(g.name)+'</h3><p>'+escapeHtml(g.description||'Grupo aberto à comunidade.')+'</p>'+(g.meeting_info?'<p><strong>Como participar:</strong> '+escapeHtml(g.meeting_info)+'</p>':'')+'</article>').join(''):'<div class="empty-panel"><div class="eyebrow">Ainda estamos começando</div><h2>Nenhum grupo publicado com esses filtros.</h2><p>Você pode ajustar a busca ou cadastrar um grupo para dar o primeiro passo.</p></div>';
+  $('groupDirectory').innerHTML=list.length?list.map(g=>'<article class="group-card"><div class="group-meta"><span>'+escapeHtml(modalityNames[g.modality]||g.modality)+'</span><span>'+escapeHtml(g.city||'Cidade não informada')+'</span></div><h3>'+escapeHtml(g.name)+'</h3><p>'+escapeHtml(g.description||'Grupo aberto à comunidade.')+'</p>'+(g.meeting_info?'<p><strong>Como participar:</strong> '+escapeHtml(g.meeting_info)+'</p>':'')+(currentUser&&currentUser.id===g.owner_id?'<button type="button" class="content-delete" data-delete-group="'+g.id+'">Excluir grupo</button>':'')+'</article>').join(''):'<div class="empty-panel"><div class="eyebrow">Ainda estamos começando</div><h2>Nenhum grupo publicado com esses filtros.</h2><p>Você pode ajustar a busca ou cadastrar um grupo para dar o primeiro passo.</p></div>';
  }
  window.loadAvoraPage=async function(name){
   if(name==='perfil')await renderProfile();
@@ -659,7 +666,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
   if(error){setStatus('profileStatus','Não foi possível salvar. Verifique os campos e tente novamente.',true);return}
   setStatus('profileStatus','Perfil atualizado.');await renderProfile();
  });
- $('profileSignOut').addEventListener('click',async()=>{const {error}=await avoraSupabase.auth.signOut();if(error){setStatus('profileStatus','Não foi possível sair da conta.',true);return}showAuthPanel('signin');openModal();await refreshAuthUi()});
+ $('profileSignOut').addEventListener('click',async()=>{const {error}=await avoraSupabase.auth.signOut();if(error){setStatus('profileStatus','Não foi possível sair da conta.',true);return}openModal();showAuthPanel('signin');await refreshAuthUi()});
  $('postForm').addEventListener('submit',async event=>{
   event.preventDefault();const user=await getUser();if(!user)return openModal();
   const content=$('postContent').value.trim();if(!content)return;
@@ -669,6 +676,16 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
   if(error){setStatus('postStatus','Não foi possível publicar. Tente novamente.',true);return}
   $('postContent').value='';setStatus('postStatus','Publicação enviada.');await renderCommunity();
  });
+ $('communityFeed').addEventListener('click',async event=>{
+  const button=event.target.closest('[data-delete-post],[data-delete-comment]');if(!button)return;
+  const user=await getUser();if(!user)return;
+  const isPost=button.hasAttribute('data-delete-post');const id=isPost?button.dataset.deletePost:button.dataset.deleteComment;
+  if(!confirm(isPost?'Excluir esta publicação?':'Excluir este comentário?'))return;
+  button.disabled=true;
+  const {error}=await avoraSupabase.from(isPost?'community_posts':'community_comments').delete().eq('id',id).eq('author_id',user.id);
+  if(error){button.disabled=false;setStatus('postStatus','Não foi possível excluir o conteúdo.',true);return}
+  await renderCommunity();
+ });
  $('communityFeed').addEventListener('submit',async event=>{
   const form=event.target.closest('[data-comment-post]');if(!form)return;event.preventDefault();
   const user=await getUser();if(!user)return openModal();
@@ -677,6 +694,13 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
   const {error}=await avoraSupabase.from('community_comments').insert({post_id:form.dataset.commentPost,author_id:user.id,content});
   if(error){button.disabled=false;setStatus('postStatus','Não foi possível comentar. Tente novamente.',true);return}
   await renderCommunity();
+ });
+ $('groupDirectory').addEventListener('click',async event=>{
+  const button=event.target.closest('[data-delete-group]');if(!button)return;
+  const user=await getUser();if(!user||!confirm('Excluir este grupo?'))return;
+  button.disabled=true;const {error}=await avoraSupabase.from('activity_groups').delete().eq('id',button.dataset.deleteGroup).eq('owner_id',user.id);
+  if(error){button.disabled=false;setStatus('groupStatus','Não foi possível excluir o grupo.',true);return}
+  await renderGroups();
  });
  $('groupSearch').addEventListener('input',applyGroupFilters);
  document.querySelectorAll('[data-group-filter]').forEach(button=>button.addEventListener('click',()=>{
