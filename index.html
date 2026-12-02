@@ -36,6 +36,13 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 .events-disclaimer{font-size:.78rem!important;color:#899187!important;margin-top:22px}
 @media(max-width:560px){.event-card{grid-template-columns:66px 1fr;gap:13px;padding:15px}.event-date{min-height:86px}.event-date strong{font-size:1.8rem}.event-info h2{font-size:1.03rem}.event-place,.event-extra{font-size:.8rem}.event-detail{font-size:.84rem}}
 
+
+.event-card{grid-template-columns:190px 76px minmax(0,1fr);gap:18px}
+.event-image{position:relative;overflow:hidden;border-radius:13px;min-height:138px;background:#080A09;border:1px solid #ffffff12}
+.event-image img{display:block;width:100%;height:100%;min-height:138px;object-fit:cover}
+.event-image span{position:absolute;left:8px;bottom:8px;background:#080a09d9;color:#f3f5f2;border:1px solid #ffffff24;border-radius:999px;padding:5px 8px;font-size:.61rem;font-weight:700;letter-spacing:.03em}
+@media(max-width:560px){.event-card{grid-template-columns:66px minmax(0,1fr)}.event-image{grid-column:1/-1;min-height:0;aspect-ratio:16/8}.event-image img{min-height:0}.event-date{grid-column:1;grid-row:2}.event-info{grid-column:2;grid-row:2}}
+
 </style>
 </head>
 <body>
@@ -68,21 +75,25 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 <p>Encontre sua próxima experiência. Confira datas, locais, modalidades e informações de inscrição diretamente com os organizadores.</p>
 <div class="events-list">
 <article class="event-card">
+<div class="event-image"><img src="https://www.timeoutdubai.com/cloud/timeoutdubai/2022/01/24/Super-Sports-Night-Run-Series-1000x750.jpg" alt="Corredores participando de uma prova noturna iluminada" loading="lazy"><span>Imagem ilustrativa</span></div>
 <div class="event-date"><strong>05</strong><span>DEZ</span><small>SÁBADO</small></div>
 <div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA · TREINÃO</span><span class="event-status">PRÓXIMO EVENTO</span></div>
 <h2>Treinão Sportbro — Etapa Lua</h2><p class="event-detail">18h30 · 5 km</p><p class="event-place">Av. Randolfo Borges Júnior, 1000 — Univerdecidade, Uberaba</p><p class="event-extra">Treino beneficente. Inscrição: R$ 60 + doação de 1 kg de alimento.</p><a class="event-link" href="https://sportbro.com.br/v3/treino-sportbro-etapa-lua-2026" target="_blank" rel="noopener noreferrer">Inscrições e regulamento <span>↗</span></a></div>
 </article>
 <article class="event-card">
+<div class="event-image"><img src="https://media.spoferan.com/articles/671/images/poerndorf-aldersbach-lauf-event-wettkampf-laufen-p-1772537829.jpeg" alt="Grupo de corredores em uma prova ao ar livre no fim da tarde" loading="lazy"><span>Imagem ilustrativa</span></div>
 <div class="event-date"><strong>13</strong><span>DEZ</span><small>DOMINGO</small></div>
 <div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA DE RUA</span></div>
 <h2>Gerê Run Fest 2026</h2><p class="event-detail">07h · 5 km e 8 km</p><p class="event-place">Parque Fernando Costa — ABCZ, Uberaba</p><p class="event-extra">Prova com cronometragem eletrônica e opções de kits.</p><a class="event-link" href="https://sportbro.com.br/v3/gere-run-fest-2026" target="_blank" rel="noopener noreferrer">Inscrições e regulamento <span>↗</span></a></div>
 </article>
 <article class="event-card">
+<div class="event-image"><img src="https://www.run-tour.cz/img/promo/052.webp" alt="Crianças participando de uma corrida infantil" loading="lazy"><span>Imagem ilustrativa</span></div>
 <div class="event-date"><strong>16</strong><span>DEZ</span><small>QUARTA</small></div>
 <div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA INFANTIL</span><span class="event-status event-status-muted">KIDS</span></div>
 <h2>ABCZ Walk’n Run — 1ª Kids</h2><p class="event-detail">19h · evento infantil</p><p class="event-place">Parque Fernando Costa, Uberaba</p><p class="event-extra">Inscrição solidária: entrega de 5 kg de arroz por criança inscrita. Horário conforme página da organização.</p><a class="event-link" href="https://sportbro.com.br/v3/abcz-walk-n-run-kids-2026" target="_blank" rel="noopener noreferrer">Inscrições e regulamento <span>↗</span></a></div>
 </article>
 <article class="event-card">
+<div class="event-image"><img src="https://kineticsmiles.org/assets/running-club-B02fIp5M.jpg" alt="Grupo de pessoas correndo junto em um parque" loading="lazy"><span>Imagem ilustrativa</span></div>
 <div class="event-date"><strong>19</strong><span>DEZ</span><small>SÁBADO</small></div>
 <div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA · CAMINHADA</span></div>
 <h2>1º Treinão da Nutri — Corra com Propósito</h2><p class="event-detail">Concentração 17h30 · largada 18h · 5 km caminhada, 5 km ou 10 km corrida</p><p class="event-place">Praça Pôr do Sol — Av. Nenê Sabino, Olinda, Uberaba</p><p class="event-extra">Ação solidária. Inscrição: R$ 45 + taxa; participantes também podem contribuir com doações.</p><a class="event-link" href="https://sportbro.com.br/v3/1-treino-da-nutri-corra-com-proposito" target="_blank" rel="noopener noreferrer">Inscrições e informações <span>↗</span></a></div>
