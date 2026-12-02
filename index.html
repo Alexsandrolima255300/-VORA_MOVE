@@ -166,7 +166,15 @@ document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=
 function openModal(){document.getElementById('modal').classList.add('open')}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
 document.getElementById('createAccount').addEventListener('click',openModal);document.getElementById('closeModal').addEventListener('click',closeModal);document.getElementById('modalOk').addEventListener('click',closeModal);document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
-window.addEventListener('load',()=>setTimeout(()=>document.getElementById('splash').classList.add('hide'),1900));
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    const splash=document.getElementById('splash');
+    splash.classList.add('hide');
+    setTimeout(()=>{
+      if(!readCookieChoice()) document.getElementById('cookieBanner').classList.add('show');
+    },560);
+  },1900);
+});
 
 const legalTexts = {
  terms: `<h2 id="legalTitle">Termos de Uso</h2>
@@ -212,7 +220,7 @@ document.getElementById('legalOverlay').addEventListener('click',e=>{if(e.target
 const COOKIE_KEY='avora_cookie_choice_v1';
 function readCookieChoice(){try{return localStorage.getItem(COOKIE_KEY)}catch(e){return null}}
 function saveCookieChoice(value){try{localStorage.setItem(COOKIE_KEY,JSON.stringify({necessary:true,analytics:false,ads:false,choice:value,savedAt:new Date().toISOString()}))}catch(e){}document.getElementById('cookieBanner').classList.remove('show');document.getElementById('cookieSettings').classList.remove('open')}
-if(!readCookieChoice())document.getElementById('cookieBanner').classList.add('show');
+// O aviso de cookies só é exibido depois que a tela de carregamento termina.
 document.getElementById('acceptCookies').addEventListener('click',()=>saveCookieChoice('accepted'));
 document.getElementById('rejectBannerCookies').addEventListener('click',()=>saveCookieChoice('rejected'));
 document.getElementById('openCookieSettings').addEventListener('click',()=>document.getElementById('cookieSettings').classList.add('open'));
