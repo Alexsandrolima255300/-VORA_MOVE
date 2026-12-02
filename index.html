@@ -161,7 +161,7 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 <div class="auth-divider">ou continue com</div><button type="button" class="auth-google" id="googleSignIn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.95 46.98 31.78 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.44-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 43.62 14.62 48 24 48z"/></svg>Entrar com Google</button>
 <div id="authMessage" class="auth-message" role="status" aria-live="polite"></div>
 <div class="auth-links"><button type="button" class="auth-link" id="backToSignIn" hidden>Voltar para entrar</button><button type="button" class="auth-link" id="closeAuth">Agora não</button></div>
-<div id="signedInPanel" hidden><p class="auth-user" id="signedInEmail"></p><button class="pill auth-logout" id="signOutButton" type="button">Sair da conta</button></div>
+<div id="signedInPanel" hidden><p class="auth-user" id="signedInEmail"></p><button class="pill auth-logout" id="signOutButton" type="button">Sair da conta</button></div><form class="auth-form" id="resetPasswordForm" hidden><label>Nova senha<input id="newPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Mínimo de 8 caracteres"></label><label>Confirmar nova senha<input id="newPasswordConfirm" type="password" autocomplete="new-password" minlength="8" required placeholder="Repita a nova senha"></label><button class="pill auth-submit" type="submit">Salvar nova senha</button></form>
 </div></div>
 
 <div class="legal-overlay" id="legalOverlay" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
@@ -214,7 +214,7 @@ async function refreshAuthUi(){
  document.getElementById('createAccount').textContent=signed?'Minha conta':'Criar conta';
  if(signed){document.getElementById('authIntro').textContent='Você está conectado ao ÁVORA.';document.getElementById('authMessage').textContent='Sessão ativa.'}
 }
-avoraSupabase.auth.onAuthStateChange((_event,session)=>{if(session){document.getElementById('createAccount').textContent='Minha conta';document.getElementById('signedInEmail').textContent=session.user.email||'Conta conectada'}else{document.getElementById('createAccount').textContent='Criar conta'}});
+avoraSupabase.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){document.getElementById('authSignup').hidden=true;document.getElementById('authSignin').hidden=true;document.querySelector('.auth-tabs').hidden=true;document.querySelector('.auth-divider').hidden=true;document.getElementById('googleSignIn').hidden=true;document.getElementById('resetPasswordForm').hidden=false;setAuthMessage('Defina uma nova senha para sua conta.')}if(session){document.getElementById('createAccount').textContent='Minha conta';document.getElementById('signedInEmail').textContent=session.user.email||'Conta conectada'}else{document.getElementById('createAccount').textContent='Criar conta'}});
 document.getElementById('signupForm').addEventListener('submit',async e=>{
  e.preventDefault();const name=document.getElementById('signupName').value.trim(),email=document.getElementById('signupEmail').value.trim(),password=document.getElementById('signupPassword').value,confirm=document.getElementById('signupConfirm').value;
  if(password.length<8)return setAuthMessage('Use uma senha com pelo menos 8 caracteres.',true);
@@ -245,6 +245,7 @@ document.getElementById('showForgot').addEventListener('click',async()=>{
  if(error)return setAuthMessage(error.message,true);
  setAuthMessage('Se o e-mail estiver cadastrado, enviaremos um link para redefinir sua senha.');
 });
+document.getElementById('resetPasswordForm').addEventListener('submit',async e=>{e.preventDefault();const p=document.getElementById('newPassword').value,q=document.getElementById('newPasswordConfirm').value;if(p.length<8)return setAuthMessage('A senha precisa ter pelo menos 8 caracteres.',true);if(p!==q)return setAuthMessage('As senhas não conferem.',true);const {error}=await avoraSupabase.auth.updateUser({password:p});if(error)return setAuthMessage(error.message,true);document.getElementById('resetPasswordForm').hidden=true;document.querySelector('.auth-tabs').hidden=false;showAuthPanel('signin');setAuthMessage('Senha alterada. Entre com sua nova senha.');});
 document.getElementById('signOutButton').addEventListener('click',async()=>{
  const {error}=await avoraSupabase.auth.signOut();if(error)return setAuthMessage(error.message,true);
  setAuthMessage('Você saiu da sua conta.');showAuthPanel('signin');await refreshAuthUi();
