@@ -425,7 +425,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
   if(event.key!=='Escape')return;
   if(modal?.classList.contains('open'))window.closeModal();
   const legal=document.getElementById('legalOverlay');
-  if(legal?.classList.contains('open')&&!window.entryTermsActive){legal.classList.remove('open')}
+  if(legal?.classList.contains('open'))window.closeLegal?.()
   document.getElementById('cookieSettings')?.classList.remove('open');
  });
 })();
