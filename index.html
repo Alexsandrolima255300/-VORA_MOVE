@@ -393,11 +393,11 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
  empty.textContent='Não encontramos eventos com esses critérios. Tente outra palavra ou modalidade.';
  root.querySelector('.events-list').after(empty);
  let active='todos';
- const normalize=value=>String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('pt-BR').trim();
+ const normalize=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').trim();
  function applyFilters(){
   const term=normalize(search.value);let visible=0;
   cards.forEach(card=>{
-   const categories=(card.dataset.category||'').split(/\\s+/);
+   const categories=(card.dataset.category||'').split(/\s+/);
    const categoryMatch=active==='todos'||categories.includes(active);
    const textMatch=!term||normalize(card.innerText).includes(term);
    const show=categoryMatch&&textMatch;card.hidden=!show;if(show)visible++;
