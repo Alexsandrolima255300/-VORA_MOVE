@@ -306,6 +306,18 @@ footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
  .page.active{animation:none}
 }
 
+
+/* ÁVORA — hero em largura total no desktop */
+@media (min-width: 721px){
+  #page-inicio > .hero{
+    width:100vw;
+    max-width:none;
+    margin-left:calc(50% - 50vw);
+    padding-left:clamp(36px, calc((100vw - 1120px)/2 + 24px), 160px);
+    padding-right:clamp(36px, calc((100vw - 1120px)/2 + 24px), 160px);
+  }
+}
+
 </style>
 <script type="application/ld+json">
 {
