@@ -60,6 +60,17 @@ create policy "Users can delete their own activities"
 on public.profile_activities for delete to authenticated
 using ((select auth.uid()) = user_id);
 
+create or replace view public.profile_activity_summary
+with (security_invoker = true)
+as
+select user_id,
+       count(*)::integer as activities_count,
+       coalesce(sum(distance_km),0)::numeric(10,2) as total_distance_km,
+       coalesce(sum(duration_minutes),0)::integer as total_duration_minutes
+from public.profile_activities
+group by user_id;
+grant select on public.profile_activity_summary to authenticated;
+
 -- Projeção pública contém somente campos que o próprio membro decidiu publicar.
 -- A tabela é separada do perfil privado para que o RLS não exponha colunas privadas.
 create table if not exists public.public_profiles (
