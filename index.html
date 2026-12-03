@@ -75,6 +75,46 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 
 .auth-tabs{display:flex;gap:8px;margin:18px 0}.auth-tab{flex:1;border:1px solid var(--line);background:#080a09;color:var(--muted);border-radius:999px;padding:10px;font-weight:800;cursor:pointer}.auth-tab.active{background:var(--green);border-color:var(--green);color:var(--black)}
 .auth-form{display:grid;gap:12px}.auth-form[hidden],.auth-panel[hidden]{display:none!important}.auth-form label{display:grid;gap:6px;color:#d8ded6;font-size:.82rem;font-weight:700}.auth-form input{width:100%;border:1px solid #465044;background:#080a09;color:var(--white);border-radius:11px;padding:13px 14px;font:inherit;outline:none}.auth-form input:focus{border-color:var(--green);box-shadow:0 0 0 3px #b7ff0020}.auth-submit{width:100%;margin-top:4px}.auth-google{width:100%;background:#f3f5f2;color:#171a17;border:0;border-radius:999px;padding:12px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}.auth-google svg{width:18px;height:18px}.auth-divider{display:flex;align-items:center;gap:12px;color:#899187;font-size:.75rem;margin:15px 0}.auth-divider:before,.auth-divider:after{content:"";height:1px;background:var(--line);flex:1}.auth-message{min-height:20px;color:var(--green);font-size:.83rem;line-height:1.45;margin:10px 0 0!important}.auth-links{display:flex;justify-content:space-between;gap:10px;margin-top:14px}.auth-link{border:0;background:none;color:var(--green);font-size:.82rem;text-decoration:underline;cursor:pointer;padding:4px}.auth-user{font-size:.86rem;color:var(--muted);overflow-wrap:anywhere}.auth-logout{margin-top:14px}
+
+.story-hero{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.story-hero .pill{margin-top:8px}
+.story-cta-wrap{display:flex!important;visibility:visible!important;opacity:1!important;position:relative;z-index:2;margin-top:18px}
+.story-cta{display:inline-flex!important;align-items:center;justify-content:center;min-height:48px;visibility:visible!important;opacity:1!important;position:relative;z-index:2}
+.story-form-panel,.story-admin-panel{margin-top:24px;padding:clamp(20px,4vw,32px);border:1px solid var(--line);background:var(--graphite);border-radius:18px}
+.story-form-panel[hidden],.story-admin-panel[hidden]{display:none}
+.story-panel-head,.story-section-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.story-panel-head h2,.story-section-head h2,.story-admin-panel h2{margin:8px 0 0}
+.story-close{border:0;background:transparent;color:var(--white);font-size:1.8rem;cursor:pointer}
+.story-help,.story-empty{color:var(--muted);line-height:1.6}
+.story-form{display:grid;gap:16px;margin-top:22px}
+.story-form label{display:grid;gap:8px;color:#d8ded6;font-size:.88rem;font-weight:700}
+.story-form input:not([type=file]):not([type=checkbox]),.story-form select,.story-form textarea{width:100%;border:1px solid #465044;background:#080a09;color:var(--white);border-radius:11px;padding:13px 14px;font:inherit;outline:none}
+.story-form input[type=file]{width:100%;color:var(--muted);font:inherit;font-size:.82rem}
+.story-form textarea{resize:vertical;min-height:140px}
+.story-form label small{color:var(--muted);font-weight:400;line-height:1.5}
+.story-form input:focus,.story-form select:focus,.story-form textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #b7ff0020}
+.story-consent{display:flex!important;grid-template-columns:auto 1fr;align-items:flex-start;gap:10px!important;font-weight:500!important;line-height:1.5}
+.story-consent input{margin-top:4px;accent-color:var(--green);width:18px;height:18px;flex:0 0 auto}
+.story-photo-preview{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.story-photo-preview[hidden]{display:none}
+.story-photo-preview img{width:min(220px,100%);max-height:180px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.story-link{border:0;background:none;color:var(--green);text-decoration:underline;cursor:pointer}
+.story-message{min-height:22px;margin:0!important;color:var(--green)!important;font-size:.86rem}
+.story-message.error{color:#ff9b8f!important}
+.story-feed-section{margin-top:42px}
+.story-feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.story-card{background:var(--graphite);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.story-card img{display:block;width:100%;max-height:280px;object-fit:cover;border-radius:12px;margin-bottom:16px}
+.story-card h3{margin:0 0 9px;font-size:1.12rem}
+.story-card p{white-space:pre-wrap;overflow-wrap:anywhere;color:#c4cbc3;line-height:1.65;margin:0 0 14px}
+.story-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.76rem}
+.story-modality{color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.story-admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.story-admin-actions button{border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer}
+.story-approve{background:var(--green);color:var(--black);border-color:var(--green)!important}
+.story-reject{background:transparent;color:var(--white)}
+@media(max-width:650px){.story-feed{grid-template-columns:1fr}.story-form-panel,.story-admin-panel{padding:18px}.story-panel-head{align-items:flex-start}}
+
 </style>
 </head>
 <body>
@@ -133,7 +173,33 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 </div>
 <p class="events-disclaimer">O ÁVORA reúne informações públicas para facilitar a descoberta de eventos. A organização, as inscrições e eventuais alterações são de responsabilidade dos organizadores. Confira os detalhes no link oficial antes de participar.</p>
 </section>
-<section class="page" id="page-comunidade"><div class="eyebrow">Pessoas que movimentam pessoas</div><h1>Comunidade</h1><p>Um espaço para aproximar corredores, caminhantes, ciclistas, grupos esportivos e quem está pensando em começar.</p><div class="empty-panel"><div class="eyebrow">Construindo juntos</div><h2>Sua história também faz parte.</h2><p>Queremos abrir espaço para grupos, encontros, experiências e conquistas de todos os níveis. As conexões e publicações da comunidade ainda estão em desenvolvimento.</p></div></section>
+<section class="page" id="page-comunidade">
+<div class="eyebrow">Pessoas que movimentam pessoas</div><h1>Comunidade</h1>
+<p>Um espaço para aproximar corredores, caminhantes, ciclistas, grupos esportivos e quem está pensando em começar.</p>
+<div class="empty-panel story-hero">
+  <div class="eyebrow">Construindo juntos</div><h2>Sua história também faz parte.</h2>
+  <p>Cada pessoa tem um motivo para começar. Conte o seu e inspire quem está dando os primeiros passos.</p>
+</div>
+<div class="story-cta-wrap">
+  <button class="pill story-cta" type="button" id="openStoryForm" style="display:inline-flex!important;visibility:visible!important;opacity:1!important">Conte sua história</button>
+</div>
+<section class="story-form-panel" id="storyFormPanel" hidden>
+  <div class="story-panel-head"><div><div class="eyebrow">Compartilhe sua jornada</div><h2>Conte sua história</h2></div><button type="button" class="story-close" id="closeStoryForm" aria-label="Fechar formulário">×</button></div>
+  <p class="story-help">Seu relato será analisado pela equipe do ÁVORA antes de aparecer publicamente.</p>
+  <form id="communityStoryForm" class="story-form">
+    <label>Título da história<input id="storyTitle" type="text" maxlength="90" minlength="3" placeholder="Ex.: O dia em que decidi começar" required></label>
+    <label>Modalidade<select id="storyModality" required><option value="geral">Prefiro não definir</option><option value="corrida">Corrida</option><option value="caminhada">Caminhada</option><option value="ciclismo">Ciclismo</option></select></label>
+    <label>Por que você começou?<textarea id="storyContent" rows="6" maxlength="1000" placeholder="Conte o que motivou você, como foi o começo e o que mudou desde então..." required></textarea><small>Até 1.000 caracteres.</small></label>
+    <label>Foto (opcional)<input id="storyPhoto" type="file" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WEBP. Máximo de 5 MB. A imagem será otimizada antes do envio.</small></label>
+    <div id="storyPhotoPreview" class="story-photo-preview" hidden><img id="storyPreviewImage" alt="Prévia da foto selecionada"><button type="button" id="removeStoryPhoto" class="story-link">Remover foto</button></div>
+    <label class="story-consent"><input id="storyConsent" type="checkbox" required><span>Confirmo que esta história é minha, que tenho autorização para enviar a foto (se houver) e autorizo sua publicação no ÁVORA caso seja aprovada. Entendo que posso solicitar a remoção posteriormente.</span></label>
+    <button class="pill" id="submitStory" type="submit">Enviar para aprovação</button>
+    <p id="storyFormMessage" class="story-message" role="status" aria-live="polite"></p>
+  </form>
+</section>
+<section class="story-feed-section"><div class="story-section-head"><div class="eyebrow">Histórias reais</div><h2>Quem movimenta o ÁVORA</h2></div><div id="approvedStories" class="story-feed"><p class="story-empty">As primeiras histórias aprovadas aparecerão aqui.</p></div></section>
+<section class="story-admin-panel" id="storyAdminPanel" hidden><div class="eyebrow">Área administrativa</div><h2>Histórias aguardando aprovação</h2><div id="pendingStories" class="story-feed"><p class="story-empty">Carregando envios pendentes...</p></div></section>
+</section>
 <section class="page" id="page-explorar"><div class="eyebrow">Encontre seu próximo movimento</div><h1>Explorar</h1><p>Descubra possibilidades por modalidade, grupos, locais e iniciativas esportivas. Começamos por Uberaba, com planos de ampliar a comunidade.</p><div class="cards" style="margin-top:28px"><article class="card"><div class="card-icon">01</div><h3>Corrida</h3><p>Treinos, provas e grupos de corrida.</p></article><article class="card"><div class="card-icon">02</div><h3>Caminhada</h3><p>Encontros e caminhos para começar no seu ritmo.</p></article><article class="card"><div class="card-icon">03</div><h3>Ciclismo</h3><p>Pedal recreativo, MTB e estrada.</p></article></div></section>
 <section class="page" id="page-perfil"><div class="eyebrow">Seu espaço no ÁVORA</div><h1>Perfil</h1><p>Em uma próxima etapa, seu perfil vai reunir suas modalidades favoritas, interesses e participação na comunidade.</p><div class="empty-panel"><div class="eyebrow">Perfil em desenvolvimento</div><h2>Em breve você poderá fazer parte.</h2><p>Entre na sua conta para acompanhar as próximas funcionalidades do ÁVORA. Seu perfil e as ferramentas da comunidade serão ampliados nas próximas etapas.</p><button class="pill" onclick="openModal()">Entrar ou criar conta</button></div></section>
 </main>
@@ -231,7 +297,7 @@ document.getElementById('signinForm').addEventListener('submit',async e=>{
  const {error}=await avoraSupabase.auth.signInWithPassword({email:document.getElementById('signinEmail').value.trim(),password:document.getElementById('signinPassword').value});
  btn.disabled=false;btn.textContent='Entrar';
  if(error)return setAuthMessage(error.message,true);
- setAuthMessage('Login realizado com sucesso.');await refreshAuthUi();
+ setAuthMessage('Login realizado com sucesso.');await refreshAuthUi();closeModal();
 });
 document.getElementById('googleSignIn').addEventListener('click',async()=>{
  setAuthMessage('Conectando ao Google...');
@@ -337,4 +403,278 @@ document.getElementById('saveCookieSettings').addEventListener('click',()=>saveC
 document.getElementById('rejectCookies').addEventListener('click',()=>saveCookieChoice('rejected'));
 
 </script>
+
+<script>
+(() => {
+  const MAX_STORY_IMAGE_BYTES = 5 * 1024 * 1024;
+  const allowedStoryTypes = ['image/jpeg','image/png','image/webp'];
+  let optimizedStoryImage = null;
+  let storyPreviewUrl = null;
+
+  const byId = id => document.getElementById(id);
+  const setStoryMessage = (message, isError = false) => {
+    const el = byId('storyFormMessage');
+    el.textContent = message;
+    el.classList.toggle('error', isError);
+  };
+  const currentSession = async () => {
+    const { data, error } = await avoraSupabase.auth.getSession();
+    if (error) throw error;
+    return data.session;
+  };
+  const isStoryAdmin = user => user?.app_metadata?.role === 'admin';
+
+  function clearStoryPhoto() {
+    optimizedStoryImage = null;
+    if (storyPreviewUrl) URL.revokeObjectURL(storyPreviewUrl);
+    storyPreviewUrl = null;
+    byId('storyPhoto').value = '';
+    byId('storyPhotoPreview').hidden = true;
+    byId('storyPreviewImage').removeAttribute('src');
+  }
+
+  async function optimizeStoryPhoto(file) {
+    if (!file) return null;
+    if (file.size > MAX_STORY_IMAGE_BYTES) throw new Error('A foto original ultrapassa o limite de 5 MB.');
+    if (!allowedStoryTypes.includes(file.type)) throw new Error('Formato não permitido. Envie JPG, PNG ou WEBP.');
+    if (typeof createImageBitmap !== 'function') throw new Error('Seu navegador não oferece suporte à otimização de imagens. Tente outro navegador.');
+    const bitmap = await createImageBitmap(file);
+    try {
+      const maxDimension = 1600;
+      const scale = Math.min(1, maxDimension / Math.max(bitmap.width, bitmap.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+      canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+      const context = canvas.getContext('2d', { alpha: false });
+      if (!context) throw new Error('Não foi possível preparar a imagem.');
+      context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/webp', 0.82));
+      if (!blob || !allowedStoryTypes.includes(blob.type)) throw new Error('Não foi possível otimizar esta imagem. Escolha outra foto.');
+      if (blob.size > MAX_STORY_IMAGE_BYTES) throw new Error('A imagem continua acima de 5 MB após a otimização.');
+      return blob;
+    } finally {
+      bitmap.close?.();
+    }
+  }
+
+  byId('openStoryForm').addEventListener('click', async () => {
+    try {
+      const session = await currentSession();
+      if (!session) {
+        openModal();
+        showAuthPanel('signin');
+        setAuthMessage('Entre na sua conta para enviar sua história.');
+        return;
+      }
+      byId('storyFormPanel').hidden = false;
+      byId('storyFormPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (error) {
+      setStoryMessage('Não foi possível verificar seu acesso. Tente novamente.', true);
+    }
+  });
+  byId('closeStoryForm').addEventListener('click', () => {
+    byId('storyFormPanel').hidden = true;
+    clearStoryPhoto();
+  });
+  byId('storyPhoto').addEventListener('change', async event => {
+    const file = event.target.files?.[0];
+    clearStoryPhoto();
+    if (!file) return;
+    setStoryMessage('Verificando e otimizando a foto...');
+    try {
+      optimizedStoryImage = await optimizeStoryPhoto(file);
+      storyPreviewUrl = URL.createObjectURL(optimizedStoryImage);
+      byId('storyPreviewImage').src = storyPreviewUrl;
+      byId('storyPhotoPreview').hidden = false;
+      setStoryMessage('Foto pronta para envio.');
+    } catch (error) {
+      clearStoryPhoto();
+      setStoryMessage(error.message || 'Não foi possível utilizar essa foto.', true);
+    }
+  });
+  byId('removeStoryPhoto').addEventListener('click', () => {
+    clearStoryPhoto();
+    setStoryMessage('Foto removida. Você pode enviar sua história sem imagem.');
+  });
+
+  function makeStoryCard(story, adminMode = false) {
+    const card = document.createElement('article');
+    card.className = 'story-card';
+    if (story.image_path) {
+      const img = document.createElement('img');
+      img.alt = 'Foto enviada junto com a história';
+      img.loading = 'lazy';
+      card.appendChild(img);
+      avoraSupabase.storage.from('avora-stories').createSignedUrl(story.image_path, 3600)
+        .then(({ data, error }) => { if (!error && data?.signedUrl) img.src = data.signedUrl; })
+        .catch(() => {});
+    }
+    const title = document.createElement('h3');
+    title.textContent = story.title || 'História da comunidade';
+    const content = document.createElement('p');
+    content.textContent = story.content || '';
+    const meta = document.createElement('div');
+    meta.className = 'story-meta';
+    const author = document.createElement('span');
+    author.textContent = story.author_name || 'Participante';
+    const modality = document.createElement('span');
+    modality.className = 'story-modality';
+    const labels = { geral: 'Comunidade', corrida: 'Corrida', caminhada: 'Caminhada', ciclismo: 'Ciclismo' };
+    modality.textContent = labels[story.modality] || 'Comunidade';
+    const date = document.createElement('span');
+    date.textContent = story.created_at ? new Date(story.created_at).toLocaleDateString('pt-BR') : '';
+    meta.append(author, modality, date);
+    card.append(title, content, meta);
+    if (adminMode) {
+      const actions = document.createElement('div');
+      actions.className = 'story-admin-actions';
+      const approve = document.createElement('button');
+      approve.type = 'button';
+      approve.className = 'story-approve';
+      approve.textContent = 'Aprovar e publicar';
+      approve.addEventListener('click', () => moderateStory(story.id, true, approve));
+      const reject = document.createElement('button');
+      reject.type = 'button';
+      reject.className = 'story-reject';
+      reject.textContent = 'Rejeitar';
+      reject.addEventListener('click', () => moderateStory(story.id, false, reject));
+      actions.append(approve, reject);
+      card.appendChild(actions);
+    }
+    return card;
+  }
+
+  async function loadApprovedStories() {
+    const container = byId('approvedStories');
+    const { data, error } = await avoraSupabase.from('community_posts')
+      .select('id,title,content,modality,author_name,image_path,created_at')
+      .eq('status', 'approved').eq('is_published', true)
+      .order('created_at', { ascending: false }).limit(30);
+    container.replaceChildren();
+    if (error) {
+      const msg = document.createElement('p');
+      msg.className = 'story-empty';
+      msg.textContent = 'Não foi possível carregar as histórias agora.';
+      container.appendChild(msg);
+      return;
+    }
+    if (!data?.length) {
+      const msg = document.createElement('p');
+      msg.className = 'story-empty';
+      msg.textContent = 'As primeiras histórias aprovadas aparecerão aqui.';
+      container.appendChild(msg);
+      return;
+    }
+    data.forEach(story => container.appendChild(makeStoryCard(story)));
+  }
+
+  async function loadPendingStories(user) {
+    const panel = byId('storyAdminPanel');
+    const container = byId('pendingStories');
+    const admin = isStoryAdmin(user);
+    panel.hidden = !admin;
+    if (!admin) return;
+    const { data, error } = await avoraSupabase.from('community_posts')
+      .select('id,title,content,modality,author_name,image_path,created_at')
+      .eq('status', 'pending').order('created_at', { ascending: true }).limit(100);
+    container.replaceChildren();
+    if (error) {
+      const msg = document.createElement('p');
+      msg.className = 'story-empty';
+      msg.textContent = 'Não foi possível carregar os envios pendentes.';
+      container.appendChild(msg);
+      return;
+    }
+    if (!data?.length) {
+      const msg = document.createElement('p');
+      msg.className = 'story-empty';
+      msg.textContent = 'Nenhuma história aguardando aprovação.';
+      container.appendChild(msg);
+      return;
+    }
+    data.forEach(story => container.appendChild(makeStoryCard(story, true)));
+  }
+
+  async function refreshCommunity() {
+    await loadApprovedStories();
+    const session = await currentSession().catch(() => null);
+    await loadPendingStories(session?.user);
+  }
+
+  async function moderateStory(id, approve, button) {
+    button.disabled = true;
+    const { error } = await avoraSupabase.from('community_posts')
+      .update({ status: approve ? 'approved' : 'rejected', is_published: !!approve })
+      .eq('id', id);
+    if (error) {
+      button.disabled = false;
+      alert('Não foi possível atualizar a história. Verifique sua permissão administrativa.');
+      return;
+    }
+    await refreshCommunity();
+  }
+
+  byId('communityStoryForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = byId('submitStory');
+    button.disabled = true;
+    button.textContent = 'Enviando...';
+    setStoryMessage('');
+    let uploadedPath = null;
+    try {
+      const session = await currentSession();
+      if (!session) throw new Error('Sua sessão expirou. Entre novamente para enviar sua história.');
+      const title = byId('storyTitle').value.trim();
+      const content = byId('storyContent').value.trim();
+      const modality = byId('storyModality').value;
+      if (title.length < 3 || title.length > 90) throw new Error('O título deve ter entre 3 e 90 caracteres.');
+      if (!content || content.length > 1000) throw new Error('A história deve ter entre 1 e 1.000 caracteres.');
+      if (!byId('storyConsent').checked) throw new Error('Confirme a autorização antes de enviar.');
+      if (byId('storyPhoto').files?.length && !optimizedStoryImage) throw new Error('Aguarde a validação da foto ou remova o arquivo.');
+
+      if (optimizedStoryImage) {
+        const extension = optimizedStoryImage.type === 'image/jpeg' ? 'jpg' : optimizedStoryImage.type === 'image/png' ? 'png' : 'webp';
+        uploadedPath = session.user.id + '/' + crypto.randomUUID() + '.' + extension;
+        const { error: uploadError } = await avoraSupabase.storage.from('avora-stories')
+          .upload(uploadedPath, optimizedStoryImage, { contentType: optimizedStoryImage.type, upsert: false });
+        if (uploadError) throw uploadError;
+      }
+
+      const authorName = (session.user.user_metadata?.full_name || session.user.email?.split('@')[0] || 'Participante').toString().slice(0,80);
+      const { error: insertError } = await avoraSupabase.from('community_posts').insert({
+        author_id: session.user.id,
+        author_name: authorName,
+        title,
+        content,
+        modality,
+        image_path: uploadedPath,
+        status: 'pending',
+        is_published: false
+      });
+      if (insertError) throw insertError;
+
+      byId('communityStoryForm').reset();
+      clearStoryPhoto();
+      byId('storyFormPanel').hidden = true;
+      setStoryMessage('Sua história foi enviada e ficará visível após a aprovação da equipe.');
+      await refreshCommunity();
+      alert('História enviada para análise. Obrigado por compartilhar sua jornada!');
+    } catch (error) {
+      if (uploadedPath) {
+        await avoraSupabase.storage.from('avora-stories').remove([uploadedPath]).catch(() => {});
+      }
+      setStoryMessage(error.message || 'Não foi possível enviar sua história. Tente novamente.', true);
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Enviar para aprovação';
+    }
+  });
+
+  avoraSupabase.auth.onAuthStateChange(() => {
+    setTimeout(() => refreshCommunity(), 0);
+  });
+  refreshCommunity();
+})();
+</script>
+
 </body></html>
