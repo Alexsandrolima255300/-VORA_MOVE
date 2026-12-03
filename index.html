@@ -123,6 +123,44 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 .admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}.admin-stat{background:var(--graphite);border:1px solid var(--line);border-radius:16px;padding:20px}.admin-stat strong{display:block;font-size:2rem;color:var(--green);letter-spacing:-.05em}.admin-stat span{font-size:.8rem;color:var(--muted)}
 .admin-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;margin-top:18px}.admin-table{width:100%;border-collapse:collapse;min-width:520px}.admin-table th,.admin-table td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line);font-size:.86rem}.admin-table th{color:var(--green);font-size:.74rem;text-transform:uppercase;letter-spacing:.08em}.admin-table td{color:#d5dbd3}.admin-muted{color:var(--muted)!important}.admin-panel[hidden]{display:none!important}.admin-refresh{float:right}
 @media(max-width:650px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-inner{gap:1px}.nav-item{font-size:.64rem}.nav-item svg{width:19px;height:19px}}
+
+/* Página inicial: pertencimento sem alterar a identidade visual existente */
+.home-section{padding-top:54px;padding-bottom:54px}
+.home-feature-card{display:flex;flex-direction:column;align-items:flex-start;min-height:235px}
+.home-feature-card .card-icon{flex:0 0 auto}
+.home-feature-card h3{font-size:1.2rem}
+.home-card-link{margin-top:auto;padding:18px 0 0;border:0;background:none;color:var(--green);font-weight:800;cursor:pointer;text-align:left}
+.home-card-link span,.home-section-action span{display:inline-block;transition:transform .2s}
+.home-card-link:hover span,.home-section-action button:hover span{transform:translateX(4px)}
+.home-community-section{padding:10px 0 28px}
+.home-community-section .community-band{min-height:240px}
+.home-story-feed{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px}
+.home-story-feed .story-card{padding:18px}
+.home-story-feed .story-card p{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.home-section-action{display:flex;justify-content:flex-end;margin-top:18px}
+.home-section-action .text-link{border:0;background:none;cursor:pointer;font:inherit;font-weight:800}
+.home-event-panel{display:flex;align-items:center;gap:20px;padding:24px;background:var(--graphite);border:1px solid var(--line);border-radius:18px}
+.home-event-panel .card-icon{flex:0 0 42px;margin:0}
+.home-event-panel>div:nth-child(2){flex:1}
+.home-event-panel h3{margin:0 0 7px}
+.home-event-panel p{margin:0;color:var(--muted);line-height:1.55}
+.home-final-cta{margin:34px 0 54px;padding:clamp(28px,6vw,56px);border:1px solid var(--line);border-radius:22px;background:var(--graphite);position:relative;overflow:hidden}
+.home-final-cta:after{content:"";position:absolute;width:230px;height:230px;border:28px solid #b7ff0010;border-radius:50%;right:-90px;bottom:-130px;pointer-events:none}
+.home-final-cta h2{max-width:720px;font-size:clamp(2rem,5vw,3.7rem);line-height:1.03;letter-spacing:-.05em;margin:14px 0}
+.home-final-cta p{max-width:620px;color:var(--muted);line-height:1.65;margin:0 0 24px}
+.home-final-cta .hero-actions{position:relative;z-index:1}
+@media(max-width:720px){
+ .home-section{padding-top:38px;padding-bottom:38px}
+ .home-modality-cards{grid-template-columns:1fr}
+ .home-feature-card{min-height:0}
+ .home-story-feed{grid-template-columns:1fr}
+ .home-event-panel{align-items:flex-start;flex-wrap:wrap}
+ .home-event-panel>div:nth-child(2){flex:1 1 calc(100% - 66px)}
+ .home-event-panel>.pill{width:100%}
+ .home-community-section{padding:0 0 14px}
+ .home-final-cta{margin:22px 0 38px}
+}
+
 </style>
 </head>
 <body>
@@ -134,20 +172,85 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 <main>
 <section class="page active" id="page-inicio">
 <div class="hero">
-<div class="hero-content">
-<div class="eyebrow">Uma comunidade em movimento</div>
-<h1>O movimento é melhor <span>quando é junto.</span></h1>
-<p>Estamos construindo um espaço para conectar pessoas por meio da corrida, caminhada e ciclismo. Descubra eventos, encontre grupos e compartilhe histórias — começando por Uberaba.</p>
-<div class="hero-actions"><button class="pill" onclick="showPage('comunidade')">Faça parte do movimento</button><a class="text-link" href="#modal" onclick="openModal();return false">Conheça o projeto</a></div>
-</div></div>
-<section class="section">
-<div class="section-head"><div><div class="eyebrow">O que nos move</div><h2>Mais do que praticar esporte.</h2></div><p class="section-intro">Queremos aproximar pessoas, dar visibilidade às iniciativas locais e tornar mais fácil encontrar seu próximo movimento.</p></div>
-<div class="cards">
-<article class="card"><div class="card-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Eventos</h3><p>Encontre corridas, caminhadas, pedais e encontros em um só lugar.</p></article>
-<article class="card"><div class="card-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6M23 11h-6"/></svg></div><h3>Conexões</h3><p>Conheça grupos e pessoas que compartilham a vontade de se movimentar.</p></article>
-<article class="card"><div class="card-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></div><h3>Histórias</h3><p>Iniciantes, grupos e atletas: cada jornada e conquista merece espaço.</p></article>
-</div></section>
-<div class="community-band"><div><div class="eyebrow">Todo começo importa</div><h2>Não importa de onde você começa.</h2><p>Existe um lugar para você nesse movimento. O ÁVORA está no início e queremos construir essa comunidade ouvindo quem vive o esporte.</p><div class="tag-row"><span class="tag">Corrida</span><span class="tag">Caminhada</span><span class="tag">Ciclismo</span></div></div><button class="pill" onclick="showPage('explorar')">Explorar o ÁVORA</button></div>
+  <div class="hero-content">
+    <div class="eyebrow">Uma comunidade em movimento</div>
+    <h1>Existe um lugar <span>para você.</span></h1>
+    <p>Não importa seu ritmo, sua experiência ou por onde você começa. No ÁVORA, cada pessoa tem espaço para se movimentar, conhecer gente e fazer parte de algo maior.</p>
+    <div class="hero-actions">
+      <button class="pill" onclick="showPage('comunidade')">Conhecer a comunidade</button>
+      <button class="text-link" type="button" onclick="showPage('explorar')">Encontrar seu movimento</button>
+    </div>
+  </div>
+</div>
+
+<section class="section home-section">
+  <div class="section-head">
+    <div><div class="eyebrow">Do seu jeito</div><h2>Todo ritmo tem lugar aqui.</h2></div>
+    <p class="section-intro">Você não precisa ser atleta, ter experiência ou acompanhar o ritmo de ninguém. Escolha o movimento que combina com você.</p>
+  </div>
+  <div class="cards home-modality-cards">
+    <article class="card home-feature-card">
+      <div class="card-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="15.5" cy="4.5" r="2"/><path d="m13 8-3 4 3 2 2 5m-5-7-4 2-2 5m6-7 4-1 3 3h3"/></svg></div>
+      <h3>Corrida</h3><p>Encontre seu ritmo, celebre cada avanço e compartilhe o caminho.</p>
+      <button class="home-card-link" type="button" onclick="showPage('explorar')">Explorar corrida <span>→</span></button>
+    </article>
+    <article class="card home-feature-card">
+      <div class="card-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <h3>Caminhada</h3><p>Cada passo conta. Comece com tranquilidade e no seu próprio tempo.</p>
+      <button class="home-card-link" type="button" onclick="showPage('explorar')">Explorar caminhada <span>→</span></button>
+    </article>
+    <article class="card home-feature-card">
+      <div class="card-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="m6 17 4-9h4l4 9M9 12h7M10 8l-2-2"/></svg></div>
+      <h3>Ciclismo</h3><p>Descubra novos caminhos e encontre pessoas que gostam de pedalar.</p>
+      <button class="home-card-link" type="button" onclick="showPage('explorar')">Explorar ciclismo <span>→</span></button>
+    </article>
+  </div>
+</section>
+
+<section class="home-community-section">
+  <div class="community-band">
+    <div>
+      <div class="eyebrow">Pertencer é fazer parte</div>
+      <h2>Ninguém precisa fazer isso sozinho.</h2>
+      <p>O ÀVORA aproxima pessoas que compartilham o prazer de se movimentar. Aqui, quem está começando tem o mesmo espaço de quem já percorreu muitos quilômetros.</p>
+      <div class="tag-row"><span class="tag">Iniciantes</span><span class="tag">Grupos</span><span class="tag">Atletas</span><span class="tag">Todo mundo</span></div>
+    </div>
+    <button class="pill" onclick="showPage('comunidade')">Fazer parte</button>
+  </div>
+</section>
+
+<section class="section home-section home-stories-section">
+  <div class="section-head">
+    <div><div class="eyebrow">Histórias reais</div><h2>Cada pessoa tem uma história.</h2></div>
+    <p class="section-intro">Relatos de quem começou, continuou, encontrou companhia ou descobriu algo novo pelo caminho.</p>
+  </div>
+  <div id="homeApprovedStories" class="story-feed home-story-feed">
+    <p class="story-empty">As histórias aprovadas pela comunidade aparecerão aqui.</p>
+  </div>
+  <div class="home-section-action"><button class="text-link" type="button" onclick="showPage('comunidade')">Ver histórias da comunidade <span>→</span></button></div>
+</section>
+
+<section class="section home-section home-events-section">
+  <div class="section-head">
+    <div><div class="eyebrow">Encontros e experiências</div><h2>Tem sempre um próximo movimento.</h2></div>
+    <p class="section-intro">Descubra atividades e eventos divulgados pela comunidade e encontre uma oportunidade para participar.</p>
+  </div>
+  <div class="home-event-panel">
+    <div class="card-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+    <div><h3>Descubra o que está acontecendo.</h3><p>Veja datas, modalidades, locais e informações divulgadas pelos organizadores.</p></div>
+    <button class="pill" onclick="showPage('eventos')">Ver eventos</button>
+  </div>
+</section>
+
+<section class="home-final-cta">
+  <div class="eyebrow">O ÀVORA também é seu</div>
+  <h2>Seu caminho é seu. A comunidade é nossa.</h2>
+  <p>Compartilhe sua história, conheça pessoas e ajude a construir um espaço onde todo começo seja bem-vindo.</p>
+  <div class="hero-actions">
+    <button class="pill" onclick="showPage('comunidade')">Conte sua história</button>
+    <button class="text-link" type="button" onclick="openModal()">Criar minha conta</button>
+  </div>
+</section>
 </section>
 <section class="page" id="page-eventos">
 <div class="eyebrow">Calendário esportivo · Uberaba e região</div>
@@ -578,26 +681,26 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
 
   async function loadApprovedStories() {
     const container = byId('approvedStories');
+    const homeContainer = byId('homeApprovedStories');
     const { data, error } = await avoraSupabase.from('community_posts')
       .select('id,title,content,modality,author_name,image_path,created_at')
       .eq('status', 'approved').eq('is_published', true)
       .order('created_at', { ascending: false }).limit(30);
-    container.replaceChildren();
-    if (error) {
-      const msg = document.createElement('p');
-      msg.className = 'story-empty';
-      msg.textContent = 'Não foi possível carregar as histórias agora.';
-      container.appendChild(msg);
+    [container, homeContainer].filter(Boolean).forEach(target => target.replaceChildren());
+    if (error || !data?.length) {
+      const message = error ? 'Não foi possível carregar as histórias agora.' : 'As primeiras histórias aprovadas aparecerão aqui.';
+      [container, homeContainer].filter(Boolean).forEach(target => {
+        const msg = document.createElement('p');
+        msg.className = 'story-empty';
+        msg.textContent = message;
+        target.appendChild(msg);
+      });
       return;
     }
-    if (!data?.length) {
-      const msg = document.createElement('p');
-      msg.className = 'story-empty';
-      msg.textContent = 'As primeiras histórias aprovadas aparecerão aqui.';
-      container.appendChild(msg);
-      return;
-    }
-    data.forEach(story => container.appendChild(makeStoryCard(story)));
+    data.forEach((story, index) => {
+      if (container) container.appendChild(makeStoryCard(story));
+      if (homeContainer && index < 3) homeContainer.appendChild(makeStoryCard(story));
+    });
   }
 
   async function loadPendingStories(user) {
