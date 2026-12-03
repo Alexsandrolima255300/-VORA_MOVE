@@ -1001,7 +1001,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
  filters.forEach(button=>button.addEventListener('click',()=>{
   const selected=button.dataset.eventFilter;
   filters.forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active))});
-  let visible=0;cards.forEach(card=>{const sports=(card.dataset.eventSports||'').split(/\\s+/);const show=selected==='todos'||sports.includes(selected);card.hidden=!show;if(show)visible++});
+  let visible=0;cards.forEach(card=>{const sports=(card.dataset.eventSports||'').split(/\s+/);const show=selected==='todos'||sports.includes(selected);card.hidden=!show;if(show)visible++});
   empty.hidden=visible!==0;
  }));
 })();
