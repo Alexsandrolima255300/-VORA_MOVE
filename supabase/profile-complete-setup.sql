@@ -60,41 +60,44 @@ create policy "Users can delete their own activities"
 on public.profile_activities for delete to authenticated
 using ((select auth.uid()) = user_id);
 
-create or replace view public.public_profiles
-with (security_barrier = true)
-as
-select
-  p.id,
-  case when p.visibility ->> 'display_name' = 'public' then p.display_name else null end as display_name,
-  case when p.visibility ->> 'bio' = 'public' then p.bio else null end as bio,
-  case when p.visibility ->> 'city' = 'public' then p.city else null end as city,
-  case when p.visibility ->> 'modalities' = 'public' then p.modalities else null end as modalities,
-  case when p.visibility ->> 'interests' = 'public' then p.interests else null end as interests,
-  case when p.visibility ->> 'avatar' = 'public' then p.avatar_path else null end as avatar_path,
-  case when p.visibility ->> 'participation' = 'public' then
-    (select count(*)::integer from public.community_posts cp where cp.author_id = p.id and cp.status = 'approved' and cp.is_published = true)
-    else null end as public_posts_count,
-  case when p.visibility ->> 'participation' = 'public' then
-    (select count(*)::integer from public.activity_groups ag where ag.owner_id = p.id and ag.is_public = true)
-    else null end as public_groups_count,
-  case when p.visibility ->> 'journey' = 'public' then
-    (select count(*)::integer from public.profile_activities pa where pa.user_id = p.id)
-    else null end as activities_count,
-  case when p.visibility ->> 'journey' = 'public' then
-    (select coalesce(sum(pa.distance_km),0)::numeric(10,2) from public.profile_activities pa where pa.user_id = p.id)
-    else null end as total_distance_km
-from public.profiles p
-where
-  p.visibility ->> 'display_name' = 'public'
-  or p.visibility ->> 'bio' = 'public'
-  or p.visibility ->> 'city' = 'public'
-  or p.visibility ->> 'modalities' = 'public'
-  or p.visibility ->> 'interests' = 'public'
-  or p.visibility ->> 'avatar' = 'public'
-  or p.visibility ->> 'participation' = 'public'
-  or p.visibility ->> 'journey' = 'public';
-
+-- Projeção pública contém somente campos que o próprio membro decidiu publicar.
+-- A tabela é separada do perfil privado para que o RLS não exponha colunas privadas.
+create table if not exists public.public_profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  display_name text,
+  bio text,
+  city text,
+  modalities text[],
+  interests text[],
+  avatar_path text,
+  public_posts_count integer,
+  public_groups_count integer,
+  activities_count integer,
+  total_distance_km numeric(10,2),
+  updated_at timestamptz not null default now()
+);
+alter table public.public_profiles enable row level security;
 grant select on public.public_profiles to anon, authenticated;
+grant insert, update, delete on public.public_profiles to authenticated;
+
+drop policy if exists "Public can read published profile fields" on public.public_profiles;
+drop policy if exists "Members can publish their own profile fields" on public.public_profiles;
+drop policy if exists "Members can update their own public profile fields" on public.public_profiles;
+drop policy if exists "Members can remove their own public profile fields" on public.public_profiles;
+
+create policy "Public can read published profile fields"
+on public.public_profiles for select to anon, authenticated
+using (true);
+create policy "Members can publish their own profile fields"
+on public.public_profiles for insert to authenticated
+with check ((select auth.uid()) = id);
+create policy "Members can update their own public profile fields"
+on public.public_profiles for update to authenticated
+using ((select auth.uid()) = id)
+with check ((select auth.uid()) = id);
+create policy "Members can remove their own public profile fields"
+on public.public_profiles for delete to authenticated
+using ((select auth.uid()) = id);
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('avora-avatars', 'avora-avatars', false, 3145728, array['image/jpeg','image/png','image/webp'])
