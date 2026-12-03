@@ -78,6 +78,8 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 
 .story-hero{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .story-hero .pill{margin-top:8px}
+.story-cta-wrap{display:flex!important;visibility:visible!important;opacity:1!important;position:relative;z-index:2;margin-top:18px}
+.story-cta{display:inline-flex!important;align-items:center;justify-content:center;min-height:48px;visibility:visible!important;opacity:1!important;position:relative;z-index:2}
 .story-form-panel,.story-admin-panel{margin-top:24px;padding:clamp(20px,4vw,32px);border:1px solid var(--line);background:var(--graphite);border-radius:18px}
 .story-form-panel[hidden],.story-admin-panel[hidden]{display:none}
 .story-panel-head,.story-section-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -177,7 +179,9 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 <div class="empty-panel story-hero">
   <div class="eyebrow">Construindo juntos</div><h2>Sua história também faz parte.</h2>
   <p>Cada pessoa tem um motivo para começar. Conte o seu e inspire quem está dando os primeiros passos.</p>
-  <button class="pill" type="button" id="openStoryForm">Conte sua história</button>
+</div>
+<div class="story-cta-wrap">
+  <button class="pill story-cta" type="button" id="openStoryForm" style="display:inline-flex!important;visibility:visible!important;opacity:1!important">Conte sua história</button>
 </div>
 <section class="story-form-panel" id="storyFormPanel" hidden>
   <div class="story-panel-head"><div><div class="eyebrow">Compartilhe sua jornada</div><h2>Conte sua história</h2></div><button type="button" class="story-close" id="closeStoryForm" aria-label="Fechar formulário">×</button></div>
