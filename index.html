@@ -115,6 +115,14 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 .story-reject{background:transparent;color:var(--white)}
 @media(max-width:650px){.story-feed{grid-template-columns:1fr}.story-form-panel,.story-admin-panel{padding:18px}.story-panel-head{align-items:flex-start}}
 
+
+/* Painel ADM */
+.nav-inner{grid-template-columns:repeat(6,1fr)}
+.admin-nav{display:none!important}.admin-nav.admin-visible{display:flex!important}
+.admin-shell{margin-top:28px}.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.admin-tab{border:1px solid var(--line);background:var(--graphite);color:var(--white);border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer}.admin-tab.active{background:var(--green);color:var(--black);border-color:var(--green)}
+.admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}.admin-stat{background:var(--graphite);border:1px solid var(--line);border-radius:16px;padding:20px}.admin-stat strong{display:block;font-size:2rem;color:var(--green);letter-spacing:-.05em}.admin-stat span{font-size:.8rem;color:var(--muted)}
+.admin-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;margin-top:18px}.admin-table{width:100%;border-collapse:collapse;min-width:520px}.admin-table th,.admin-table td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line);font-size:.86rem}.admin-table th{color:var(--green);font-size:.74rem;text-transform:uppercase;letter-spacing:.08em}.admin-table td{color:#d5dbd3}.admin-muted{color:var(--muted)!important}.admin-panel[hidden]{display:none!important}.admin-refresh{float:right}
+@media(max-width:650px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-inner{gap:1px}.nav-item{font-size:.64rem}.nav-item svg{width:19px;height:19px}}
 </style>
 </head>
 <body>
@@ -200,6 +208,23 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 <section class="story-feed-section"><div class="story-section-head"><div class="eyebrow">Histórias reais</div><h2>Quem movimenta o ÁVORA</h2></div><div id="approvedStories" class="story-feed"><p class="story-empty">As primeiras histórias aprovadas aparecerão aqui.</p></div></section>
 <section class="story-admin-panel" id="storyAdminPanel" hidden><div class="eyebrow">Área administrativa</div><h2>Histórias aguardando aprovação</h2><div id="pendingStories" class="story-feed"><p class="story-empty">Carregando envios pendentes...</p></div></section>
 </section>
+<section class="page" id="page-adm">
+<div class="eyebrow">Controle da comunidade</div><h1>Painel ADM</h1><p>Gerencie a comunidade ÁVORA em um só lugar. Acesso restrito às contas autorizadas.</p>
+<div class="admin-shell">
+<div class="admin-stats">
+<article class="admin-stat"><strong id="admUsersCount">—</strong><span>Perfis cadastrados</span></article>
+<article class="admin-stat"><strong id="admPostsCount">—</strong><span>Histórias enviadas</span></article>
+<article class="admin-stat"><strong id="admPendingCount">—</strong><span>Aguardando aprovação</span></article>
+<article class="admin-stat"><strong id="admGroupsCount">—</strong><span>Grupos de atividade</span></article>
+</div>
+<div class="admin-tabs" role="tablist" aria-label="Seções administrativas">
+<button class="admin-tab active" data-admin-tab="overview">Visão geral</button><button class="admin-tab" data-admin-tab="users">Usuários</button><button class="admin-tab" data-admin-tab="stories">Histórias</button><button class="admin-tab" data-admin-tab="groups">Grupos</button>
+</div>
+<section class="admin-panel" id="admPanelOverview"><div class="empty-panel"><h2>Bem-vindo à administração</h2><p>Use as abas para consultar os perfis cadastrados, acompanhar histórias e visualizar grupos criados pela comunidade.</p><p class="admin-muted">As ações de moderação continuam protegidas pelas permissões administrativas do Supabase.</p></div></section>
+<section class="admin-panel" id="admPanelUsers" hidden><h2>Usuários cadastrados</h2><p class="admin-muted">Lista de perfis públicos disponíveis no ÁVORA. E-mails e dados privados de autenticação não são expostos neste painel.</p><div id="admUsersList" class="admin-table-wrap">Carregando...</div></section>
+<section class="admin-panel" id="admPanelStories" hidden><h2>Moderação de histórias</h2><p class="admin-muted">Aprove ou rejeite envios na seção Comunidade. A fila abaixo resume o estado atual.</p><div id="admStoriesList" class="admin-table-wrap">Carregando...</div></section>
+<section class="admin-panel" id="admPanelGroups" hidden><h2>Grupos de atividade</h2><p class="admin-muted">Grupos públicos cadastrados na plataforma.</p><div id="admGroupsList" class="admin-table-wrap">Carregando...</div></section>
+</div></section>
 <section class="page" id="page-explorar"><div class="eyebrow">Encontre seu próximo movimento</div><h1>Explorar</h1><p>Descubra possibilidades por modalidade, grupos, locais e iniciativas esportivas. Começamos por Uberaba, com planos de ampliar a comunidade.</p><div class="cards" style="margin-top:28px"><article class="card"><div class="card-icon">01</div><h3>Corrida</h3><p>Treinos, provas e grupos de corrida.</p></article><article class="card"><div class="card-icon">02</div><h3>Caminhada</h3><p>Encontros e caminhos para começar no seu ritmo.</p></article><article class="card"><div class="card-icon">03</div><h3>Ciclismo</h3><p>Pedal recreativo, MTB e estrada.</p></article></div></section>
 <section class="page" id="page-perfil"><div class="eyebrow">Seu espaço no ÁVORA</div><h1>Perfil</h1><p>Em uma próxima etapa, seu perfil vai reunir suas modalidades favoritas, interesses e participação na comunidade.</p><div class="empty-panel"><div class="eyebrow">Perfil em desenvolvimento</div><h2>Em breve você poderá fazer parte.</h2><p>Entre na sua conta para acompanhar as próximas funcionalidades do ÁVORA. Seu perfil e as ferramentas da comunidade serão ampliados nas próximas etapas.</p><button class="pill" onclick="openModal()">Entrar ou criar conta</button></div></section>
 </main>
@@ -219,7 +244,7 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 <button class="nav-item" data-page="comunidade"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6M23 11h-6"/></svg><span>Comunidade</span></button>
 <button class="nav-item" data-page="explorar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35M11 7v8M7 11h8"/></svg><span>Explorar</span></button>
 <button class="nav-item" data-page="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Perfil</span></button>
-</div></nav>
+<button class="nav-item admin-nav" id="adminNavItem" data-page="adm" hidden><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM8 8h8M8 12h8M8 16h5"/></svg><span>ADM</span></button></div></nav>
 <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><button class="close" id="closeModal" aria-label="Fechar">×</button><div class="eyebrow">Sua jornada começa aqui</div><h2 id="modalTitle">Entre para o ÁVORA.</h2><p id="authIntro">Crie sua conta ou entre para acompanhar sua comunidade.</p>
 <div class="auth-tabs"><button type="button" class="auth-tab active" data-auth-tab="signup">Criar conta</button><button type="button" class="auth-tab" data-auth-tab="signin">Entrar</button></div>
 <div id="authSignup" class="auth-panel"><form class="auth-form" id="signupForm"><label>Nome<input id="signupName" type="text" autocomplete="name" maxlength="80" placeholder="Como podemos te chamar?" required></label><label>E-mail<input id="signupEmail" type="email" autocomplete="email" placeholder="seu@email.com" required></label><label>Senha<input id="signupPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo de 8 caracteres" required></label><label>Confirmar senha<input id="signupConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="Digite a senha novamente" required></label><button class="pill auth-submit" type="submit">Criar minha conta</button></form></div>
@@ -677,4 +702,41 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
 })();
 </script>
 
+
+<script>
+(() => {
+ const nav=document.getElementById('adminNavItem');
+ const isAdmin=u=>u?.app_metadata?.role==='admin';
+ const safe=(v)=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ const table=(headers,rows)=>'<table class="admin-table"><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+(rows.length?rows.map(row=>'<tr>'+row.map(v=>'<td>'+safe(v)+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+headers.length+'">Nenhum registro encontrado.</td></tr>')+'</tbody></table>';
+ async function count(q){const {count,error}=await q; if(error) throw error; return count??0}
+ async function loadAdmin(){
+  const {data:{session}}=await avoraSupabase.auth.getSession();
+  const allowed=isAdmin(session?.user);nav.hidden=!allowed;nav.classList.toggle('admin-visible',allowed);
+  if(!allowed && document.getElementById('page-adm').classList.contains('active')) showPage('inicio');
+  if(!allowed)return;
+  try{
+   const [users,posts,pending,groups]=await Promise.all([
+    count(avoraSupabase.from('profiles').select('id',{count:'exact',head:true})),
+    count(avoraSupabase.from('community_posts').select('id',{count:'exact',head:true})),
+    count(avoraSupabase.from('community_posts').select('id',{count:'exact',head:true}).eq('status','pending')),
+    count(avoraSupabase.from('activity_groups').select('id',{count:'exact',head:true}))
+   ]);
+   document.getElementById('admUsersCount').textContent=users;document.getElementById('admPostsCount').textContent=posts;document.getElementById('admPendingCount').textContent=pending;document.getElementById('admGroupsCount').textContent=groups;
+   const [p,u,g]=await Promise.all([
+    avoraSupabase.from('community_posts').select('title,author_name,status,created_at').order('created_at',{ascending:false}).limit(30),
+    avoraSupabase.from('profiles').select('display_name,city,modalities,created_at').order('created_at',{ascending:false}).limit(100),
+    avoraSupabase.from('activity_groups').select('name,modality,city,is_public,created_at').order('created_at',{ascending:false}).limit(100)
+   ]);
+   document.getElementById('admStoriesList').innerHTML=p.error?'Não foi possível carregar histórias.':table(['História','Autor','Status','Data'],(p.data||[]).map(x=>[x.title||'Sem título',x.author_name,x.status,new Date(x.created_at).toLocaleDateString('pt-BR') ]));
+   document.getElementById('admUsersList').innerHTML=u.error?'Não foi possível carregar perfis.':table(['Nome','Cidade','Modalidades','Cadastro'],(u.data||[]).map(x=>[x.display_name||'Participante',x.city||'—',(x.modalities||[]).join(', ')||'—',new Date(x.created_at).toLocaleDateString('pt-BR')]));
+   document.getElementById('admGroupsList').innerHTML=g.error?'Não foi possível carregar grupos.':table(['Grupo','Modalidade','Cidade','Visibilidade'],(g.data||[]).map(x=>[x.name,x.modality,x.city||'—',x.is_public?'Público':'Privado']));
+  }catch(e){console.error('Falha ao carregar ADM',e);}
+ }
+ document.querySelectorAll('[data-admin-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-admin-tab]').forEach(b=>b.classList.toggle('active',b===btn));['overview','users','stories','groups'].forEach(k=>document.getElementById('admPanel'+k[0].toUpperCase()+k.slice(1)).hidden=k!==btn.dataset.adminTab)}));
+ nav.addEventListener('click',()=>loadAdmin());
+ avoraSupabase.auth.onAuthStateChange(()=>setTimeout(loadAdmin,0));
+ loadAdmin();
+})();
+</script>
 </body></html>
