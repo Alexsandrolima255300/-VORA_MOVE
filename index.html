@@ -278,7 +278,7 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
  <div class="entry-actions">
   <button type="button" class="entry-accept" id="entryAccept">Aceitar</button>
   <button type="button" id="entryReject">Rejeitar</button>
-  <button type="button" class="entry-ignore" id="entryIgnore">Ignorar</button>
+  
  </div>
 </div>
 <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Aviso de cookies">
@@ -359,7 +359,7 @@ window.addEventListener('load',()=>{
   setTimeout(()=>{
     const splash=document.getElementById('splash');
     splash.classList.add('hide');
-    setTimeout(()=>showEntryTerms(),560);
+    setTimeout(()=>{if(!hasAcceptedLegalTerms())showEntryTerms()},560);
   },1900);
 });
 
@@ -401,12 +401,17 @@ const legalTexts = {
  <p class="legal-note">Esta página é uma política informativa, não um formulário de autorização. Quando o envio de fotos e depoimentos for habilitado, será criado um consentimento separado, opcional e específico, com identificação do responsável e possibilidade de guardar prova da autorização.</p>`
 };
 let entryTermsActive=false;
+const LEGAL_ACCEPT_KEY='avora_legal_terms_accepted_v1';
+function hasAcceptedLegalTerms(){try{return localStorage.getItem(LEGAL_ACCEPT_KEY)==='accepted'}catch(e){return false}}
 function showEntryTerms(){
-  // Aviso compacto no rodapé: os documentos só abrem se a pessoa tocar nos links.
   document.getElementById('entryLegalBar').classList.add('show');
 }
 function finishEntryTerms(){
   document.getElementById('entryLegalBar').classList.remove('show');
+}
+function acceptEntryTerms(){
+  try{localStorage.setItem(LEGAL_ACCEPT_KEY,'accepted')}catch(e){}
+  finishEntryTerms();
 }
 document.querySelectorAll('[data-legal]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('legalBody').innerHTML=legalTexts[b.dataset.legal];document.getElementById('legalOverlay').classList.add('open')}));
 function closeLegal(){if(entryTermsActive)return;document.getElementById('legalOverlay').classList.remove('open')}
@@ -414,11 +419,10 @@ document.getElementById('closeLegal').addEventListener('click',closeLegal);
 document.getElementById('legalOverlay').addEventListener('click',e=>{if(e.target.id==='legalOverlay'&&!entryTermsActive)closeLegal()});
 const COOKIE_KEY='avora_cookie_choice_v1';
 function readCookieChoice(){try{return localStorage.getItem(COOKIE_KEY)}catch(e){return null}}
-function saveCookieChoice(value){try{localStorage.setItem(COOKIE_KEY,JSON.stringify({necessary:true,analytics:false,ads:false,choice:value,savedAt:new Date().toISOString()}))}catch(e){}document.getElementById('cookieBanner').classList.remove('show');document.getElementById('cookieSettings').classList.remove('open');document.getElementById('entryLegalBar').classList.remove('show')}
+function saveCookieChoice(value){try{localStorage.setItem(COOKIE_KEY,JSON.stringify({necessary:true,analytics:false,ads:false,choice:value,savedAt:new Date().toISOString()}))}catch(e){}document.getElementById('cookieBanner').classList.remove('show');document.getElementById('cookieSettings').classList.remove('open')}
 // O aviso de cookies só é exibido depois que a tela de carregamento termina.
-document.getElementById('entryAccept').addEventListener('click',()=>saveCookieChoice('accepted'));
-document.getElementById('entryReject').addEventListener('click',()=>saveCookieChoice('rejected'));
-document.getElementById('entryIgnore').addEventListener('click',finishEntryTerms);
+document.getElementById('entryAccept').addEventListener('click',acceptEntryTerms);
+document.getElementById('entryReject').addEventListener('click',finishEntryTerms);
 document.getElementById('acceptCookies').addEventListener('click',()=>saveCookieChoice('accepted'));
 document.getElementById('rejectBannerCookies').addEventListener('click',()=>saveCookieChoice('rejected'));
 document.getElementById('openCookieSettings').addEventListener('click',()=>document.getElementById('cookieSettings').classList.add('open'));
