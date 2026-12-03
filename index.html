@@ -711,11 +711,22 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
  const table=(headers,rows)=>'<table class="admin-table"><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+(rows.length?rows.map(row=>'<tr>'+row.map(v=>'<td>'+safe(v)+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+headers.length+'">Nenhum registro encontrado.</td></tr>')+'</tbody></table>';
  async function count(q){const {count,error}=await q; if(error) throw error; return count??0}
  async function loadAdmin(){
-  const {data:{session}}=await avoraSupabase.auth.getSession();
-  const allowed=isAdmin(session?.user);nav.hidden=!allowed;nav.classList.toggle('admin-visible',allowed);
-  if(!allowed && document.getElementById('page-adm').classList.contains('active')) showPage('inicio');
-  if(!allowed)return;
   try{
+   const {data:{user},error:userError}=await avoraSupabase.auth.getUser();
+   if(userError) throw userError;
+   const allowed=isAdmin(user);
+   if(allowed){
+    nav.hidden=false;
+    nav.removeAttribute('hidden');
+    nav.classList.add('admin-visible');
+    nav.style.setProperty('display','flex','important');
+   }else{
+    nav.classList.remove('admin-visible');
+    nav.style.removeProperty('display');
+    nav.hidden=true;
+   }
+   if(!allowed && document.getElementById('page-adm').classList.contains('active')) showPage('inicio');
+   if(!allowed)return;
    const [users,posts,pending,groups]=await Promise.all([
     count(avoraSupabase.from('profiles').select('id',{count:'exact',head:true})),
     count(avoraSupabase.from('community_posts').select('id',{count:'exact',head:true})),
@@ -731,7 +742,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
    document.getElementById('admStoriesList').innerHTML=p.error?'Não foi possível carregar histórias.':table(['História','Autor','Status','Data'],(p.data||[]).map(x=>[x.title||'Sem título',x.author_name,x.status,new Date(x.created_at).toLocaleDateString('pt-BR') ]));
    document.getElementById('admUsersList').innerHTML=u.error?'Não foi possível carregar perfis.':table(['Nome','Cidade','Modalidades','Cadastro'],(u.data||[]).map(x=>[x.display_name||'Participante',x.city||'—',(x.modalities||[]).join(', ')||'—',new Date(x.created_at).toLocaleDateString('pt-BR')]));
    document.getElementById('admGroupsList').innerHTML=g.error?'Não foi possível carregar grupos.':table(['Grupo','Modalidade','Cidade','Visibilidade'],(g.data||[]).map(x=>[x.name,x.modality,x.city||'—',x.is_public?'Público':'Privado']));
-  }catch(e){console.error('Falha ao carregar ADM',e);}
+  }catch(e){console.error('Falha ao carregar ADM',e);nav.hidden=true;nav.classList.remove('admin-visible');nav.style.removeProperty('display');}
  }
  document.querySelectorAll('[data-admin-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-admin-tab]').forEach(b=>b.classList.toggle('active',b===btn));['overview','users','stories','groups'].forEach(k=>document.getElementById('admPanel'+k[0].toUpperCase()+k.slice(1)).hidden=k!==btn.dataset.adminTab)}));
  nav.addEventListener('click',()=>loadAdmin());
