@@ -473,8 +473,8 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     clearStoryPhoto();
   });
   byId('storyPhoto').addEventListener('change', async event => {
-    clearStoryPhoto();
     const file = event.target.files?.[0];
+    clearStoryPhoto();
     if (!file) return;
     setStoryMessage('Verificando e otimizando a foto...');
     try {
