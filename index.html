@@ -40,10 +40,10 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 
 
 .event-card{grid-template-columns:190px 76px minmax(0,1fr);gap:18px}
-.event-image{position:relative;overflow:hidden;border-radius:13px;min-height:138px;background:#080A09;border:1px solid #ffffff12}
-.event-image img{display:block;width:100%;height:100%;min-height:138px;object-fit:cover}
+.event-image{position:relative;overflow:hidden;border-radius:13px;height:210px;min-height:210px;background:#080A09;border:1px solid #ffffff12;display:flex;align-items:center;justify-content:center}
+.event-image img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
 .event-image span{position:absolute;left:8px;bottom:8px;background:#080a09d9;color:#f3f5f2;border:1px solid #ffffff24;border-radius:999px;padding:5px 8px;font-size:.61rem;font-weight:700;letter-spacing:.03em}
-@media(max-width:560px){.event-card{grid-template-columns:66px minmax(0,1fr)}.event-image{grid-column:1/-1;min-height:0;aspect-ratio:16/8}.event-image img{min-height:0}.event-date{grid-column:1;grid-row:2}.event-info{grid-column:2;grid-row:2}}
+@media(max-width:560px){.event-card{grid-template-columns:66px minmax(0,1fr)}.event-image{grid-column:1/-1;min-height:0;height:auto;aspect-ratio:4/3}.event-image img{min-height:0}.event-date{grid-column:1;grid-row:2}.event-info{grid-column:2;grid-row:2}}
 
 
 .legal-links{display:flex;justify-content:center;gap:10px 18px;flex-wrap:wrap;margin:16px auto 0;max-width:850px}
@@ -169,28 +169,82 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 </div>
 <div class="events-list">
 <article class="event-card" data-event-sports="corrida">
-<div class="event-image"><img src="https://www.timeoutdubai.com/cloud/timeoutdubai/2022/01/24/Super-Sports-Night-Run-Series-1000x750.jpg" alt="Corredores participando de uma prova noturna iluminada" loading="lazy"><span>Imagem ilustrativa</span></div>
+<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_869c8c7851189bfc8bf64043c137aaf7.png" alt="Arte oficial do Treinão SportBRO Etapa Lua, 5 de dezembro de 2026" loading="lazy"><span>Arte oficial</span></div>
 <div class="event-date"><strong>05</strong><span>DEZ</span><small>SÁBADO</small></div>
-<div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA · TREINÃO</span><span class="event-status">PRÓXIMO EVENTO</span></div>
-<h2>Treinão Sportbro — Etapa Lua</h2><p class="event-detail">18h30 · 5 km</p><p class="event-place">Av. Randolfo Borges Júnior, 1000 — Univerdecidade, Uberaba</p><p class="event-extra">Treino beneficente. Inscrição: R$ 60 + doação de 1 kg de alimento.</p><a class="event-link" href="https://sportbro.com.br/v3/treino-sportbro-etapa-lua-2026" target="_blank" rel="noopener noreferrer">Inscrições e regulamento <span>↗</span></a></div>
-</article>
-<article class="event-card" data-event-sports="corrida">
-<div class="event-image"><img src="https://media.spoferan.com/articles/671/images/poerndorf-aldersbach-lauf-event-wettkampf-laufen-p-1772537829.jpeg" alt="Grupo de corredores em uma prova ao ar livre no fim da tarde" loading="lazy"><span>Imagem ilustrativa</span></div>
-<div class="event-date"><strong>13</strong><span>DEZ</span><small>DOMINGO</small></div>
-<div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA DE RUA</span></div>
-<h2>Gerê Run Fest 2026</h2><p class="event-detail">07h · 5 km e 8 km</p><p class="event-place">Parque Fernando Costa — ABCZ, Uberaba</p><p class="event-extra">Prova com cronometragem eletrônica e opções de kits.</p><a class="event-link" href="https://sportbro.com.br/v3/gere-run-fest-2026" target="_blank" rel="noopener noreferrer">Inscrições e regulamento <span>↗</span></a></div>
-</article>
-<article class="event-card" data-event-sports="corrida">
-<div class="event-image"><img src="https://www.run-tour.cz/img/promo/052.webp" alt="Crianças participando de uma corrida infantil" loading="lazy"><span>Imagem ilustrativa</span></div>
-<div class="event-date"><strong>16</strong><span>DEZ</span><small>QUARTA</small></div>
-<div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA INFANTIL</span><span class="event-status event-status-muted">KIDS</span></div>
-<h2>ABCZ Walk’n Run — 1ª Kids</h2><p class="event-detail">19h · evento infantil</p><p class="event-place">Parque Fernando Costa, Uberaba</p><p class="event-extra">Inscrição solidária: entrega de 5 kg de arroz por criança inscrita. Horário conforme página da organização.</p><a class="event-link" href="https://sportbro.com.br/v3/abcz-walk-n-run-kids-2026" target="_blank" rel="noopener noreferrer">Inscrições e regulamento <span>↗</span></a></div>
+<div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA · TREINÃO BENEFICENTE</span><span class="event-status">PRÓXIMO EVENTO</span></div>
+<h2>Treinão SportBRO — Etapa Lua</h2><p class="event-detail">18h30 · percurso de 5 km</p><p class="event-place">Av. Randolfo Borges Júnior, 1000 — Univerdecidade, Uberaba/MG</p><p class="event-extra">Treino beneficente com inscrição e doação de 1 kg de alimento.</p><a class="event-link" href="https://sportbro.com.br/v3/treino-sportbro-etapa-lua-2026" target="_blank" rel="noopener noreferrer">Página oficial e inscrição <span>↗</span></a></div>
 </article>
 <article class="event-card" data-event-sports="corrida caminhada">
-<div class="event-image"><img src="https://kineticsmiles.org/assets/running-club-B02fIp5M.jpg" alt="Grupo de pessoas correndo junto em um parque" loading="lazy"><span>Imagem ilustrativa</span></div>
+<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_29fbbde465360d4614429e8cb2b9355d.jpg" alt="Cartaz oficial da 1ª Corrida do Bombeiro Circuito Ituiutaba" loading="lazy"><span>Arte oficial</span></div>
+<div class="event-date"><strong>06</strong><span>DEZ</span><small>DOMINGO</small></div>
+<div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA · CAMINHADA · KIDS</span><span class="event-status event-status-muted">INSCRIÇÕES ENCERRADAS</span></div>
+<h2>1ª Corrida do Bombeiro — Circuito Ituiutaba</h2><p class="event-detail">07h · caminhada 3 km · corridas 5 km e 10 km · kids</p><p class="event-place">Ituiutaba/MG · região do Triângulo Mineiro</p><p class="event-extra">Evento confirmado na agenda da organização. A página oficial informa inscrições encerradas.</p><a class="event-link" href="https://sportbro.com.br/v3/1-corrida-do-bombeiro-circuito-ituiutaba" target="_blank" rel="noopener noreferrer">Detalhes oficiais do evento <span>↗</span></a></div>
+</article>
+<article class="event-card" data-event-sports="corrida">
+<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_resultado/2a26d545145fea579ee898be4bba8248.jpeg" alt="Material oficial de kits do Gerê Run Fest 2026" loading="lazy"><span>Material oficial</span></div>
+<div class="event-date"><strong>13</strong><span>DEZ</span><small>DOMINGO</small></div>
+<div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA DE RUA</span></div>
+<h2>Gerê Run Fest 2026</h2><p class="event-detail">07h · 5 km e 8 km</p><p class="event-place">Parque Fernando Costa — ABCZ, Uberaba/MG</p><p class="event-extra">Prova com cronometragem eletrônica, kits e arena pós-evento.</p><a class="event-link" href="https://sportbro.com.br/v3/gere-run-fest-2026" target="_blank" rel="noopener noreferrer">Página oficial, inscrições e regulamento <span>↗</span></a></div>
+</article>
+<article class="event-card" data-event-sports="corrida">
+<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_679d374e97530ab2c195a9a195462ebd.jpeg" alt="Cartaz oficial do ABCZ Walk N’ Run 1ª Kids" loading="lazy"><span>Arte oficial</span></div>
+<div class="event-date"><strong>16</strong><span>DEZ</span><small>QUARTA</small></div>
+<div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA INFANTIL</span><span class="event-status event-status-muted">INSCRIÇÕES ESGOTADAS</span></div>
+<h2>ABCZ Walk N’ Run — 1ª Kids</h2><p class="event-detail">19h · crianças até 12 anos</p><p class="event-place">Parque Fernando Costa — Uberaba/MG</p><p class="event-extra">Evento infantil solidário. A organização informa doação obrigatória de 5 kg de arroz por criança inscrita; inscrições aparecem como esgotadas.</p><a class="event-link" href="https://sportbro.com.br/v3/abcz-walk-n-run-kids-2026" target="_blank" rel="noopener noreferrer">Detalhes oficiais do evento <span>↗</span></a></div>
+</article>
+<article class="event-card" data-event-sports="corrida caminhada">
+<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_4b8ed49eb2bea4ee15f00c651282a392.jpg" alt="Cartaz oficial do 1º Treinão da Nutri — Corra com Propósito" loading="lazy"><span>Arte oficial</span></div>
 <div class="event-date"><strong>19</strong><span>DEZ</span><small>SÁBADO</small></div>
-<div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA · CAMINHADA</span></div>
-<h2>1º Treinão da Nutri — Corra com Propósito</h2><p class="event-detail">Concentração 17h30 · largada 18h · 5 km caminhada, 5 km ou 10 km corrida</p><p class="event-place">Praça Pôr do Sol — Av. Nenê Sabino, Olinda, Uberaba</p><p class="event-extra">Ação solidária. Inscrição: R$ 45 + taxa; participantes também podem contribuir com doações.</p><a class="event-link" href="https://sportbro.com.br/v3/1-treino-da-nutri-corra-com-proposito" target="_blank" rel="noopener noreferrer">Inscrições e informações <span>↗</span></a></div>
+<div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA · CAMINHADA · SOLIDÁRIO</span></div>
+<h2>1º Treinão da Nutri — Corra com Propósito</h2><p class="event-detail">Concentração 17h30 · largada 18h · caminhada 5 km e corrida 5 km ou 10 km</p><p class="event-place">Praça Pôr do Sol — região da Av. Nenê Sabino, Uberaba/MG</p><p class="event-extra">Ação em prol da Casa Amar e Servir. A organização solicita contribuição com brinquedos, roupas, calçados ou alimentos não perecíveis.</p><a class="event-link" href="https://sportbro.com.br/v3/1-treino-da-nutri-corra-com-proposito" target="_blank" rel="noopener noreferrer">Página oficial e inscrição <span>↗</span></a></div>
+</article>
+<article class="event-card" data-event-sports="corrida caminhada">
+<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_9f91ea9244de66a9f3974c9cf7db474a.jpeg" alt="Cartaz oficial da Rotary Run Uberaba 2027" loading="lazy"><span>Arte oficial</span></div>
+<div class="event-date"><strong>31</strong><span>JAN</span><small>DOMINGO</small></div>
+<div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA · CAMINHADA · KIDS</span></div>
+<h2>Rotary Run Uberaba 2027</h2><p class="event-detail">07h · corrida 5 km · caminhada 3 km · corrida kids</p><p class="event-place">Praça Pôr do Sol — Av. Nenê Sabino, 1666, Olinda, Uberaba/MG</p><p class="event-extra">Evento promovido pelos Clubes de Rotary da Área XI do Distrito 4770.</p><a class="event-link" href="https://sportbro.com.br/v3/rotary-run-uberaba-2027" target="_blank" rel="noopener noreferrer">Página oficial, inscrições e regulamento <span>↗</span></a></div>
+</article>
+<article class="event-card" data-event-sports="corrida">
+<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_12bbd960237e7c96d0e045be7411aff8.jpg" alt="Cartaz oficial da Rifaina Run 2027 com a orla da praia" loading="lazy"><span>Arte oficial</span></div>
+<div class="event-date"><strong>14</strong><span>MAR</span><small>DOMINGO</small></div>
+<div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA · REGIÃO AMPLIADA</span><span class="event-status event-status-muted">RIFAINA · SP</span></div>
+<h2>Rifaina Run 2027</h2><p class="event-detail">07h · 5 km · 10 km · Kids Run</p><p class="event-place">Orla da Praia — Av. Calixto Jorge, Rifaina/SP</p><p class="event-extra">Incluído como opção da região ampliada; Rifaina fica fora de Uberaba e do Triângulo Mineiro.</p><a class="event-link" href="https://sportbro.com.br/v3/rifaina-run-2027" target="_blank" rel="noopener noreferrer">Página oficial, inscrições e regulamento <span>↗</span></a></div>
+</article>
+<article class="event-card" data-event-sports="corrida">
+<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_resultado/8c85fef4269a45ef794a89e93bc70af3.jpeg" alt="Cartaz oficial do Vivo para Correr Uberaba 2027 com aviso da nova data" loading="lazy"><span>Arte oficial atualizada</span></div>
+<div class="event-date"><strong>18</strong><span>ABR</span><small>DOMINGO</small></div>
+<div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA DE RUA</span><span class="event-status">NOVA DATA CONFIRMADA</span></div>
+<h2>Vivo para Correr 2027</h2><p class="event-detail">07h30 · 5 km e 10 km</p><p class="event-place">Uberaba/MG · local exato a confirmar pela organização</p><p class="event-extra">A organização publicou comunicado oficial adiando a prova para 18 de abril de 2027; inscrições já realizadas permanecem válidas.</p><a class="event-link" href="https://sportbro.com.br/v3/vivo-para-correr-2027" target="_blank" rel="noopener noreferrer">Comunicado oficial e inscrição <span>↗</span></a></div>
+</article>
+<article class="event-card" data-event-sports="corrida">
+<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_e9d272fe35ed29a6016e93febfb53293.jpeg" alt="Identidade visual oficial do Desafio Geoparque Uberaba 2027" loading="lazy"><span>Identidade oficial</span></div>
+<div class="event-date"><strong>25</strong><span>ABR</span><small>DOMINGO</small></div>
+<div class="event-info"><div class="event-meta"><span class="event-type">TRAIL RUN · CIRCUITO</span></div>
+<h2>Desafio Geoparque Uberaba 2027</h2><p class="event-detail">Etapa Dino: 07h · 5 km e 19 km</p><p class="event-place">Região de Peirópolis — Uberaba/MG</p><p class="event-extra">Circuito oficial com três etapas: Dino (25/04), Chico Xavier (01/08) e Zebu (07/11). Cada etapa pode ser disputada individualmente.</p><a class="event-link" href="https://sportbro.com.br/v3/desafio-geoparque-2027-etapa-1-dino-trail-run" target="_blank" rel="noopener noreferrer">Página oficial do circuito e inscrição <span>↗</span></a></div>
+</article>
+<article class="event-card" data-event-sports="corrida">
+<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_e9d272fe35ed29a6016e93febfb53293.jpeg" alt="Identidade visual oficial do Desafio Geoparque Uberaba 2027" loading="lazy"><span>Identidade oficial</span></div>
+<div class="event-date"><strong>01</strong><span>AGO</span><small>DOMINGO</small></div>
+<div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA DE RUA · CIRCUITO</span></div>
+<h2>Desafio Geoparque — Etapa Chico Xavier</h2><p class="event-detail">01 de agosto de 2027 · horário e distâncias a confirmar</p><p class="event-place">Uberaba/MG</p><p class="event-extra">Etapa anunciada oficialmente pela organização como parte do circuito Desafio Geoparque 2027.</p><a class="event-link" href="https://sportbro.com.br/v3/desafio-geoparque-2027-etapa-1-dino-trail-run" target="_blank" rel="noopener noreferrer">Calendário oficial do circuito <span>↗</span></a></div>
+</article>
+<article class="event-card" data-event-sports="ciclismo">
+<div class="event-image"><img src="https://cimtb.com.br/images/2026/11/araxa-3.jpg" alt="Ciclistas disputando prova de mountain bike na etapa de Araxá da CiMTB" loading="lazy"><span>Foto da etapa de 2026</span></div>
+<div class="event-date"><strong>12–15</strong><span>AGO</span><small>QUINTA A DOMINGO</small></div>
+<div class="event-info"><div class="event-meta"><span class="event-type">CICLISMO · MOUNTAIN BIKE</span><span class="event-status">CALENDÁRIO OFICIAL</span></div>
+<h2>Copa Internacional de Mountain Bike — Araxá 2027</h2><p class="event-detail">12 a 15 de agosto de 2027 · programação a publicar</p><p class="event-place">Araxá/MG · etapa da CiMTB 2027</p><p class="event-extra">Etapa confirmada no calendário oficial da Copa Internacional de Mountain Bike. A foto mostra a competição em Araxá na edição de 2026, não a prova de 2027.</p><a class="event-link" href="https://cimtb.com.br/etapas/araxa-2027/" target="_blank" rel="noopener noreferrer">Site oficial da etapa <span>↗</span></a></div>
+</article>
+<article class="event-card" data-event-sports="corrida">
+<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_53d48ada8b9b69a9cd07515261ccbd50.jpeg" alt="Cartaz oficial Maratona Geoparque Uberaba 2027" loading="lazy"><span>Arte oficial</span></div>
+<div class="event-date"><strong>12</strong><span>SET</span><small>DOMINGO</small></div>
+<div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA · MARATONA</span></div>
+<h2>Maratona Geoparque Uberaba 2027</h2><p class="event-detail">05h · 5 km · 10 km · 21 km · 42 km</p><p class="event-place">Uberaba/MG · arena no Parque Fernando Costa/ABCZ</p><p class="event-extra">Prova organizada pela ACRU, com quatro distâncias para diferentes níveis de corredores.</p><a class="event-link" href="https://sportbro.com.br/v3/maratona-geoparque-uberaba-2027" target="_blank" rel="noopener noreferrer">Página oficial, inscrições e regulamento <span>↗</span></a></div>
+</article>
+<article class="event-card" data-event-sports="corrida">
+<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_e9d272fe35ed29a6016e93febfb53293.jpeg" alt="Identidade visual oficial do Desafio Geoparque Uberaba 2027" loading="lazy"><span>Identidade oficial</span></div>
+<div class="event-date"><strong>07</strong><span>NOV</span><small>DOMINGO</small></div>
+<div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA DE RUA · CIRCUITO</span></div>
+<h2>Desafio Geoparque — Etapa Zebu</h2><p class="event-detail">07 de novembro de 2027 · horário e distâncias a confirmar</p><p class="event-place">Uberaba/MG</p><p class="event-extra">Etapa final anunciada oficialmente para encerrar o circuito Desafio Geoparque 2027.</p><a class="event-link" href="https://sportbro.com.br/v3/desafio-geoparque-2027-etapa-1-dino-trail-run" target="_blank" rel="noopener noreferrer">Calendário oficial do circuito <span>↗</span></a></div>
 </article>
 </div>
 <p class="events-disclaimer">O ÁVORA reúne informações públicas para facilitar a descoberta de eventos. A organização, as inscrições e eventuais alterações são de responsabilidade dos organizadores. Confira os detalhes no link oficial antes de participar.</p>
