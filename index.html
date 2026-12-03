@@ -359,7 +359,7 @@ window.addEventListener('load',()=>{
   setTimeout(()=>{
     const splash=document.getElementById('splash');
     splash.classList.add('hide');
-    setTimeout(()=>{if(!hasAcceptedLegalTerms())showEntryTerms()},560);
+    setTimeout(()=>{if(!hasAcceptedLegalTerms())showEntryTerms();else showCookieConsent()},560);
   },1900);
 });
 
@@ -412,17 +412,19 @@ function finishEntryTerms(){
 function acceptEntryTerms(){
   try{localStorage.setItem(LEGAL_ACCEPT_KEY,'accepted')}catch(e){}
   finishEntryTerms();
+  showCookieConsent();
 }
 document.querySelectorAll('[data-legal]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('legalBody').innerHTML=legalTexts[b.dataset.legal];document.getElementById('legalOverlay').classList.add('open')}));
 function closeLegal(){if(entryTermsActive)return;document.getElementById('legalOverlay').classList.remove('open')}
 document.getElementById('closeLegal').addEventListener('click',closeLegal);
 document.getElementById('legalOverlay').addEventListener('click',e=>{if(e.target.id==='legalOverlay'&&!entryTermsActive)closeLegal()});
 const COOKIE_KEY='avora_cookie_choice_v1';
-function readCookieChoice(){try{return localStorage.getItem(COOKIE_KEY)}catch(e){return null}}
+function readCookieChoice(){try{const raw=localStorage.getItem(COOKIE_KEY);return raw?JSON.parse(raw):null}catch(e){return null}}
+function showCookieConsent(){const choice=readCookieChoice();if(choice?.choice==='accepted'||choice?.choice==='custom')return;document.getElementById('cookieBanner').classList.add('show')}
 function saveCookieChoice(value){try{localStorage.setItem(COOKIE_KEY,JSON.stringify({necessary:true,analytics:false,ads:false,choice:value,savedAt:new Date().toISOString()}))}catch(e){}document.getElementById('cookieBanner').classList.remove('show');document.getElementById('cookieSettings').classList.remove('open')}
 // O aviso de cookies só é exibido depois que a tela de carregamento termina.
 document.getElementById('entryAccept').addEventListener('click',acceptEntryTerms);
-document.getElementById('entryReject').addEventListener('click',finishEntryTerms);
+document.getElementById('entryReject').addEventListener('click',()=>{finishEntryTerms();showCookieConsent()});
 document.getElementById('acceptCookies').addEventListener('click',()=>saveCookieChoice('accepted'));
 document.getElementById('rejectBannerCookies').addEventListener('click',()=>saveCookieChoice('rejected'));
 document.getElementById('openCookieSettings').addEventListener('click',()=>document.getElementById('cookieSettings').classList.add('open'));
