@@ -293,7 +293,7 @@ document.getElementById('signinForm').addEventListener('submit',async e=>{
  const {error}=await avoraSupabase.auth.signInWithPassword({email:document.getElementById('signinEmail').value.trim(),password:document.getElementById('signinPassword').value});
  btn.disabled=false;btn.textContent='Entrar';
  if(error)return setAuthMessage(error.message,true);
- setAuthMessage('Login realizado com sucesso.');await refreshAuthUi();
+ setAuthMessage('Login realizado com sucesso.');await refreshAuthUi();closeModal();
 });
 document.getElementById('googleSignIn').addEventListener('click',async()=>{
  setAuthMessage('Conectando ao Google...');
