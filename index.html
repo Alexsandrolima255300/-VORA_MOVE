@@ -161,6 +161,57 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
  .home-final-cta{margin:22px 0 38px}
 }
 
+
+/* Refinamento visual dos cards de modalidades da página inicial */
+.home-modality-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.home-modality-cards .home-feature-card{
+  min-width:0;min-height:270px;padding:28px 26px 22px;
+  border-radius:20px;display:flex;flex-direction:column;align-items:flex-start;
+  gap:0;position:relative;overflow:hidden;
+  background:linear-gradient(155deg,#1d241d 0%,var(--graphite) 62%);
+  border:1px solid #3a4438;
+  transition:transform .22s ease,border-color .22s ease,background .22s ease
+}
+.home-modality-cards .home-feature-card:before{
+  content:"";position:absolute;left:0;top:0;width:100%;height:3px;
+  background:linear-gradient(90deg,var(--green),#b7ff0030 72%,transparent)
+}
+.home-modality-cards .home-feature-card:hover{
+  transform:translateY(-4px);border-color:#78932c;
+  background:linear-gradient(155deg,#222b20 0%,var(--graphite) 70%)
+}
+.home-modality-cards .card-icon{
+  width:50px;height:50px;flex:0 0 50px;margin:0 0 24px;
+  border-radius:15px;background:#b7ff0010;border:1px solid #b7ff0060
+}
+.home-modality-cards .card-icon svg{width:24px;height:24px}
+.home-modality-cards .home-feature-card h3{font-size:1.28rem;line-height:1.2;margin:0 0 10px}
+.home-modality-cards .home-feature-card p{
+  font-size:.96rem;line-height:1.65;margin:0;color:#b5bdb3;
+  max-width:34ch;min-height:4.9em
+}
+.home-modality-cards .home-card-link{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin-top:auto;padding:17px 0 2px;
+  border-top:1px solid #ffffff18;color:var(--green);font-size:.9rem;
+  letter-spacing:.01em
+}
+.home-modality-cards .home-card-link span{font-size:1.15rem;line-height:1}
+@media(max-width:900px) and (min-width:721px){
+  .home-modality-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-modality-cards .home-feature-card:last-child{grid-column:1/-1}
+}
+@media(max-width:720px){
+  .home-modality-cards{grid-template-columns:1fr;gap:14px}
+  .home-modality-cards .home-feature-card{min-height:0;padding:23px 21px 18px}
+  .home-modality-cards .home-feature-card p{min-height:0;margin-bottom:24px}
+  .home-modality-cards .card-icon{margin-bottom:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-modality-cards .home-feature-card{transition:none}
+  .home-modality-cards .home-feature-card:hover{transform:none}
+}
+
 </style>
 </head>
 <body>
