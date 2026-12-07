@@ -1565,6 +1565,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
       <div><strong id="gpsTime" style="display:block;font-size:1.5rem;color:#fff">00:00</strong><span style="color:#b7beb6;font-size:.78rem">Tempo</span></div>
       <div><strong id="gpsPace" style="display:block;font-size:1.5rem;color:#fff">--:--</strong><span id="gpsPaceLabel" style="color:#b7beb6;font-size:.78rem">Ritmo /km</span></div>
     </div>
+    <p id="gpsAvg" style="margin:8px 0 0;color:#CBFC40;font-size:.85rem;font-weight:800;text-align:center">Ritmo médio: --</p>
     <p id="gpsStatus" role="status" aria-live="polite" style="margin:10px 0 0;color:#b7beb6;font-size:.82rem;text-align:center">Buscando sinal de GPS...</p>
   </div>
   <div style="position:absolute;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:500;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
@@ -1591,7 +1592,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
 (() => {
   const $=id=>document.getElementById(id);
   if(!$('gpsPanel'))return;
-  let mode='corrida',watchId=null,points=[],distanceM=0,elapsed=0,startedAt=null,timer=null,paused=false,wakeLock=null;
+  let mode='corrida',watchId=null,points=[],samples=[],distanceM=0,elapsed=0,startedAt=null,timer=null,paused=false,wakeLock=null;
   const fmtTime=sec=>{sec=Math.floor(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return (h?String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')};
   function haversine(a,b){const R=6371000,dLat=(b.lat-a.lat)*Math.PI/180,dLon=(b.lon-a.lon)*Math.PI/180;const x=Math.sin(dLat/2)**2+Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
   let map=null,line=null,marker=null;
@@ -1608,15 +1609,20 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
       map.setView(last,Math.max(map.getZoom(),16));}
   }
   function render(){const km=distanceM/1000;$('gpsDistance').textContent=km.toFixed(2).replace('.',',')+' km';$('gpsTime').textContent=fmtTime(elapsed);
-    if(mode==='ciclismo'){$('gpsPaceLabel').textContent='Velocidade média';$('gpsPace').textContent=elapsed>5&&km>0?(km/(elapsed/3600)).toFixed(1).replace('.',',')+' km/h':'--'}
-    else{$('gpsPaceLabel').textContent='Ritmo /km';if(km>0.05&&elapsed>5){const pace=elapsed/km;$('gpsPace').textContent=Math.floor(pace/60)+':'+String(Math.floor(pace%60)).padStart(2,'0')}else $('gpsPace').textContent='--:--'}
+    const recent=samples.filter(x=>elapsed-x.t<=45);
+    let curKmH=null;
+    if(recent.length>1){const a=recent[0],b=recent[recent.length-1];if(b.t-a.t>=8&&b.d-a.d>=15)curKmH=((b.d-a.d)/1000)/((b.t-a.t)/3600)}
+    if(mode==='ciclismo'){$('gpsPaceLabel').textContent='Velocidade atual';$('gpsPace').textContent=curKmH?curKmH.toFixed(1).replace('.',',')+' km/h':'--'}
+    else{$('gpsPaceLabel').textContent='Ritmo atual /km';if(curKmH){const pace=3600/curKmH;$('gpsPace').textContent=Math.floor(pace/60)+':'+String(Math.floor(pace%60)).padStart(2,'0')}else $('gpsPace').textContent='--:--'}
+    const avg=km>0.05&&elapsed>5?(mode==='ciclismo'?(km/(elapsed/3600)).toFixed(1).replace('.',',')+' km/h':Math.floor(elapsed/km/60)+':'+String(Math.floor(elapsed/km%60)).padStart(2,'0')+' /km'):'--';
+    $('gpsAvg').textContent=(mode==='ciclismo'?'Velocidade média: ':'Ritmo médio: ')+avg;
     draw()}
   document.querySelectorAll('[data-gps-mode]').forEach(b=>b.addEventListener('click',()=>{if(watchId)return;mode=b.dataset.gpsMode;
     document.querySelectorAll('[data-gps-mode]').forEach(x=>{const on=x===b;x.style.background=on?'':'transparent';x.style.color=on?'':'var(--white)';x.style.border=on?'':'1px solid #64705f'});render()}));
   async function lock(){try{wakeLock=await navigator.wakeLock?.request('screen')}catch(e){}}
   $('gpsStart').addEventListener('click',()=>{
     if(!navigator.geolocation){$('gpsStatus').textContent='Este aparelho não oferece GPS ao navegador.';return}
-    points=[];distanceM=0;elapsed=0;paused=false;startedAt=Date.now();lock();
+    points=[];samples=[];distanceM=0;elapsed=0;paused=false;startedAt=Date.now();lock();
     $('gpsSummary').hidden=true;$('gpsOverlay').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>{draw();map&&map.invalidateSize()},80);
     $('gpsStatus').textContent='Buscando sinal de GPS...';
     timer=setInterval(()=>{if(!paused){elapsed=(Date.now()-startedAt)/1000;render()}},500);
@@ -1626,7 +1632,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
       if(p.acc>250){$('gpsStatus').textContent='Sinal fraco, aguardando precisão...';return}
       const last=points[points.length-1];
       if(last){const d=haversine(last,p);if(d<3)return;if(d>200){points.push(p);return}distanceM+=d}
-      points.push(p);$('gpsStatus').textContent='Registrando... precisão de '+Math.round(p.acc)+' m';render();
+      points.push(p);samples.push({t:elapsed,d:distanceM});$('gpsStatus').textContent='Registrando... precisão de '+Math.round(p.acc)+' m';render();
     },err=>{$('gpsStatus').textContent=err.code===1?'Permita o acesso à localização para registrar com GPS.':'Não foi possível obter o GPS agora.'},{enableHighAccuracy:true,maximumAge:1000,timeout:20000});
   });
   $('gpsPause').addEventListener('click',()=>{paused=!paused;$('gpsPause').textContent=paused?'Continuar':'Pausar';
