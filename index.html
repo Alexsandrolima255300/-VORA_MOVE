@@ -546,8 +546,15 @@ refreshAuthUi();
 </script>
 
 <script>
-function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const page=document.getElementById('page-'+name);if(page)page.classList.add('active');document.querySelectorAll('.nav-item').forEach(b=>{const active=b.dataset.page===name;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo({top:0,behavior:'smooth'})}
+const routeConfig={inicio:{path:'/',title:'ÁVORA — Comunidade em Movimento',description:'O movimento é melhor quando é junto. Conecte-se por meio da corrida, caminhada e ciclismo em Uberaba e região.'},eventos:{path:'/eventos',title:'Eventos | ÁVORA',description:'Encontre corridas, caminhadas e eventos de ciclismo em Uberaba e região.'},comunidade:{path:'/comunidade',title:'Comunidade | ÁVORA',description:'Conheça pessoas, grupos e histórias de quem vive o movimento com o ÁVORA.'},perfil:{path:'/perfil',title:'Perfil | ÁVORA',description:'Monte seu perfil no ÁVORA e escolha o que deseja compartilhar.'},evolucao:{path:'/evolucao',title:'Minha evolução | ÁVORA',description:'Registre suas atividades e acompanhe sua própria evolução, sem rankings.'},adm:{path:'/admin',title:'Painel administrativo | ÁVORA',description:'Área administrativa restrita.'}};
+const pageByPath=Object.fromEntries(Object.entries(routeConfig).map(([key,value])=>[value.path,key]));
+function applyRouteMeta(name){const config=routeConfig[name]||routeConfig.inicio;document.title=config.title;const desc=document.querySelector('meta[name="description"]');if(desc)desc.content=config.description;const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href='https://avora-azure-six.vercel.app'+config.path;const robots=document.querySelector('meta[name="robots"]');if(robots)robots.content=name==='adm'?'noindex,nofollow':'index,follow';const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.content=config.title;const ogDesc=document.querySelector('meta[property="og:description"]');if(ogDesc)ogDesc.content=config.description;const ogUrl=document.querySelector('meta[property="og:url"]');if(ogUrl)ogUrl.content='https://avora-azure-six.vercel.app'+config.path}
+function showPage(name,options={}){if(!routeConfig[name])name='inicio';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const page=document.getElementById('page-'+name);if(page)page.classList.add('active');document.querySelectorAll('.nav-item,.desktop-nav a').forEach(b=>{const active=b.dataset.page===name||b.dataset.route===name;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});applyRouteMeta(name);if(!options.fromHistory){const url=routeConfig[name].path+(name==='eventos'&&location.search?location.search:'');if(location.pathname!==routeConfig[name].path)history.pushState({page:name},'',url)}window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(name==='eventos'&&window.avoraApplyEventQuery)window.avoraApplyEventQuery()}
+function routeFromLocation(){showPage(pageByPath[location.pathname]||'inicio',{fromHistory:true})}
 document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('.desktop-nav a[data-route]').forEach(a=>a.addEventListener('click',event=>{event.preventDefault();showPage(a.dataset.route)}));
+window.addEventListener('popstate',routeFromLocation);
+routeFromLocation();
 function openModal(){document.getElementById('modal').classList.add('open');showAuthPanel('signup');refreshAuthUi()}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
 document.getElementById('createAccount').addEventListener('click',openModal);document.getElementById('closeModal').addEventListener('click',closeModal);document.getElementById('closeAuth').addEventListener('click',closeModal);document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
@@ -560,7 +567,7 @@ window.addEventListener('load',()=>{
     const splash=document.getElementById('splash');
     splash.classList.add('hide');
     setTimeout(()=>{if(!hasAcceptedLegalTerms())showEntryTerms();else showCookieConsent()},560);
-  },1900);
+  },700);
 });
 
 const legalTexts = {
@@ -604,28 +611,20 @@ const legalTexts = {
 let entryTermsActive=false;
 const LEGAL_ACCEPT_KEY='avora_legal_terms_accepted_v1';
 function hasAcceptedLegalTerms(){try{return localStorage.getItem(LEGAL_ACCEPT_KEY)==='accepted'}catch(e){return false}}
-function showEntryTerms(){
-  document.getElementById('entryLegalBar').classList.add('show');
-}
-function finishEntryTerms(){
-  document.getElementById('entryLegalBar').classList.remove('show');
-}
-function acceptEntryTerms(){
-  try{localStorage.setItem(LEGAL_ACCEPT_KEY,'accepted')}catch(e){}
-  finishEntryTerms();
-  showCookieConsent();
-}
+function showEntryTerms(){document.getElementById('entryLegalBar').classList.add('show');document.body.classList.add('cookie-consent-open')}
+function finishEntryTerms(){document.getElementById('entryLegalBar').classList.remove('show');document.body.classList.remove('cookie-consent-open')}
+function acceptEntryTerms(){try{localStorage.setItem(LEGAL_ACCEPT_KEY,'accepted')}catch(e){}saveCookieChoice('accepted');finishEntryTerms()}
 document.querySelectorAll('[data-legal]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('legalBody').innerHTML=legalTexts[b.dataset.legal];document.getElementById('legalOverlay').classList.add('open')}));
 function closeLegal(){if(entryTermsActive)return;document.getElementById('legalOverlay').classList.remove('open')}
 document.getElementById('closeLegal').addEventListener('click',closeLegal);
 document.getElementById('legalOverlay').addEventListener('click',e=>{if(e.target.id==='legalOverlay'&&!entryTermsActive)closeLegal()});
 const COOKIE_KEY='avora_cookie_choice_v1';
 function readCookieChoice(){try{const raw=localStorage.getItem(COOKIE_KEY);return raw?JSON.parse(raw):null}catch(e){return null}}
-function showCookieConsent(){const choice=readCookieChoice();if(choice?.choice==='accepted'||choice?.choice==='custom')return;document.getElementById('cookieBanner').classList.add('show')}
-function saveCookieChoice(value){try{localStorage.setItem(COOKIE_KEY,JSON.stringify({necessary:true,analytics:false,ads:false,choice:value,savedAt:new Date().toISOString()}))}catch(e){}document.getElementById('cookieBanner').classList.remove('show');document.getElementById('cookieSettings').classList.remove('open')}
+function showCookieConsent(){const choice=readCookieChoice();if(['accepted','custom','rejected'].includes(choice?.choice))return;showEntryTerms()}
+function saveCookieChoice(value){try{localStorage.setItem(COOKIE_KEY,JSON.stringify({necessary:true,analytics:false,ads:false,choice:value,savedAt:new Date().toISOString()}))}catch(e){}document.getElementById('cookieBanner').classList.remove('show');document.getElementById('cookieSettings').classList.remove('open');if(['accepted','custom','rejected'].includes(value))finishEntryTerms()}
 // O aviso de cookies só é exibido depois que a tela de carregamento termina.
 document.getElementById('entryAccept').addEventListener('click',acceptEntryTerms);
-document.getElementById('entryReject').addEventListener('click',()=>{finishEntryTerms();showCookieConsent()});
+document.getElementById('entryReject').addEventListener('click',()=>{try{localStorage.setItem(LEGAL_ACCEPT_KEY,'accepted')}catch(e){}saveCookieChoice('rejected');finishEntryTerms()});
 document.getElementById('acceptCookies').addEventListener('click',()=>saveCookieChoice('accepted'));
 document.getElementById('rejectBannerCookies').addEventListener('click',()=>saveCookieChoice('rejected'));
 document.getElementById('openCookieSettings').addEventListener('click',()=>document.getElementById('cookieSettings').classList.add('open'));
