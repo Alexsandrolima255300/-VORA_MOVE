@@ -237,6 +237,11 @@ html.anim .rv.in{opacity:1;transform:none}
 .card:hover:before,.group-card:hover:before,.event-card:hover:before{opacity:1}
 .nav-item[aria-current="page"] svg,.bottom-nav a[aria-current="page"] svg{animation:avoraBounce 1.6s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.hero h1 .w>span,.hero-rotator .rot-word,#avoraGrain{animation:none!important}#avoraWipe,#avoraCursor{display:none}}
+
+/* Correção split text: gradiente só na parte final do título */
+.hero h1 .w,.hero h1 .w>span{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit;animation-name:avoraWordIn}
+.hero h1>span{background:none;color:inherit}
+.hero h1>span .w>span{background:linear-gradient(90deg,#b7ff00,#eaffb0,#b7ff00);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ÁVORA","url":"https://avora-azure-six.vercel.app/","description":"Comunidade de corrida, caminhada e ciclismo em Uberaba e região."}</script>
 </head>
