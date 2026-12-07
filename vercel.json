@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/eventos", "destination": "/index.html" },
+    { "source": "/comunidade", "destination": "/index.html" },
+    { "source": "/perfil", "destination": "/index.html" },
+    { "source": "/evolucao", "destination": "/index.html" },
+    { "source": "/admin", "destination": "/index.html" }
+  ]
+}

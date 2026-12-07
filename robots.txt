@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Sitemap: https://avora-azure-six.vercel.app/sitemap.xml
