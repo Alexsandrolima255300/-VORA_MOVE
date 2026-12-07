@@ -216,6 +216,27 @@ html.anim .rv.in{opacity:1;transform:none}
 .tag{transition:transform .3s,border-color .3s}
 .tag:hover{transform:translateY(-3px);border-color:var(--green)}
 @media(prefers-reduced-motion:reduce){.hero:before,.hero:after,.hero .streak,.hero h1 span,.avora-marquee-track{animation:none!important}}
+
+/* Ainda mais animação (avora-anim3) */
+@keyframes avoraWordIn{from{opacity:0;transform:translateY(110%) rotate(4deg)}to{opacity:1;transform:none}}
+@keyframes avoraFlip{0%{transform:translateY(100%);opacity:0}12%,88%{transform:none;opacity:1}100%{transform:translateY(-100%);opacity:0}}
+@keyframes avoraWipe{from{transform:translateX(-110%) skewX(-12deg)}to{transform:translateX(110%) skewX(-12deg)}}
+@keyframes avoraGrain{0%,100%{transform:translate(0,0)}25%{transform:translate(-2%,1%)}50%{transform:translate(1%,-2%)}75%{transform:translate(2%,2%)}}
+@keyframes avoraBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.hero h1 .w>span{display:inline-block;animation:avoraWordIn .85s cubic-bezier(.22,1,.36,1) both}
+.hero-rotator{display:flex;align-items:center;gap:10px;margin-top:26px;font-weight:800;color:#c4cbc3}
+.hero-rotator .rot-window{display:inline-block;height:1.5em;overflow:hidden;vertical-align:bottom}
+.hero-rotator .rot-word{display:block;color:var(--green);text-transform:uppercase;letter-spacing:.1em;animation:avoraFlip 2.4s cubic-bezier(.22,1,.36,1) both}
+#avoraWipe{position:fixed;inset:0;background:linear-gradient(100deg,transparent 0,#b7ff00 45%,#b7ff00 55%,transparent 100%);opacity:.9;pointer-events:none;z-index:9998;transform:translateX(-110%) skewX(-12deg)}
+#avoraWipe.go{animation:avoraWipe .65s cubic-bezier(.65,0,.35,1) both}
+#avoraGrain{position:fixed;inset:-4%;pointer-events:none;z-index:9997;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:avoraGrain .9s steps(4) infinite}
+#avoraCursor{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(183,255,0,.09),transparent 65%);transform:translate(-50%,-50%);left:-400px;top:-400px}
+.card,.group-card,.event-card{position:relative;overflow:hidden}
+.card:before,.group-card:before,.event-card:before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(183,255,0,.13),transparent 60%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover:before,.group-card:hover:before,.event-card:hover:before{opacity:1}
+.nav-item[aria-current="page"] svg,.bottom-nav a[aria-current="page"] svg{animation:avoraBounce 1.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.hero h1 .w>span,.hero-rotator .rot-word,#avoraGrain{animation:none!important}#avoraWipe,#avoraCursor{display:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ÁVORA","url":"https://avora-azure-six.vercel.app/","description":"Comunidade de corrida, caminhada e ciclismo em Uberaba e região."}</script>
 </head>
@@ -1271,6 +1292,65 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
       visual.style.transform='perspective(900px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-4px)';
     });
     visual.addEventListener('mouseleave',()=>{visual.style.transform='';});
+  }
+})();
+</script>
+
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  // Split text no título principal
+  const h1=document.querySelector('.hero h1');
+  if(h1){
+    let d=0;
+    const wrap=node=>{
+      [...node.childNodes].forEach(n=>{
+        if(n.nodeType===3){
+          const frag=document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(part=>{
+            if(!part.trim()){frag.appendChild(document.createTextNode(part));return;}
+            const w=document.createElement('span');w.className='w';
+            const inner=document.createElement('span');inner.textContent=part;
+            inner.style.animationDelay=(d++*110)+'ms';w.appendChild(inner);frag.appendChild(w);
+          });
+          n.replaceWith(frag);
+        }else if(n.nodeType===1)wrap(n);
+      });
+    };
+    wrap(h1);
+  }
+  // Palavra rotativa
+  const actions=document.querySelector('.hero-actions');
+  if(actions){
+    const rot=document.createElement('div');rot.className='hero-rotator';
+    rot.innerHTML='<span>Hoje é dia de</span><span class="rot-window"><span class="rot-word">corrida</span></span>';
+    actions.after(rot);
+    const words=['corrida','caminhada','ciclismo'];let wi=0;
+    setInterval(()=>{wi=(wi+1)%words.length;const el=rot.querySelector('.rot-word');
+      el.style.animation='none';void el.offsetWidth;el.textContent=words[wi];el.style.animation='';},2400);
+  }
+  // Wipe verde ao trocar de página
+  const wipe=document.createElement('div');wipe.id='avoraWipe';document.body.appendChild(wipe);
+  document.addEventListener('click',e=>{
+    if(e.target.closest('[data-route]')){wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go');}
+  });
+  // Grain de filme
+  const grain=document.createElement('div');grain.id='avoraGrain';document.body.appendChild(grain);
+  // Spotlight nos cards + brilho seguindo o cursor + botões magnéticos
+  if(matchMedia('(pointer:fine)').matches){
+    const glow=document.createElement('div');glow.id='avoraCursor';document.body.appendChild(glow);
+    addEventListener('mousemove',e=>{
+      glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';
+      const card=e.target.closest&&e.target.closest('.card,.group-card,.event-card');
+      if(card){const r=card.getBoundingClientRect();
+        card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+        card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');}
+    },{passive:true});
+    document.querySelectorAll('.pill').forEach(btn=>{
+      btn.addEventListener('mousemove',e=>{const r=btn.getBoundingClientRect();
+        btn.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.28-2)+'px)';});
+      btn.addEventListener('mouseleave',()=>{btn.style.transform='';});
+    });
   }
 })();
 </script>
