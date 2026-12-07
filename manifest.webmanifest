@@ -1,0 +1,26 @@
+{
+  "name": "ÁVORA — Comunidade em Movimento",
+  "short_name": "ÁVORA",
+  "description": "Corrida, caminhada e ciclismo: grupos, eventos, encontros e histórias.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080A09",
+  "theme_color": "#080A09",
+  "icons": [
+    {
+      "src": "/IMG_20261202_092256.png",
+      "sizes": "654x495",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
