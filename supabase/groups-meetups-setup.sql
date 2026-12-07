@@ -67,3 +67,37 @@ create policy "Users can rsvp" on public.meetup_rsvps
   for insert to authenticated with check ((select auth.uid()) = user_id);
 create policy "Users can cancel rsvp" on public.meetup_rsvps
   for delete to authenticated using ((select auth.uid()) = user_id);
+
+-- ADM: faz tudo que um usuário comum faz e ainda modera o conteúdo dos outros.
+-- Usuário comum NÃO tem estas políticas: só mexe no que é dele.
+-- Admin é quem tem app_metadata.role = 'admin' no Supabase Auth.
+
+drop policy if exists "Admins can update all groups" on public.activity_groups;
+drop policy if exists "Admins can delete all groups" on public.activity_groups;
+create policy "Admins can update all groups" on public.activity_groups
+  for update to authenticated
+  using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
+  with check ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+create policy "Admins can delete all groups" on public.activity_groups
+  for delete to authenticated
+  using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+
+drop policy if exists "Admins can remove group members" on public.group_members;
+create policy "Admins can remove group members" on public.group_members
+  for delete to authenticated
+  using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+
+drop policy if exists "Admins can update all meetups" on public.meetups;
+drop policy if exists "Admins can delete all meetups" on public.meetups;
+create policy "Admins can update all meetups" on public.meetups
+  for update to authenticated
+  using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
+  with check ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+create policy "Admins can delete all meetups" on public.meetups
+  for delete to authenticated
+  using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+
+drop policy if exists "Admins can remove meetup rsvps" on public.meetup_rsvps;
+create policy "Admins can remove meetup rsvps" on public.meetup_rsvps
+  for delete to authenticated
+  using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
