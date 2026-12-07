@@ -242,6 +242,11 @@ html.anim .rv.in{opacity:1;transform:none}
 .hero h1 .w,.hero h1 .w>span{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit;animation-name:avoraWordIn}
 .hero h1>span{background:none;color:inherit}
 .hero h1>span .w>span{background:linear-gradient(90deg,#b7ff00,#eaffb0,#b7ff00);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Título do hero: anima uma vez e para (sem loop) */
+.hero h1 span{animation:none}
+.hero h1 .w>span{animation:avoraWordIn .85s cubic-bezier(.22,1,.36,1) both}
+.hero h1>span .w>span{background:linear-gradient(90deg,#b7ff00,#d8ff70);-webkit-background-clip:text;background-clip:text;color:transparent}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ÁVORA","url":"https://avora-azure-six.vercel.app/","description":"Comunidade de corrida, caminhada e ciclismo em Uberaba e região."}</script>
 </head>
