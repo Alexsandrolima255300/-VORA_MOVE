@@ -262,6 +262,7 @@ html.anim .rv.in{opacity:1;transform:none}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ÁVORA","url":"https://avora-azure-six.vercel.app/","description":"Comunidade de corrida, caminhada e ciclismo em Uberaba e região."}</script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>#gpsMap .leaflet-tile-pane{filter:invert(92%) hue-rotate(185deg) brightness(.92) contrast(.92) saturate(.55)}</style>
 </head>
 <body>
 <div class="splash" id="splash" aria-label="Carregando ÁVORA"><img class="splash-name" src="https://raw.githubusercontent.com/Alexsandrolima255300/-VORA_MOVE/3fc9de670abcda0c97adc48a9bd029e6e09141bc/IMG_20261202_092256.png" alt="ÁVORA"></div>
@@ -1567,7 +1568,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
   function draw(){
     if(!window.L)return;
     if(!map){map=L.map('gpsMap',{zoomControl:false,attributionControl:false}).setView([-19.747,-47.938],14);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:20,subdomains:'abcd',detectRetina:true}).addTo(map);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,detectRetina:true}).addTo(map);
       line=L.polyline([],{color:'#CBFC40',weight:7,opacity:.95}).addTo(map);}
     setTimeout(()=>map.invalidateSize(),50);
     if(points.length){const ll=points.map(p=>[p.lat,p.lon]);line.setLatLngs(ll);
