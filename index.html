@@ -588,18 +588,8 @@ html.anim .rv.in{opacity:1;transform:none}
         <button type="button" class="pill" data-gps-mode="caminhada" style="background:transparent;color:var(--white);border:1px solid #64705f">Caminhada</button>
         <button type="button" class="pill" data-gps-mode="ciclismo" style="background:transparent;color:var(--white);border:1px solid #64705f">Ciclismo</button>
       </div>
-      <div class="profile-stats profile-stats-three">
-        <div class="profile-stat"><strong id="gpsDistance">0,00 km</strong><span>Distância</span></div>
-        <div class="profile-stat"><strong id="gpsTime">00:00</strong><span>Tempo</span></div>
-        <div class="profile-stat"><strong id="gpsPace">--:--</strong><span id="gpsPaceLabel">Ritmo /km</span></div>
-      </div>
-      <div id="gpsMap" style="width:100%;height:320px;border:1px solid var(--line);border-radius:16px;background:#0b0f0c;margin-top:14px;z-index:1"></div>
-      <p class="profile-help" id="gpsStatus" role="status" aria-live="polite">Pronto para começar. Mantenha a tela ligada durante a atividade.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
-        <button type="button" class="pill" id="gpsStart">Iniciar</button>
-        <button type="button" class="pill" id="gpsPause" hidden style="background:transparent;color:var(--white);border:1px solid #64705f">Pausar</button>
-        <button type="button" class="pill" id="gpsFinish" hidden>Finalizar e salvar</button>
-        <button type="button" class="pill" id="gpsDiscard" hidden style="background:transparent;color:var(--white);border:1px solid #64705f">Descartar</button>
+        <button type="button" class="pill" id="gpsStart">Iniciar atividade</button>
       </div>
     </section>
   <div id="evolutionGuest" class="empty-panel"><div class="eyebrow">Sua jornada</div><h2>Acompanhe sua evolução.</h2><p>Registre atividades e acompanhe seu próprio caminho, sem ranking e sem comparação com outras pessoas.</p><div class="guest-preview"><div class="guest-preview-label">Prévia ilustrativa de evolução</div><div class="guest-preview-row"><strong>Atividades registradas</strong><span>Seu histórico</span></div><div class="guest-preview-row"><span>Distância e tempo</span><span>Seu progresso</span></div><div class="guest-preview-row"><span>Privacidade</span><span>Seus dados, seu controle</span></div></div><button class="pill" type="button" onclick="openModal()">Criar conta</button> <button class="header-login" type="button" onclick="openModal();showAuthPanel('signin')">Já tenho conta</button></div>
@@ -1577,12 +1567,12 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
   function draw(){
     if(!window.L)return;
     if(!map){map=L.map('gpsMap',{zoomControl:false,attributionControl:false}).setView([-19.747,-47.938],14);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map);
-      line=L.polyline([],{color:'#7ac70c',weight:6}).addTo(map);}
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:20,subdomains:'abcd',detectRetina:true}).addTo(map);
+      line=L.polyline([],{color:'#CBFC40',weight:7,opacity:.95}).addTo(map);}
     setTimeout(()=>map.invalidateSize(),50);
     if(points.length){const ll=points.map(p=>[p.lat,p.lon]);line.setLatLngs(ll);
       const last=ll[ll.length-1];
-      if(!marker)marker=L.circleMarker(last,{radius:9,color:'#fff',weight:3,fillColor:'#7ac70c',fillOpacity:1}).addTo(map);
+      if(!marker)marker=L.circleMarker(last,{radius:9,color:'#fff',weight:3,fillColor:'#CBFC40',fillOpacity:1}).addTo(map);
       else marker.setLatLng(last);
       map.setView(last,Math.max(map.getZoom(),16));}
   }
@@ -1596,7 +1586,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
   $('gpsStart').addEventListener('click',()=>{
     if(!navigator.geolocation){$('gpsStatus').textContent='Este aparelho não oferece GPS ao navegador.';return}
     points=[];distanceM=0;elapsed=0;paused=false;startedAt=Date.now();lock();
-    $('gpsStart').hidden=true;$('gpsPause').hidden=false;$('gpsFinish').hidden=false;$('gpsDiscard').hidden=false;
+    $('gpsOverlay').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>{draw();map&&map.invalidateSize()},80);
     $('gpsStatus').textContent='Buscando sinal de GPS...';
     timer=setInterval(()=>{if(!paused){elapsed=(Date.now()-startedAt)/1000;render()}},500);
     watchId=navigator.geolocation.watchPosition(pos=>{
@@ -1612,7 +1602,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     if(paused){elapsed=(Date.now()-startedAt)/1000;$('gpsStatus').textContent='Pausado.'}
     else{startedAt=Date.now()-elapsed*1000;$('gpsStatus').textContent='Registrando...'}});
   function stop(){if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;clearInterval(timer);wakeLock?.release().catch(()=>{});
-    $('gpsStart').hidden=false;$('gpsPause').hidden=true;$('gpsFinish').hidden=true;$('gpsDiscard').hidden=true;$('gpsPause').textContent='Pausar';paused=false}
+    $('gpsOverlay').hidden=true;document.body.style.overflow='';$('gpsPause').textContent='Pausar';paused=false}
   $('gpsDiscard').addEventListener('click',()=>{stop();points=[];distanceM=0;elapsed=0;$('gpsStatus').textContent='Atividade descartada.';render()});
   $('gpsFinish').addEventListener('click',async()=>{
     const km=distanceM/1000,minutes=Math.max(1,Math.round(elapsed/60));stop();
@@ -1632,4 +1622,21 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
   render();
 })();
 </script>
+
+<div id="gpsOverlay" hidden style="position:fixed;inset:0;z-index:200;background:#080A09">
+  <div id="gpsMap" style="position:absolute;inset:0;background:#0b0f0c"></div>
+  <div style="position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;z-index:500;background:rgba(8,10,9,.82);backdrop-filter:blur(14px);border:1px solid rgba(203,252,64,.35);border-radius:20px;padding:16px">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center">
+      <div><strong id="gpsDistance" style="display:block;font-size:1.5rem;color:#CBFC40">0,00 km</strong><span style="color:#b7beb6;font-size:.78rem">Distância</span></div>
+      <div><strong id="gpsTime" style="display:block;font-size:1.5rem;color:#fff">00:00</strong><span style="color:#b7beb6;font-size:.78rem">Tempo</span></div>
+      <div><strong id="gpsPace" style="display:block;font-size:1.5rem;color:#fff">--:--</strong><span id="gpsPaceLabel" style="color:#b7beb6;font-size:.78rem">Ritmo /km</span></div>
+    </div>
+    <p id="gpsStatus" role="status" aria-live="polite" style="margin:10px 0 0;color:#b7beb6;font-size:.82rem;text-align:center">Buscando sinal de GPS...</p>
+  </div>
+  <div style="position:absolute;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:500;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+    <button type="button" class="pill" id="gpsPause" style="min-width:120px;padding:16px 22px;font-size:1rem">Pausar</button>
+    <button type="button" class="pill" id="gpsFinish" style="min-width:120px;padding:16px 22px;font-size:1rem;background:#fff">Parar e salvar</button>
+    <button type="button" class="pill" id="gpsDiscard" style="min-width:110px;padding:16px 22px;font-size:1rem;background:rgba(8,10,9,.85);color:#fff;border:1px solid #64705f">Descartar</button>
+  </div>
+</div>
 </body></html>
