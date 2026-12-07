@@ -247,6 +247,13 @@ html.anim .rv.in{opacity:1;transform:none}
 .hero h1 span{animation:none}
 .hero h1 .w>span{animation:avoraWordIn .85s cubic-bezier(.22,1,.36,1) both}
 .hero h1>span .w>span{background:linear-gradient(90deg,#b7ff00,#d8ff70);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.group-join{margin-top:16px;width:100%}
+.group-join.joined{background:transparent;color:var(--green);border:1px solid var(--green)}
+.meetup-card{background:var(--graphite);border:1px solid var(--line);border-radius:18px;padding:24px}
+.meetup-card h3{margin:12px 0 8px;font-size:1.15rem}
+.meetup-card p{color:var(--muted);line-height:1.55;margin:0 0 12px;font-size:.94rem;white-space:pre-line}
+.meetup-when{color:var(--green);font-weight:850}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ÁVORA","url":"https://avora-azure-six.vercel.app/","description":"Comunidade de corrida, caminhada e ciclismo em Uberaba e região."}</script>
 </head>
@@ -417,6 +424,28 @@ html.anim .rv.in{opacity:1;transform:none}
 <label>Visibilidade<select id="groupVisibility"><option value="public">Público — aparece na Comunidade</option><option value="private">Privado — só você vê</option></select></label>
 <button class="pill" id="submitGroup" type="submit">Criar grupo</button>
 <p id="groupFormMessage" class="group-message" role="status" aria-live="polite"></p>
+</form></section>
+</section>
+
+<section id="meetupsSection" aria-label="Treinos e encontros">
+<div class="groups-head"><div><div class="eyebrow">Treinos e encontros</div><h2>Próximos encontros</h2></div>
+<button class="pill" type="button" id="openMeetupForm">Criar treino</button></div>
+<div id="meetupsList"><p class="groups-empty">Carregando encontros...</p></div>
+<section class="group-form-panel" id="meetupFormPanel" hidden>
+<div class="story-panel-head"><div><div class="eyebrow">Novo encontro</div><h2>Criar treino</h2></div><button type="button" class="story-close" id="closeMeetupForm" aria-label="Fechar formulário">×</button></div>
+<p class="story-help">Marque um treino ou encontro e outras pessoas podem confirmar presença.</p>
+<form id="createMeetupForm" class="group-form">
+<label>Título<input id="meetupTitle" type="text" maxlength="80" minlength="3" placeholder="Ex.: Corrida leve de sábado" required></label>
+<div class="group-form-row">
+<label>Modalidade<select id="meetupModality" required><option value="corrida">Corrida</option><option value="ciclismo">Ciclismo</option><option value="caminhada">Caminhada</option></select></label>
+<label>Data e hora<input id="meetupWhen" type="datetime-local" required></label></div>
+<div class="group-form-row">
+<label>Cidade<input id="meetupCity" type="text" maxlength="60" placeholder="Ex.: Uberaba-MG" required></label>
+<label>Ponto de encontro<input id="meetupPlace" type="text" maxlength="120" placeholder="Ex.: Entrada do Parque das Acácias" required></label></div>
+<label>Grupo (opcional)<select id="meetupGroup"><option value="">Sem grupo</option></select></label>
+<label>Detalhes<textarea id="meetupDescription" rows="3" maxlength="500" placeholder="Distância, ritmo, o que levar..."></textarea></label>
+<button class="pill" id="submitMeetup" type="submit">Criar treino</button>
+<p id="meetupFormMessage" class="group-message" role="status" aria-live="polite"></p>
 </form></section>
 </section>
 <div class="empty-panel story-hero">
@@ -1192,7 +1221,10 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     list.innerHTML='<div class="groups-grid">'+rows.map(g=>
       '<article class="group-card"><span class="group-mod">'+(icons[g.modality]||'')+esc(labels[g.modality]||g.modality)+'</span>'+
       '<h3>'+esc(g.name)+'</h3>'+(g.description?'<p>'+esc(g.description)+'</p>':'')+
-      '<div class="group-meta">'+esc(g.city||'')+'</div></article>').join('')+'</div>';
+      '<div class="group-meta">'+esc(g.city||'')+' · <span data-members="'+g.id+'">…</span></div>'+
+      '<button class="pill group-join" type="button" data-join="'+g.id+'">Entrar no grupo</button></article>').join('')+'</div>';
+    document.querySelectorAll('[data-join]').forEach(b=>b.addEventListener('click',()=>toggleJoin(b)));
+    refreshMembers();
   }
   async function load(){
     try{
@@ -1241,6 +1273,44 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     }catch(e){setMsg(e.message||'Não foi possível criar o grupo. Tente novamente.',true);}
     finally{btn.disabled=false;btn.textContent='Criar grupo';}
   });
+  let myGroups=new Set(),membersReady=true;
+  async function refreshMembers(){
+    try{
+      const {data,error}=await avoraSupabase.from('group_members').select('group_id,user_id');
+      if(error)throw error;
+      const counts={};(data||[]).forEach(r=>counts[r.group_id]=(counts[r.group_id]||0)+1);
+      document.querySelectorAll('[data-members]').forEach(el=>{
+        const n=counts[el.dataset.members]||0;
+        el.textContent=n+(n===1?' membro':' membros');
+      });
+      const {data:{session}}=await avoraSupabase.auth.getSession();
+      myGroups=new Set(session?(data||[]).filter(r=>r.user_id===session.user.id).map(r=>r.group_id):[]);
+      document.querySelectorAll('[data-join]').forEach(b=>{
+        const joined=myGroups.has(b.dataset.join);
+        b.textContent=joined?'Você está no grupo ✓':'Entrar no grupo';
+        b.classList.toggle('joined',joined);
+      });
+    }catch(e){membersReady=false;
+      document.querySelectorAll('[data-members]').forEach(el=>el.textContent='membros em breve');
+    }
+  }
+  async function toggleJoin(btn){
+    try{
+      const {data:{session}}=await avoraSupabase.auth.getSession();
+      if(!session){openModal();showAuthPanel('signin');setAuthMessage('Entre na sua conta para participar do grupo.');return;}
+      btn.disabled=true;
+      const gid=btn.dataset.join;
+      if(myGroups.has(gid)){
+        const {error}=await avoraSupabase.from('group_members').delete().eq('group_id',gid).eq('user_id',session.user.id);
+        if(error)throw error;
+      }else{
+        const {error}=await avoraSupabase.from('group_members').insert({group_id:gid,user_id:session.user.id});
+        if(error)throw error;
+      }
+      await refreshMembers();
+    }catch(e){alert('Não foi possível atualizar sua participação agora. Tente novamente em instantes.');}
+    finally{btn.disabled=false;}
+  }
   load();
 })();
 </script>
@@ -1362,6 +1432,93 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
       btn.addEventListener('mouseleave',()=>{btn.style.transform='';});
     });
   }
+})();
+</script>
+
+<script>
+(function(){
+  const $m=id=>document.getElementById(id);
+  const labels={corrida:'Corrida',caminhada:'Caminhada',ciclismo:'Ciclismo'};
+  const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let meetups=[],myRsvps=new Set(),counts={};
+  const fmt=iso=>new Date(iso).toLocaleString('pt-BR',{weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+  function render(){
+    const list=$m('meetupsList');
+    if(!meetups.length){list.innerHTML='<p class="groups-empty">Ainda não há treinos marcados. Que tal criar o primeiro?</p>';return;}
+    list.innerHTML='<div class="groups-grid">'+meetups.map(mt=>{
+      const n=counts[mt.id]||0,going=myRsvps.has(mt.id);
+      return '<article class="meetup-card"><span class="group-mod">'+esc(labels[mt.modality]||mt.modality)+'</span>'+
+      '<h3>'+esc(mt.title)+'</h3><p class="meetup-when">'+esc(fmt(mt.starts_at))+'</p>'+
+      '<p>'+esc(mt.place)+' · '+esc(mt.city)+(mt.description?'\n'+esc(mt.description):'')+'</p>'+
+      '<div class="group-meta">'+n+(n===1?' confirmado':' confirmados')+'</div>'+
+      '<button class="pill group-join'+(going?' joined':'')+'" type="button" data-rsvp="'+mt.id+'">'+(going?'Presença confirmada ✓':'Vou participar')+'</button></article>';
+    }).join('')+'</div>';
+    list.querySelectorAll('[data-rsvp]').forEach(b=>b.addEventListener('click',()=>toggleRsvp(b)));
+  }
+  async function load(){
+    try{
+      const {data,error}=await avoraSupabase.from('meetups')
+        .select('id,title,modality,city,place,starts_at,description,group_id')
+        .gte('starts_at',new Date().toISOString()).order('starts_at',{ascending:true}).limit(30);
+      if(error)throw error; meetups=data||[];
+      const r=await avoraSupabase.from('meetup_rsvps').select('meetup_id,user_id');
+      counts={};(r.data||[]).forEach(x=>counts[x.meetup_id]=(counts[x.meetup_id]||0)+1);
+      const {data:{session}}=await avoraSupabase.auth.getSession();
+      myRsvps=new Set(session?(r.data||[]).filter(x=>x.user_id===session.user.id).map(x=>x.meetup_id):[]);
+      const g=await avoraSupabase.from('activity_groups').select('id,name').eq('is_public',true).order('name');
+      if(!g.error)$m('meetupGroup').innerHTML='<option value="">Sem grupo</option>'+(g.data||[]).map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join('');
+    }catch(e){meetups=[];}
+    render();
+  }
+  async function toggleRsvp(btn){
+    try{
+      const {data:{session}}=await avoraSupabase.auth.getSession();
+      if(!session){openModal();showAuthPanel('signin');setAuthMessage('Entre na sua conta para confirmar presença.');return;}
+      btn.disabled=true;const mid=btn.dataset.rsvp;
+      if(myRsvps.has(mid)){
+        const {error}=await avoraSupabase.from('meetup_rsvps').delete().eq('meetup_id',mid).eq('user_id',session.user.id);
+        if(error)throw error;
+      }else{
+        const {error}=await avoraSupabase.from('meetup_rsvps').insert({meetup_id:mid,user_id:session.user.id});
+        if(error)throw error;
+      }
+      await load();
+    }catch(e){alert('Não foi possível atualizar sua presença agora. Tente novamente em instantes.');}
+    finally{btn.disabled=false;}
+  }
+  const setMsg=(t,err)=>{const el=$m('meetupFormMessage');el.textContent=t;el.classList.toggle('error',!!err);};
+  $m('openMeetupForm').addEventListener('click',async()=>{
+    const {data:{session}}=await avoraSupabase.auth.getSession().catch(()=>({data:{}}));
+    if(!session){openModal();showAuthPanel('signin');setAuthMessage('Entre na sua conta para criar um treino.');return;}
+    $m('meetupFormPanel').hidden=false;$m('meetupFormPanel').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  $m('closeMeetupForm').addEventListener('click',()=>{$m('meetupFormPanel').hidden=true;});
+  $m('createMeetupForm').addEventListener('submit',async event=>{
+    event.preventDefault();
+    const btn=$m('submitMeetup');btn.disabled=true;btn.textContent='Criando...';setMsg('');
+    try{
+      const {data:{session}}=await avoraSupabase.auth.getSession();
+      if(!session)throw new Error('Sua sessão expirou. Entre novamente para criar o treino.');
+      const when=new Date($m('meetupWhen').value);
+      if(isNaN(when)||when<new Date())throw new Error('Escolha uma data e hora no futuro.');
+      const {error}=await avoraSupabase.from('meetups').insert({
+        owner_id:session.user.id,
+        group_id:$m('meetupGroup').value||null,
+        title:$m('meetupTitle').value.trim(),
+        modality:$m('meetupModality').value,
+        city:$m('meetupCity').value.trim(),
+        place:$m('meetupPlace').value.trim(),
+        starts_at:when.toISOString(),
+        description:$m('meetupDescription').value.trim()
+      });
+      if(error)throw error;
+      event.target.reset();$m('meetupFormPanel').hidden=true;await load();
+      $m('meetupsSection').scrollIntoView({behavior:'smooth',block:'start'});
+      alert('Treino criado! Ele já aparece nos próximos encontros.');
+    }catch(e){setMsg(e.message||'Não foi possível criar o treino. Tente novamente.',true);}
+    finally{btn.disabled=false;btn.textContent='Criar treino';}
+  });
+  load();
 })();
 </script>
 </body></html>
