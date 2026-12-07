@@ -579,8 +579,7 @@ html.anim .rv.in{opacity:1;transform:none}
   <div class="eyebrow">No seu ritmo</div>
   <h1>Minha evolução</h1>
   <p>Registre atividades que você realmente fez. Não há ranking nem comparação com outras pessoas.</p>
-  <div id="evolutionGuest" class="empty-panel"><div class="eyebrow">Sua jornada</div><h2>Acompanhe sua evolução.</h2><p>Registre atividades e acompanhe seu próprio caminho, sem ranking e sem comparação com outras pessoas.</p><div class="guest-preview"><div class="guest-preview-label">Prévia ilustrativa de evolução</div><div class="guest-preview-row"><strong>Atividades registradas</strong><span>Seu histórico</span></div><div class="guest-preview-row"><span>Distância e tempo</span><span>Seu progresso</span></div><div class="guest-preview-row"><span>Privacidade</span><span>Seus dados, seu controle</span></div></div><button class="pill" type="button" onclick="openModal()">Criar conta</button> <button class="header-login" type="button" onclick="openModal();showAuthPanel('signin')">Já tenho conta</button></div>
-  <div id="evolutionApp" hidden>
+  
     <section class="profile-panel" id="gpsPanel">
       <div class="eyebrow">Registro com GPS</div><h2>Registrar atividade</h2>
       <p class="profile-help">Escolha a modalidade e toque em iniciar. O ÁVORA acompanha distância, tempo e ritmo pelo GPS do celular.</p>
@@ -603,6 +602,8 @@ html.anim .rv.in{opacity:1;transform:none}
         <button type="button" class="pill" id="gpsDiscard" hidden style="background:transparent;color:var(--white);border:1px solid #64705f">Descartar</button>
       </div>
     </section>
+  <div id="evolutionGuest" class="empty-panel"><div class="eyebrow">Sua jornada</div><h2>Acompanhe sua evolução.</h2><p>Registre atividades e acompanhe seu próprio caminho, sem ranking e sem comparação com outras pessoas.</p><div class="guest-preview"><div class="guest-preview-label">Prévia ilustrativa de evolução</div><div class="guest-preview-row"><strong>Atividades registradas</strong><span>Seu histórico</span></div><div class="guest-preview-row"><span>Distância e tempo</span><span>Seu progresso</span></div><div class="guest-preview-row"><span>Privacidade</span><span>Seus dados, seu controle</span></div></div><button class="pill" type="button" onclick="openModal()">Criar conta</button> <button class="header-login" type="button" onclick="openModal();showAuthPanel('signin')">Já tenho conta</button></div>
+  <div id="evolutionApp" hidden>
 
     <div id="evolutionMessage" class="profile-message" role="status" aria-live="polite"></div>
     <section class="profile-panel">
