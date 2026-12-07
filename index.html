@@ -995,17 +995,42 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
 
 <script>
 (function(){
- const filters=[...document.querySelectorAll('[data-event-filter]')];
- const cards=[...document.querySelectorAll('.event-card[data-event-sports]')];
- const list=document.querySelector('.events-list');
+ const filters=[...document.querySelectorAll('[data-event-filter]')],cards=[...document.querySelectorAll('.event-card[data-event-sports]')],list=document.querySelector('.events-list'),search=document.getElementById('eventsSearch'),count=document.getElementById('eventsCount');
  if(!filters.length||!cards.length||!list)return;
- const empty=document.createElement('p');empty.className='events-empty';empty.textContent='Ainda não há eventos cadastrados para esta modalidade. Volte em breve para conferir as novidades.';empty.hidden=true;list.after(empty);
- filters.forEach(button=>button.addEventListener('click',()=>{
-  const selected=button.dataset.eventFilter;
-  filters.forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active))});
-  let visible=0;cards.forEach(card=>{const sports=(card.dataset.eventSports||'').split(/\s+/);const show=selected==='todos'||sports.includes(selected);card.hidden=!show;if(show)visible++});
-  empty.hidden=visible!==0;
- }));
+ const months={JAN:0,FEV:1,MAR:2,ABR:3,MAI:4,JUN:5,JUL:6,AGO:7,SET:8,OUT:9,NOV:10,DEZ:11};
+ const now=new Date();let selected='todos',term='';
+ const upcoming=document.createElement('div'),past=document.createElement('div');upcoming.className='events-upcoming';past.className='events-past';
+ const upcomingTitle=document.createElement('h2');upcomingTitle.className='events-group-title';upcomingTitle.textContent='Próximos eventos';
+ const pastTitle=document.createElement('h2');pastTitle.className='events-group-title';pastTitle.textContent='Eventos passados';
+ list.replaceWith(upcoming,past);upcoming.append(upcomingTitle);past.append(pastTitle);
+ const empty=document.createElement('div');empty.className='events-empty empty-panel';empty.hidden=true;empty.innerHTML='<p>Nenhum evento encontrado com esses filtros.</p><button type="button" class="pill" id="clearEventFilters">Limpar filtros</button>';past.after(empty);
+ function eventDate(card){
+  const dayText=card.querySelector('.event-date strong')?.textContent.trim()||'1',monthText=card.querySelector('.event-date span')?.textContent.trim().toUpperCase()||'JAN';
+  const day=Number((dayText.match(/\d+/)||['1'])[0]),month=months[monthText]??0,title=card.querySelector('h2')?.textContent||'',detail=card.querySelector('.event-detail')?.textContent||'';
+  const year=/2027/.test(title+' '+detail)?2027:2026,clock=detail.match(/(?:às\s*)?(\d{1,2})h(\d{2})?/i);
+  return new Date(year,month,day,clock?Number(clock[1]):23,clock&&clock[2]?Number(clock[2]):clock?0:59);
+ }
+ cards.forEach(card=>{
+  const date=eventDate(card);card.dataset.eventDate=date.toISOString();
+  const status=card.querySelector('.event-status');if(status){const isPast=date<now;status.textContent=isPast?'EVENTO PASSADO':'PRÓXIMO EVENTO';status.classList.toggle('event-status-muted',isPast)}
+  const heading=card.querySelector('h2'),external=card.querySelector('.event-link');
+  if(heading&&external&&!heading.querySelector('a')){const a=document.createElement('a');a.href=external.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=heading.textContent;heading.textContent='';heading.append(a)}
+  const image=card.querySelector('.event-image'),img=image?.querySelector('img');
+  if(image&&img){const loaded=()=>image.classList.add('is-loaded');const failed=()=>{image.classList.add('is-error');image.innerHTML='<div class="event-image-fallback"><strong>ÁVORA · '+(card.querySelector('.event-type')?.textContent.split('·')[0].trim()||'EVENTO')+'</strong><span>'+(card.querySelector('h2')?.textContent||'Imagem indisponível')+'</span></div>'};if(img.complete){if(img.naturalWidth>0)loaded();else failed()}else{img.addEventListener('load',loaded,{once:true});img.addEventListener('error',failed,{once:true})}}
+ });
+ [...cards].sort((a,b)=>new Date(a.dataset.eventDate)-new Date(b.dataset.eventDate)).forEach(card=>(new Date(card.dataset.eventDate)<now?past:upcoming).append(card));
+ function apply(){
+  let visible=0;const q=term.trim().toLocaleLowerCase('pt-BR');
+  cards.forEach(card=>{const sports=(card.dataset.eventSports||'').split(/\s+/),haystack=((card.querySelector('h2')?.textContent||'')+' '+(card.querySelector('.event-place')?.textContent||'')).toLocaleLowerCase('pt-BR');const show=(selected==='todos'||sports.includes(selected))&&(!q||haystack.includes(q));card.hidden=!show;if(show)visible++});
+  upcomingTitle.hidden=!upcoming.querySelector('.event-card:not([hidden])');pastTitle.hidden=!past.querySelector('.event-card:not([hidden])');
+  empty.hidden=visible!==0;count.textContent=visible+' '+(visible===1?'evento encontrado':'eventos encontrados');
+ }
+ function setFilter(value,updateUrl=true){selected=filters.some(b=>b.dataset.eventFilter===value)?value:'todos';filters.forEach(b=>{const active=b.dataset.eventFilter===selected;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});if(updateUrl){const url=new URL(location.href);if(selected==='todos')url.searchParams.delete('modalidade');else url.searchParams.set('modalidade',selected);history.replaceState(history.state,'',url.pathname+url.search+url.hash)}apply()}
+ filters.forEach(button=>button.addEventListener('click',()=>setFilter(button.dataset.eventFilter)));
+ search?.addEventListener('input',()=>{term=search.value;const url=new URL(location.href);if(term)url.searchParams.set('busca',term);else url.searchParams.delete('busca');history.replaceState(history.state,'',url.pathname+url.search+url.hash);apply()});
+ window.avoraApplyEventQuery=()=>{const params=new URLSearchParams(location.search);setFilter(params.get('modalidade')||'todos',false);term=params.get('busca')||'';if(search)search.value=term;apply()};
+ empty.querySelector('#clearEventFilters').addEventListener('click',()=>{term='';if(search)search.value='';setFilter('todos');const url=new URL(location.href);url.search='';history.replaceState(history.state,'',url.pathname)});
+ window.avoraApplyEventQuery();
 })();
 </script>
 </body></html>
