@@ -142,6 +142,31 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:clamp(28px,6vw,88px)}.hero:before,.hero:after{content:none!important}.hero-visual{position:relative;z-index:1;display:grid;gap:12px;max-width:470px;width:100%;justify-self:end;padding:24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#191e1a 0%,#101410 100%)}.hero-visual-label{color:var(--muted);font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}.hero-activity{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:14px;padding:16px 0;border-top:1px solid var(--line)}.hero-activity-icon{width:42px;height:42px;display:grid;place-items:center;border:1px solid #b7ff0055;border-radius:12px;color:var(--green)}.hero-activity-icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.hero-activity strong{display:block}.hero-activity small{display:block;color:var(--muted);font-size:.78rem;margin-top:4px}.hero-activity-mark{color:var(--green);font-weight:900}.events-upcoming,.events-past{display:grid;gap:16px}.event-date strong{font-size:clamp(1.2rem,2.8vw,1.8rem);white-space:nowrap;letter-spacing:-.04em}.event-image{background:linear-gradient(110deg,#101410 8%,#242b23 18%,#101410 33%);background-size:200% 100%;animation:event-skeleton 1.5s linear infinite}.event-image.is-loaded,.event-image.is-error{animation:none}.event-image img{opacity:0;transition:opacity .25s}.event-image.is-loaded img{opacity:1}@keyframes event-skeleton{to{background-position-x:-200%}}@media(max-width:900px){.hero{grid-template-columns:1fr;gap:28px}.hero-visual{justify-self:start;max-width:100%}}@media(max-width:720px){.hero{min-height:0;padding:42px 0 46px}.hero-visual{padding:18px}.hero-activity{grid-template-columns:42px 1fr auto;gap:10px}.hero-activity-icon{width:38px;height:38px}.event-date strong{font-size:1.2rem}.events-search{max-width:none;width:100%}}@media(prefers-reduced-motion:reduce){.event-image{animation:none!important}.event-image img{transition:none!important}}.desktop-nav a:focus-visible,.header-actions button:focus-visible,.text-link:focus-visible,.event-link:focus-visible,.entry-legal-bar button:focus-visible,.events-search:focus-visible{outline:2px solid var(--green);outline-offset:3px}.event-link small{font-size:.7rem;color:var(--muted);font-weight:650}
 /* Ícones padronizados (conjunto único, mesmo tamanho e traço) */
 .desktop-nav a{display:inline-flex;align-items:center;gap:7px}.desktop-nav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}.nav-item svg{width:24px;height:24px;stroke-width:2}.hero-activity-icon svg{width:24px;height:24px;stroke-width:2}.card-icon svg{width:24px;height:24px;stroke-width:2}
+
+/* Grupos da comunidade */
+.groups-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:8px 0 18px}
+.groups-head h2{font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.04em;margin:10px 0 0}
+.groups-filters{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 18px}
+.group-filter{border:1px solid var(--line);border-radius:999px;background:var(--graphite);color:var(--white);padding:10px 17px;font-size:.84rem;font-weight:800;cursor:pointer}
+.group-filter.active{background:var(--green);color:var(--black);border-color:var(--green)}
+.groups-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:42px}
+.group-card{background:var(--graphite);border:1px solid var(--line);border-radius:18px;padding:24px}
+.group-card .group-mod{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-weight:850;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+.group-card .group-mod svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.group-card h3{margin:14px 0 8px;font-size:1.15rem}
+.group-card p{color:var(--muted);line-height:1.55;margin:0 0 12px;font-size:.94rem;white-space:pre-line}
+.group-card .group-meta{color:#c4cbc3;font-size:.86rem;font-weight:700}
+.groups-empty{width:100%;box-sizing:border-box;border:1px dashed var(--line);border-radius:18px;padding:28px;color:var(--muted);line-height:1.6;margin-bottom:42px}
+.group-form-panel{border:1px solid var(--line);background:var(--graphite);border-radius:22px;padding:clamp(24px,5vw,44px);margin-bottom:42px}
+.group-form{display:grid;gap:16px;margin-top:20px}
+.group-form label{display:grid;gap:8px;font-weight:750}
+.group-form input,.group-form select,.group-form textarea{border:1px solid var(--line);border-radius:12px;background:#0b0f0a;color:var(--white);padding:13px 15px;font:inherit;width:100%}
+.group-form small{color:var(--muted);font-weight:500}
+.group-form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.group-message{color:var(--green);font-weight:750;min-height:1.4em}
+.group-message.error{color:#ff8a80}
+@media(max-width:900px){.groups-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.groups-grid{grid-template-columns:1fr}.group-form-row{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ÁVORA","url":"https://avora-azure-six.vercel.app/","description":"Comunidade de corrida, caminhada e ciclismo em Uberaba e região."}</script>
 </head>
@@ -289,6 +314,31 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 <section class="page" id="page-comunidade">
 <div class="eyebrow">Pessoas que movimentam pessoas</div><h1>Comunidade</h1>
 <p>Um espaço para aproximar corredores, caminhantes, ciclistas, grupos esportivos e quem está pensando em começar.</p>
+
+<section id="groupsSection" aria-label="Grupos da comunidade">
+<div class="groups-head"><div><div class="eyebrow">Grupos</div><h2>Encontre ou crie seu grupo</h2></div>
+<button class="pill" type="button" id="openGroupForm">Criar grupo</button></div>
+<div class="groups-filters" role="group" aria-label="Filtrar grupos por modalidade">
+<button class="group-filter active" type="button" data-group-filter="todos">Todos</button>
+<button class="group-filter" type="button" data-group-filter="corrida">Corrida</button>
+<button class="group-filter" type="button" data-group-filter="caminhada">Caminhada</button>
+<button class="group-filter" type="button" data-group-filter="ciclismo">Ciclismo</button></div>
+<div id="groupsList"><p class="groups-empty">Carregando grupos...</p></div>
+<section class="group-form-panel" id="groupFormPanel" hidden>
+<div class="story-panel-head"><div><div class="eyebrow">Novo grupo</div><h2>Criar grupo</h2></div><button type="button" class="story-close" id="closeGroupForm" aria-label="Fechar formulário">×</button></div>
+<p class="story-help">Grupos públicos aparecem aqui na Comunidade para outras pessoas encontrarem. Você precisa estar na sua conta para criar.</p>
+<form id="createGroupForm" class="group-form">
+<label>Nome do grupo<input id="groupName" type="text" maxlength="80" minlength="3" placeholder="Ex.: Corrida das 6h — Uberaba" required></label>
+<div class="group-form-row">
+<label>Modalidade<select id="groupModality" required><option value="corrida">Corrida</option><option value="ciclismo">Ciclismo</option><option value="caminhada">Caminhada</option></select></label>
+<label>Cidade<input id="groupCity" type="text" maxlength="60" placeholder="Ex.: Uberaba-MG" required></label></div>
+<label>Sobre o grupo<textarea id="groupDescription" rows="4" maxlength="600" placeholder="Para quem é, ritmo, distância média..." required></textarea></label>
+<label>Ponto de encontro e horário<input id="groupMeeting" type="text" maxlength="140" placeholder="Ex.: Parque das Acácias, sábados às 6h"></label>
+<label>Visibilidade<select id="groupVisibility"><option value="public">Público — aparece na Comunidade</option><option value="private">Privado — só você vê</option></select></label>
+<button class="pill" id="submitGroup" type="submit">Criar grupo</button>
+<p id="groupFormMessage" class="group-message" role="status" aria-live="polite"></p>
+</form></section>
+</section>
 <div class="empty-panel story-hero">
   <div class="eyebrow">Construindo juntos</div><h2>Sua história também faz parte.</h2>
   <p>Cada pessoa tem um motivo para começar. Conte o seu e inspire quem está dando os primeiros passos.</p>
@@ -1041,6 +1091,77 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
  window.avoraApplyEventQuery=()=>{const params=new URLSearchParams(location.search);setFilter(params.get('modalidade')||'todos',false);term=params.get('busca')||'';if(search)search.value=term;apply()};
  empty.querySelector('#clearEventFilters').addEventListener('click',()=>{term='';if(search)search.value='';setFilter('todos');const url=new URL(location.href);url.search='';history.replaceState(history.state,'',url.pathname)});
  window.avoraApplyEventQuery();
+})();
+</script>
+
+<script>
+(function(){
+  const $g=id=>document.getElementById(id);
+  const icons={
+    corrida:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
+    caminhada:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 16v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 2 14 3.8 14 5.5c0 3.11 2 5.66 2 8.68V16a2 2 0 1 0 4 0Z"/><path d="M16 17h4M4 13h4"/></svg>',
+    ciclismo:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg>'
+  };
+  const labels={corrida:'Corrida',caminhada:'Caminhada',ciclismo:'Ciclismo'};
+  let groups=[],filter='todos';
+  const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function render(){
+    const list=$g('groupsList'); if(!list)return;
+    const rows=groups.filter(g=>filter==='todos'||g.modality===filter);
+    if(!rows.length){list.innerHTML='<p class="groups-empty">Ainda não há grupos públicos'+(filter==='todos'?'':(' de '+labels[filter].toLowerCase()))+'. Que tal criar o primeiro?</p>';return;}
+    list.innerHTML='<div class="groups-grid">'+rows.map(g=>
+      '<article class="group-card"><span class="group-mod">'+(icons[g.modality]||'')+esc(labels[g.modality]||g.modality)+'</span>'+
+      '<h3>'+esc(g.name)+'</h3>'+(g.description?'<p>'+esc(g.description)+'</p>':'')+
+      '<div class="group-meta">'+esc(g.city||'')+'</div></article>').join('')+'</div>';
+  }
+  async function load(){
+    try{
+      const {data,error}=await avoraSupabase.from('activity_groups')
+        .select('id,name,modality,city,description,is_public,created_at')
+        .eq('is_public',true).order('created_at',{ascending:false}).limit(60);
+      if(error)throw error; groups=data||[];
+    }catch(e){console.warn('Não foi possível carregar grupos',e);groups=[];}
+    render();
+  }
+  document.querySelectorAll('[data-group-filter]').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('[data-group-filter]').forEach(x=>x.classList.toggle('active',x===b));
+    filter=b.dataset.groupFilter; render();
+  }));
+  const setMsg=(t,err)=>{const el=$g('groupFormMessage');el.textContent=t;el.classList.toggle('error',!!err);};
+  $g('openGroupForm').addEventListener('click',async()=>{
+    try{
+      const {data:{session}}=await avoraSupabase.auth.getSession();
+      if(!session){openModal();showAuthPanel('signin');setAuthMessage('Entre na sua conta para criar um grupo.');return;}
+      $g('groupFormPanel').hidden=false;
+      $g('groupFormPanel').scrollIntoView({behavior:'smooth',block:'start'});
+    }catch(e){setMsg('Não foi possível verificar seu acesso. Tente novamente.',true);}
+  });
+  $g('closeGroupForm').addEventListener('click',()=>{$g('groupFormPanel').hidden=true;});
+  $g('createGroupForm').addEventListener('submit',async event=>{
+    event.preventDefault();
+    const btn=$g('submitGroup'); btn.disabled=true; btn.textContent='Criando...'; setMsg('');
+    try{
+      const {data:{session}}=await avoraSupabase.auth.getSession();
+      if(!session)throw new Error('Sua sessão expirou. Entre novamente para criar o grupo.');
+      const meeting=$g('groupMeeting').value.trim();
+      const description=$g('groupDescription').value.trim()+(meeting?('\nEncontro: '+meeting):'');
+      const {error}=await avoraSupabase.from('activity_groups').insert({
+        owner_id:session.user.id,
+        name:$g('groupName').value.trim(),
+        modality:$g('groupModality').value,
+        city:$g('groupCity').value.trim(),
+        description,
+        is_public:$g('groupVisibility').value==='public'
+      });
+      if(error)throw error;
+      event.target.reset(); $g('groupFormPanel').hidden=true;
+      await load();
+      $g('groupsSection').scrollIntoView({behavior:'smooth',block:'start'});
+      alert('Grupo criado! Ele já aparece na Comunidade.');
+    }catch(e){setMsg(e.message||'Não foi possível criar o grupo. Tente novamente.',true);}
+    finally{btn.disabled=false;btn.textContent='Criar grupo';}
+  });
+  load();
 })();
 </script>
 </body></html>
