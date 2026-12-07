@@ -1573,6 +1573,19 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     <button type="button" class="pill" id="gpsDiscard" style="min-width:110px;padding:16px 22px;font-size:1rem;background:rgba(8,10,9,.85);color:#fff;border:1px solid #64705f">Descartar</button>
   </div>
 </div>
+  <div id="gpsSummary" hidden style="position:absolute;left:0;right:0;bottom:0;z-index:700;background:#0d100e;border-top:2px solid #CBFC40;border-radius:24px 24px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -18px 50px rgba(0,0,0,.6)">
+    <div style="display:flex;align-items:center;gap:10px"><span style="background:#CBFC40;color:#080A09;font-weight:950;border-radius:8px;padding:4px 8px">AV</span><strong style="color:#fff;font-size:1.15rem">Atividade concluída</strong></div>
+    <input id="gpsTitle" type="text" maxlength="80" style="width:100%;margin:14px 0;padding:13px 14px;border-radius:12px;border:1px solid #3a423a;background:#151a16;color:#fff;font:inherit;font-weight:750">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-bottom:14px">
+      <div><strong id="sumDistance" style="display:block;font-size:1.6rem;color:#CBFC40">0,00 km</strong><span style="color:#b7beb6;font-size:.78rem">Distância</span></div>
+      <div><strong id="sumTime" style="display:block;font-size:1.6rem;color:#fff">00:00</strong><span style="color:#b7beb6;font-size:.78rem">Tempo</span></div>
+      <div><strong id="sumPace" style="display:block;font-size:1.6rem;color:#fff">--:--</strong><span id="sumPaceLabel" style="color:#b7beb6;font-size:.78rem">Ritmo /km</span></div>
+    </div>
+    <p id="sumStatus" role="status" aria-live="polite" style="color:#b7beb6;font-size:.85rem;text-align:center;margin:0 0 12px"></p>
+    <button type="button" class="pill" id="gpsSave" style="width:100%;padding:16px;font-size:1.05rem">Salvar atividade</button>
+    <button type="button" id="gpsSummaryDiscard" style="width:100%;margin-top:10px;padding:13px;border-radius:999px;background:transparent;color:#fff;border:1px solid #64705f;font-weight:800;cursor:pointer">Descartar</button>
+  </div>
+</div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (() => {
@@ -1604,7 +1617,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
   $('gpsStart').addEventListener('click',()=>{
     if(!navigator.geolocation){$('gpsStatus').textContent='Este aparelho não oferece GPS ao navegador.';return}
     points=[];distanceM=0;elapsed=0;paused=false;startedAt=Date.now();lock();
-    $('gpsOverlay').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>{draw();map&&map.invalidateSize()},80);
+    $('gpsSummary').hidden=true;$('gpsOverlay').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>{draw();map&&map.invalidateSize()},80);
     $('gpsStatus').textContent='Buscando sinal de GPS...';
     timer=setInterval(()=>{if(!paused){elapsed=(Date.now()-startedAt)/1000;render()}},500);
     watchId=navigator.geolocation.watchPosition(pos=>{
@@ -1623,21 +1636,47 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     $('gpsOverlay').hidden=true;document.body.style.overflow='';$('gpsPause').textContent='Pausar';paused=false}
   $('gpsClose').addEventListener('click',()=>{stop();points=[];distanceM=0;elapsed=0;render()});
   $('gpsDiscard').addEventListener('click',()=>{stop();points=[];distanceM=0;elapsed=0;$('gpsStatus').textContent='Atividade descartada.';render()});
-  $('gpsFinish').addEventListener('click',async()=>{
-    const km=distanceM/1000,minutes=Math.max(1,Math.round(elapsed/60));stop();
-    if(km<0.05){$('gpsStatus').textContent='Percurso muito curto para salvar.';return}
-    try{
-      const {data:{user}}=await avoraSupabase.auth.getUser();
-      if(!user){$('gpsStatus').textContent='Entre na sua conta para salvar a atividade.';openModal();showAuthPanel('signin');return}
-      const names={corrida:'Corrida',caminhada:'Caminhada',ciclismo:'Pedal'};
-      const pace=mode==='ciclismo'?(km/(elapsed/3600)).toFixed(1)+' km/h':Math.floor(elapsed/km/60)+':'+String(Math.floor(elapsed/km%60)).padStart(2,'0')+' /km';
-      const {error}=await avoraSupabase.from('profile_activities').insert({user_id:user.id,activity_type:mode,title:names[mode]+' com GPS',activity_date:new Date().toISOString().slice(0,10),distance_km:Number(km.toFixed(2)),duration_minutes:minutes,notes:'Registrado com GPS · ritmo '+pace});
-      if(error)throw error;
-      $('gpsStatus').textContent='Atividade salva! '+km.toFixed(2).replace('.',',')+' km em '+fmtTime(elapsed)+'.';
-      points=[];distanceM=0;elapsed=0;render();
-      document.querySelector('[data-page="evolucao"]')?.click();
-    }catch(e){console.error(e);$('gpsStatus').textContent='Não foi possível salvar. Confira sua conexão e tente de novo.'}
+  let pending=null;
+  function paceText(km){if(km<=0||elapsed<=0)return '--:--';return mode==='ciclismo'?(km/(elapsed/3600)).toFixed(1).replace('.',',')+' km/h':Math.floor(elapsed/km/60)+':'+String(Math.floor(elapsed/km%60)).padStart(2,'0')}
+  $('gpsFinish').addEventListener('click',()=>{
+    if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;clearInterval(timer);wakeLock?.release().catch(()=>{});
+    const km=distanceM/1000,names={corrida:'Corrida',caminhada:'Caminhada',ciclismo:'Pedal'};
+    pending={activity_type:mode,title:names[mode]+' com GPS',activity_date:new Date().toISOString().slice(0,10),distance_km:Number(km.toFixed(2)),duration_minutes:Math.max(1,Math.round(elapsed/60)),notes:'Registrado com GPS · ritmo '+paceText(km)+(mode==='ciclismo'?'':' /km')};
+    $('gpsTitle').value=pending.title;
+    $('sumDistance').textContent=km.toFixed(2).replace('.',',')+' km';
+    $('sumTime').textContent=fmtTime(elapsed);
+    $('sumPace').textContent=paceText(km);
+    $('sumPaceLabel').textContent=mode==='ciclismo'?'Velocidade média':'Ritmo /km';
+    $('sumStatus').textContent='';
+    $('gpsSummary').hidden=false;
+    if(points.length>1&&map)map.fitBounds(line.getBounds(),{padding:[40,40]});
   });
+  async function savePending(){
+    if(!pending)return false;
+    const {data:{user}}=await avoraSupabase.auth.getUser();
+    if(!user)return false;
+    const {data,error}=await avoraSupabase.from('profile_activities').insert({user_id:user.id,...pending}).select('id').single();
+    if(error)throw error;
+    localStorage.removeItem('avoraPendingActivity');pending=null;
+    return !!data;
+  }
+  $('gpsSave').addEventListener('click',async()=>{
+    if(!pending)return;
+    pending.title=$('gpsTitle').value.trim()||pending.title;
+    $('gpsSave').disabled=true;$('gpsSave').textContent='Salvando...';
+    try{
+      const saved=await savePending();
+      if(!saved){localStorage.setItem('avoraPendingActivity',JSON.stringify(pending));
+        $('sumStatus').textContent='Entre na sua conta: a atividade fica guardada e salva sozinha ao entrar.';
+        $('gpsOverlay').hidden=true;document.body.style.overflow='';openModal();showAuthPanel('signin');return}
+      $('sumStatus').textContent='Atividade salva na sua evolução! 💚';
+      setTimeout(()=>{stop();points=[];distanceM=0;elapsed=0;$('gpsSummary').hidden=true;render();
+        document.querySelector('[data-page="evolucao"]')?.click()},900);
+    }catch(e){console.error(e);$('sumStatus').textContent='Não foi possível salvar. Confira a conexão e toque em Salvar de novo.'}
+    finally{$('gpsSave').disabled=false;$('gpsSave').textContent='Salvar atividade'}
+  });
+  $('gpsSummaryDiscard').addEventListener('click',()=>{pending=null;$('gpsSummary').hidden=true;stop();points=[];distanceM=0;elapsed=0;render()});
+  (async()=>{try{const raw=localStorage.getItem('avoraPendingActivity');if(raw){pending=JSON.parse(raw);await savePending()}}catch(e){}})();
   render();
 })();
 </script>
