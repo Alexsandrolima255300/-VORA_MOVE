@@ -199,6 +199,33 @@ body.cookie-consent-open{padding-bottom:0!important}
 .event-image{aspect-ratio:190 / 210;min-height:210px;background-color:#101410}
 @media(max-width:560px){.event-image{aspect-ratio:4 / 3;min-height:0}}
 @media(prefers-reduced-motion:reduce){.event-image{animation:none!important}.event-image img{transition:none!important}}
+/* ÁVORA motion language — CSS/SVG nativo. */
+.hero{isolation:isolate}.hero-content{z-index:2}.motion-enabled .hero-title-line,.motion-enabled .hero-visual,.motion-enabled .hero-activity,.motion-enabled .hero-actions{transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}.motion-enabled .motion-item{transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}.hero-title{display:grid;gap:.04em;translate:0 var(--hero-title-shift,0px)}.hero-title-line{display:block;width:fit-content;max-width:100%;clip-path:inset(-.12em 0 -.14em);will-change:transform}.hero-title-accent{color:var(--green)}
+.hero-route{display:block;translate:0 var(--hero-route-shift,0px);width:min(320px,78%);height:34px;margin:-10px 0 18px;overflow:visible}.hero-route path{fill:none;stroke-linecap:round;stroke-width:1.6}.hero-route-track{stroke:#465044}.hero-route-draw{stroke:var(--green);stroke-dasharray:360;stroke-dashoffset:360}.hero-route circle{fill:var(--green);opacity:0}
+.hero-visual{translate:0 var(--hero-card-shift,0px)}.hero-activity-icon svg{overflow:visible}.hero-activity-icon svg path,.hero-activity-icon svg circle{stroke-dasharray:90;stroke-dashoffset:90}
+.editorial-statement{padding:clamp(48px,8vw,104px) 0 clamp(42px,7vw,82px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 16px}.editorial-statement .eyebrow{margin-bottom:22px}.editorial-line{font-size:clamp(1.55rem,4.5vw,4.1rem);font-weight:900;letter-spacing:-.055em;line-height:1.02;margin:8px 0;max-width:1000px}.editorial-line span{color:#a3aaa2}.editorial-highlight span{color:var(--green)}
+.avora-marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:36px 0 48px;background:#101410}.marquee-track{display:flex;width:max-content;animation:avora-marquee 34s linear infinite}.marquee-track span{display:block;white-space:nowrap;padding-right:2rem;font-size:.78rem;font-weight:850;letter-spacing:.18em;color:#dce1d9}.marquee-track i{font-style:normal;color:var(--green);padding:0 .8rem}.avora-marquee:hover .marquee-track,.avora-marquee:focus-within .marquee-track{animation-play-state:paused}@keyframes avora-marquee{to{transform:translateX(-50%)}}
+#page-inicio{position:relative;isolation:isolate;overflow:clip}.home-connection{position:absolute;z-index:-1;pointer-events:none;top:390px;right:1.2%;width:94px;height:calc(100% - 520px);opacity:.72;overflow:visible}.home-connection path{fill:none;stroke-width:1.1;vector-effect:non-scaling-stroke}.connection-track{stroke:#303730}.connection-progress{stroke:var(--green);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1}.connection-node{fill:var(--black);stroke:var(--green);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.motion-enabled .motion-item:not(.motion-visible){opacity:.001;transform:translate3d(0,18px,0)}.motion-enabled .hero-title-line.motion-pending{transform:translateY(110%);opacity:0}.motion-enabled .hero-visual.motion-pending{opacity:0;transform:translate3d(0,16px,0) rotate(-.7deg)}.motion-enabled .hero-activity.motion-pending{opacity:0;transform:translateX(12px)}.motion-enabled .hero-actions.motion-pending{opacity:0;transform:translateY(10px)}.motion-enabled .editorial-line.motion-pending{opacity:0;transform:translateY(20px)}
+.motion-enabled .hero-route-draw{transition:stroke-dashoffset 1.1s cubic-bezier(.22,.7,.2,1)}.motion-enabled .hero-route.is-drawn .hero-route-draw{stroke-dashoffset:0}.motion-enabled .hero-route.is-drawn circle{opacity:1;transition:opacity .25s ease .8s}.motion-enabled .hero-activity-icon svg path,.motion-enabled .hero-activity-icon svg circle{transition:stroke-dashoffset .7s cubic-bezier(.22,.7,.2,1)}.motion-enabled .hero-activity.is-visible .hero-activity-icon svg path,.motion-enabled .hero-activity.is-visible .hero-activity-icon svg circle{stroke-dashoffset:0}
+.motion-enabled .card,.motion-enabled .event-card,.motion-enabled .story-card,.motion-enabled .community-empty,.motion-enabled .profile-panel,.motion-enabled .empty-panel{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}.motion-enabled .card:hover,.motion-enabled .event-card:hover,.motion-enabled .story-card:hover{transform:translateY(-4px);border-color:#71805d;box-shadow:0 12px 30px #0003}.motion-enabled .card:after{content:"";display:block;height:1px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}.motion-enabled .card:hover:after{transform:scaleX(1)}
+.event-image img{transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .25s ease}.event-card:hover .event-image img{transform:scale(1.025)}
+.desktop-nav a{position:relative;border-bottom:0}.desktop-nav a:after{content:"";position:absolute;left:0;right:0;bottom:3px;height:2px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .28s ease}.desktop-nav a:hover:after,.desktop-nav a[aria-current="page"]:after{transform:scaleX(1)}
+.pill{position:relative;overflow:hidden;isolation:isolate;transition:transform .22s ease,box-shadow .22s ease}.pill:before{content:"";position:absolute;inset:0;background:#f3f5f2;transform:translateX(-102%);transition:transform .32s cubic-bezier(.2,.7,.2,1);z-index:-1}.pill:hover:before{transform:translateX(0)}.pill:hover{color:var(--black);transform:translateY(-2px) scale(1.012);box-shadow:0 8px 24px #b7ff0020}.hero-actions .pill:after{content:"↗";display:inline-block;margin-left:10px;transition:transform .25s ease}.hero-actions .pill:hover:after{transform:translate(3px,-2px)}
+.footer-signature{display:grid;justify-items:center;gap:8px;padding:22px 0 10px}.footer-signature strong{font-size:clamp(2.6rem,8vw,5.4rem);font-weight:950;letter-spacing:.12em;line-height:.95;color:var(--white)}.footer-signature span{font-size:.78rem;color:var(--muted)}.footer-signature b{font-size:1rem;color:var(--white);margin-top:12px}.footer-signature i{display:block;width:42px;height:2px;background:var(--green);margin-top:3px;transform-origin:left;animation:footer-line .7s ease both}@keyframes footer-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.event-card.filter-enter{opacity:0;transform:translateY(10px)}.event-card.filter-leaving{opacity:0;transform:translateY(-6px);pointer-events:none}
+.page.active{animation:page-arrive .28s ease both}@keyframes page-arrive{from{opacity:.65;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.home-connection{right:-22px;opacity:.35;width:65px}}@media(max-width:720px){.hero-title,.hero-route,.hero-visual{translate:none}.hero-title{font-size:clamp(2.45rem,10vw,3.7rem)}.hero-route{width:72%;margin:0 0 14px}.editorial-statement{padding:46px 0 40px}.editorial-line{font-size:clamp(1.55rem,7vw,2.5rem)}.avora-marquee{margin:24px 0 34px;padding:12px 0}.marquee-track span{font-size:.68rem}.home-connection{display:none}#page-inicio{--hero-title-shift:0px;--hero-route-shift:0px;--hero-card-shift:0px}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none!important;transform:none!important}#page-inicio{--hero-title-shift:0px;--hero-route-shift:0px;--hero-card-shift:0px}.motion-enabled .motion-item:not(.motion-visible),.motion-enabled .hero-title-line.motion-pending,.motion-enabled .hero-visual.motion-pending,.motion-enabled .hero-activity.motion-pending,.motion-enabled .hero-actions.motion-pending,.motion-enabled .editorial-line.motion-pending{opacity:1!important;transform:none!important}.hero-route-draw{stroke-dashoffset:0!important}.hero-route circle{opacity:1!important}.hero-activity-icon svg path,.hero-activity-icon svg circle{stroke-dashoffset:0!important}.page.active{animation:none!important}.motion-enabled .card:hover,.motion-enabled .event-card:hover,.motion-enabled .story-card:hover{transform:none;box-shadow:none}.pill:before,.pill:hover:before{display:none}.pill:hover{transform:none}}
+
+.community-empty-visual svg path{stroke-dasharray:260;stroke-dashoffset:260;transition:stroke-dashoffset 1.1s cubic-bezier(.22,.7,.2,1)}
+.motion-enabled .community-empty.motion-visible .community-empty-visual svg path{stroke-dashoffset:0}
+.evolution-preview-chart{display:block;width:100%;height:auto;margin:14px 0 4px;overflow:visible}
+.evolution-chart-line{stroke-dasharray:620;stroke-dashoffset:620;transition:stroke-dashoffset 1.2s cubic-bezier(.22,.7,.2,1)}
+.motion-enabled .empty-panel.motion-visible .evolution-chart-line{stroke-dashoffset:0}
+.evolution-chart-note{display:block;color:var(--muted);font-size:.68rem;line-height:1.45;margin-bottom:8px}
+.avora-marquee:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.community-empty-visual svg path,.evolution-chart-line{stroke-dashoffset:0!important;transition:none!important}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ÁVORA","url":"https://avora-azure-six.vercel.app/","description":"Comunidade de corrida, caminhada e ciclismo em Uberaba e região."}</script>
 </head>
@@ -219,7 +246,7 @@ body.cookie-consent-open{padding-bottom:0!important}
 <div class="hero">
 <div class="hero-content">
 <div class="eyebrow">Uma comunidade em movimento</div>
-<h1>O movimento é melhor <span>quando é junto.</span></h1>
+<h1 class="hero-title"><span class="hero-title-line">O movimento é melhor</span><span class="hero-title-line hero-title-accent">quando é junto.</span></h1><svg class="hero-route" viewBox="0 0 320 34" aria-hidden="true"><path class="hero-route-track" d="M2 22 C48 22 56 5 105 13 S176 31 218 14 276 8 310 15"/><path class="hero-route-draw" d="M2 22 C48 22 56 5 105 13 S176 31 218 14 276 8 310 15"/><circle cx="310" cy="15" r="4"/></svg>
 <p>Estamos construindo um espaço para conectar pessoas por meio da corrida, caminhada e ciclismo. Descubra eventos, encontre grupos e compartilhe histórias — começando por Uberaba.</p>
 <div class="hero-actions"><button class="pill" onclick="showPage('comunidade')">Faça parte do movimento</button><a class="text-link" href="#about" onclick="document.getElementById('about').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return false">Conheça o projeto</a></div>
 </div>
@@ -228,6 +255,7 @@ body.cookie-consent-open{padding-bottom:0!important}
 <div class="hero-activity"><span class="hero-activity-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="19" r="3"/><circle cx="17" cy="19" r="3"/><path d="m7 19 4-8 4 8M11 11h4l2-3"/></svg></span><div><strong>Caminhada</strong><small>Cada passo conta</small></div><span class="hero-activity-mark">02</span></div>
 <div class="hero-activity"><span class="hero-activity-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="4"/><circle cx="18" cy="17" r="4"/><path d="m6 17 4-9h4l4 9M10 8H7M14 8l2-3h3"/></svg></span><div><strong>Ciclismo</strong><small>Descubra novos caminhos</small></div><span class="hero-activity-mark">03</span></div>
 </aside></div>
+<section class="editorial-statement" aria-label="O propósito do ÁVORA"><div class="eyebrow">Movimento que aproxima</div><p class="editorial-line">NÃO É SOBRE APENAS <span>SE MOVIMENTAR.</span></p><p class="editorial-line editorial-highlight">É SOBRE SE <span>CONECTAR.</span></p></section>
 <section class="section" id="about">
 <div class="section-head"><div><div class="eyebrow">O que nos move</div><h2>Mais do que praticar esporte.</h2></div><p class="section-intro">Queremos aproximar pessoas, dar visibilidade às iniciativas locais e tornar mais fácil encontrar seu próximo movimento.</p></div>
 <div class="cards">
@@ -235,7 +263,9 @@ body.cookie-consent-open{padding-bottom:0!important}
 <article class="card"><div class="card-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6M23 11h-6"/></svg></div><h3>Conexões</h3><p>Conheça grupos e pessoas que compartilham a vontade de se movimentar.</p></article>
 <article class="card"><div class="card-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></div><h3>Histórias</h3><p>Iniciantes, grupos e atletas: cada jornada e conquista merece espaço.</p></article>
 </div></section>
+<div class="avora-marquee" tabindex="0" aria-label="Corrida, caminhada, ciclismo, Uberaba e região. Juntos é melhor."><div class="marquee-track" aria-hidden="true"><span>CORRIDA <i>•</i> CAMINHADA <i>•</i> CICLISMO <i>•</i> UBERABA E REGIÃO <i>•</i> JUNTOS É MELHOR <i>•</i></span><span>CORRIDA <i>•</i> CAMINHADA <i>•</i> CICLISMO <i>•</i> UBERABA E REGIÃO <i>•</i> JUNTOS É MELHOR <i>•</i></span></div></div>
 <div class="community-band"><div><div class="eyebrow">Todo começo importa</div><h2>Não importa de onde você começa.</h2><p>Existe um lugar para você nesse movimento. O ÁVORA está no início e queremos construir essa comunidade ouvindo quem vive o esporte.</p><div class="tag-row"><span class="tag">Corrida</span><span class="tag">Caminhada</span><span class="tag">Ciclismo</span></div></div><button class="pill" onclick="showPage('comunidade')">Conheça a comunidade</button></div>
+<svg class="home-connection" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path class="connection-track" d="M50 0 C12 110 88 170 50 280 S12 440 50 560 88 730 50 1000"/><path class="connection-progress" d="M50 0 C12 110 88 170 50 280 S12 440 50 560 88 730 50 1000"/><circle class="connection-node" cx="50" cy="0" r="5"/><circle class="connection-node" cx="50" cy="280" r="5"/><circle class="connection-node" cx="50" cy="560" r="5"/><circle class="connection-node" cx="50" cy="1000" r="5"/></svg>
 </section>
 <section class="page" id="page-eventos">
 <div class="eyebrow">Calendário esportivo · Uberaba e região</div>
@@ -493,7 +523,7 @@ body.cookie-consent-open{padding-bottom:0!important}
   <div class="eyebrow">No seu ritmo</div>
   <h1>Minha evolução</h1>
   <p>Registre atividades que você realmente fez. Não há ranking nem comparação com outras pessoas.</p>
-  <div id="evolutionGuest" class="empty-panel"><div class="eyebrow">Sua jornada</div><h2>Acompanhe sua evolução.</h2><p>Registre atividades e acompanhe seu próprio caminho, sem ranking e sem comparação com outras pessoas.</p><div class="guest-preview"><div class="guest-preview-label">Prévia ilustrativa de evolução</div><div class="guest-preview-row"><strong>Atividades registradas</strong><span>Seu histórico</span></div><div class="guest-preview-row"><span>Distância e tempo</span><span>Seu progresso</span></div><div class="guest-preview-row"><span>Privacidade</span><span>Seus dados, seu controle</span></div></div><button class="pill" type="button" onclick="openModal()">Criar conta</button> <button class="header-login" type="button" onclick="openModal();showAuthPanel('signin')">Já tenho conta</button></div>
+  <div id="evolutionGuest" class="empty-panel"><div class="eyebrow">Sua jornada</div><h2>Acompanhe sua evolução.</h2><p>Registre atividades e acompanhe seu próprio caminho, sem ranking e sem comparação com outras pessoas.</p><div class="guest-preview"><div class="guest-preview-label">Prévia ilustrativa de evolução</div><svg class="evolution-preview-chart" viewBox="0 0 520 104" role="img" aria-label="Gráfico ilustrativo sem dados reais"><path d="M8 12V88H512" fill="none" stroke="#465044" stroke-width="1"/><path class="evolution-chart-line" d="M12 74 C65 70 82 54 130 61 S210 36 260 48 330 24 380 34 450 15 508 18" fill="none" stroke="#B7FF00" stroke-width="2.5" stroke-linecap="round"/><circle cx="508" cy="18" r="4" fill="#B7FF00"/></svg><small class="evolution-chart-note">Visual ilustrativo · seus dados aparecem após registrar atividades</small><div class="guest-preview-row"><strong>Atividades registradas</strong><span>Seu histórico</span></div><div class="guest-preview-row"><span>Distância e tempo</span><span>Seu progresso</span></div><div class="guest-preview-row"><span>Privacidade</span><span>Seus dados, seu controle</span></div></div><button class="pill" type="button" onclick="openModal()">Criar conta</button> <button class="header-login" type="button" onclick="openModal();showAuthPanel('signin')">Já tenho conta</button></div>
   <div id="evolutionApp" hidden>
     <div id="evolutionMessage" class="profile-message" role="status" aria-live="polite"></div>
     <section class="profile-panel">
@@ -521,7 +551,7 @@ body.cookie-consent-open{padding-bottom:0!important}
 </section>
 </main>
 <footer>
-  <div>ÁVORA · Comunidade em Movimento · Começando por Uberaba-MG</div>
+  <div class="footer-signature"><strong>ÁVORA</strong><span>Comunidade em Movimento · Começando por Uberaba-MG</span><b>Juntos é melhor.</b><i aria-hidden="true"></i></div>
   <div class="legal-links">
     <button type="button" data-legal="terms">Termos de Uso</button>
     <button type="button" data-legal="privacy">Privacidade e LGPD</button>
@@ -1102,9 +1132,15 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
  const dated=[...cards].sort((a,b)=>new Date(a.dataset.eventDate)-new Date(b.dataset.eventDate));
  dated.filter(card=>new Date(card.dataset.eventDate)>=now).forEach(card=>upcoming.append(card));
  dated.filter(card=>new Date(card.dataset.eventDate)<now).reverse().forEach(card=>past.append(card));
+ let filterMotionToken=0;
  function apply(){
-  let visible=0;const q=term.trim().toLocaleLowerCase('pt-BR');
-  cards.forEach(card=>{const sports=(card.dataset.eventSports||'').split(/\s+/),haystack=((card.querySelector('h2')?.textContent||'')+' '+(card.querySelector('.event-place')?.textContent||'')).toLocaleLowerCase('pt-BR');const show=(selected==='todos'||sports.includes(selected))&&(!q||haystack.includes(q));card.hidden=!show;if(show)visible++});
+  let visible=0;const q=term.trim().toLocaleLowerCase('pt-BR'),token=++filterMotionToken;
+  cards.forEach(card=>{const sports=(card.dataset.eventSports||'').split(/\s+/),haystack=((card.querySelector('h2')?.textContent||'')+' '+(card.querySelector('.event-place')?.textContent||'')).toLocaleLowerCase('pt-BR');const show=(selected==='todos'||sports.includes(selected))&&(!q||haystack.includes(q));
+   card.dataset.motionFilterToken=String(token);
+   if(show){const wasHidden=card.hidden;card.hidden=false;card.classList.remove('filter-leaving');if(wasHidden){card.classList.add('filter-enter');requestAnimationFrame(()=>requestAnimationFrame(()=>{if(card.dataset.motionFilterToken===String(token))card.classList.remove('filter-enter')}))}visible++}
+   else if(!card.hidden){card.classList.add('filter-leaving');setTimeout(()=>{if(card.dataset.motionFilterToken===String(token)){card.hidden=true;card.classList.remove('filter-leaving')}},160)}
+   else card.hidden=true;
+  });
   upcomingTitle.hidden=!upcoming.querySelector('.event-card:not([hidden])');pastTitle.hidden=!past.querySelector('.event-card:not([hidden])');
   empty.hidden=visible!==0;count.textContent=visible+' '+(visible===1?'evento encontrado':'eventos encontrados');
  }
@@ -1116,4 +1152,16 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
  window.avoraApplyEventQuery();
 })();
 </script>
+<script>(function initAvoraMotion(){
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)'),home=document.getElementById('page-inicio');if(!home)return;
+ const lines=[...home.querySelectorAll('.hero-title-line')],visual=home.querySelector('.hero-visual'),activities=[...home.querySelectorAll('.hero-activity')],route=home.querySelector('.hero-route'),actions=home.querySelector('.hero-actions');
+ const selector='.section-head h2, .editorial-line, .card, .community-band, .event-card, .community-empty, .story-card, .profile-panel, .empty-panel, footer';let observer=null;
+ if(!('IntersectionObserver' in window)){document.body.classList.remove('motion-enabled');return}
+ const reveal=el=>{el.classList.add('motion-visible');el.classList.remove('motion-pending')},targets=()=>[...document.querySelectorAll(selector)].filter(el=>!el.closest('[hidden]'));
+ function setup(){if(reduce.matches){document.body.classList.remove('motion-enabled');targets().forEach(reveal);[...lines,visual,...activities,actions].filter(Boolean).forEach(reveal);if(route)route.classList.add('is-drawn');return}
+ document.body.classList.add('motion-enabled');lines.forEach((el,i)=>{el.classList.add('motion-pending');setTimeout(()=>reveal(el),100+i*130)});[visual,...activities,actions].filter(Boolean).forEach((el,i)=>{el.classList.add('motion-pending');setTimeout(()=>reveal(el),420+i*115)});if(route)route.classList.add('is-drawn');
+ if(observer)observer.disconnect();observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){reveal(entry.target);observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});targets().forEach(el=>{el.classList.add('motion-item','motion-pending');observer.observe(el)})}
+ setup();if(reduce.addEventListener)reduce.addEventListener('change',setup);else if(reduce.addListener)reduce.addListener(setup);
+ const path=document.querySelector('.connection-progress');if(path&&path.getTotalLength){const length=path.getTotalLength();path.style.strokeDasharray=length;path.style.strokeDashoffset=length;let frame=0;const update=()=>{frame=0;if(reduce.matches||!home.classList.contains('active'))return;const rect=home.getBoundingClientRect(),total=Math.max(1,rect.height-innerHeight),progress=Math.min(1,Math.max(0,-rect.top/total)),shift=Math.min(18,Math.max(0,window.scrollY)*.022);path.style.strokeDashoffset=length*(1-progress);if(window.innerWidth>720){home.style.setProperty('--hero-title-shift',(shift*.35)+'px');home.style.setProperty('--hero-route-shift',(shift*.65)+'px');home.style.setProperty('--hero-card-shift',(shift*.9)+'px')}},onScroll=()=>{if(!frame)frame=requestAnimationFrame(update)};window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll,{passive:true});update();new MutationObserver(()=>{if(home.classList.contains('active'))update()}).observe(home,{attributes:true,attributeFilter:['class']})}
+})();</script>
 </body></html>
