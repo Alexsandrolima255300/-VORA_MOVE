@@ -140,8 +140,9 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 <body>
 <div class="splash" id="splash" aria-label="Carregando ÁVORA"><img class="splash-name" src="https://raw.githubusercontent.com/Alexsandrolima255300/-VORA_MOVE/3fc9de670abcda0c97adc48a9bd029e6e09141bc/IMG_20261202_092256.png" alt="ÁVORA"></div>
 <header>
-<a class="brand" href="#" aria-label="ÁVORA — página inicial" onclick="showPage('inicio');return false"><img src="https://raw.githubusercontent.com/Alexsandrolima255300/-VORA_MOVE/3fc9de670abcda0c97adc48a9bd029e6e09141bc/IMG_20261202_092256.png" alt=""><span class="brand-name">ÁVORA</span></a>
-<button class="pill" id="createAccount">Criar conta</button><button class="header-profile-button" id="headerProfileButton" type="button" aria-label="Abrir meu perfil" title="Meu perfil" hidden><img id="headerProfileImage" alt="" hidden><span class="header-profile-fallback" id="headerProfileFallback">A</span></button>
+<a class="brand" href="/" aria-label="ÁVORA — página inicial" onclick="showPage('inicio');return false"><img src="https://raw.githubusercontent.com/Alexsandrolima255300/-VORA_MOVE/3fc9de670abcda0c97adc48a9bd029e6e09141bc/IMG_20261202_092256.png" alt=""><span class="brand-name">ÁVORA</span></a>
+<nav class="desktop-nav" aria-label="Navegação principal"><a href="/" data-route="inicio" aria-current="page">Início</a><a href="/eventos" data-route="eventos">Eventos</a><a href="/comunidade" data-route="comunidade">Comunidade</a><a href="/perfil" data-route="perfil">Perfil</a><a href="/evolucao" data-route="evolucao">Evolução</a></nav>
+<div class="header-actions"><button class="header-login" id="signInHeader" type="button">Entrar</button><button class="pill" id="createAccount" type="button">Criar conta</button><button class="header-profile-button" id="headerProfileButton" type="button" aria-label="Abrir meu perfil" title="Meu perfil" hidden><img id="headerProfileImage" alt="" hidden><span class="header-profile-fallback" id="headerProfileFallback">A</span></button></div>
 </header>
 <main>
 <section class="page active" id="page-inicio">
@@ -150,9 +151,14 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 <div class="eyebrow">Uma comunidade em movimento</div>
 <h1>O movimento é melhor <span>quando é junto.</span></h1>
 <p>Estamos construindo um espaço para conectar pessoas por meio da corrida, caminhada e ciclismo. Descubra eventos, encontre grupos e compartilhe histórias — começando por Uberaba.</p>
-<div class="hero-actions"><button class="pill" onclick="showPage('comunidade')">Faça parte do movimento</button><a class="text-link" href="#modal" onclick="openModal();return false">Conheça o projeto</a></div>
-</div></div>
-<section class="section">
+<div class="hero-actions"><button class="pill" onclick="showPage('comunidade')">Faça parte do movimento</button><a class="text-link" href="#about" onclick="document.getElementById('about').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return false">Conheça o projeto</a></div>
+</div>
+<aside class="hero-visual" aria-label="Modalidades do ÁVORA"><div class="hero-visual-label">Encontre seu movimento</div>
+<div class="hero-activity"><span class="hero-activity-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="16" cy="5" r="2"/><path d="m14 8-3 4 3 2 2 5M11 12l-4 2-2 5M13 9l4 2 3-1"/></svg></span><div><strong>Corrida</strong><small>Seu ritmo, sua jornada</small></div><span class="hero-activity-mark">01</span></div>
+<div class="hero-activity"><span class="hero-activity-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="19" r="3"/><circle cx="17" cy="19" r="3"/><path d="m7 19 4-8 4 8M11 11h4l2-3"/></svg></span><div><strong>Caminhada</strong><small>Cada passo conta</small></div><span class="hero-activity-mark">02</span></div>
+<div class="hero-activity"><span class="hero-activity-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="4"/><circle cx="18" cy="17" r="4"/><path d="m6 17 4-9h4l4 9M10 8H7M14 8l2-3h3"/></svg></span><div><strong>Ciclismo</strong><small>Descubra novos caminhos</small></div><span class="hero-activity-mark">03</span></div>
+</aside></div>
+<section class="section" id="about">
 <div class="section-head"><div><div class="eyebrow">O que nos move</div><h2>Mais do que praticar esporte.</h2></div><p class="section-intro">Queremos aproximar pessoas, dar visibilidade às iniciativas locais e tornar mais fácil encontrar seu próximo movimento.</p></div>
 <div class="cards">
 <article class="card"><div class="card-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Eventos</h3><p>Encontre corridas, caminhadas, pedais e encontros em um só lugar.</p></article>
@@ -171,6 +177,7 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 <button type="button" class="event-filter" data-event-filter="caminhada" aria-pressed="false">Caminhada</button>
 <button type="button" class="event-filter" data-event-filter="ciclismo" aria-pressed="false">Ciclismo</button>
 </div>
+<div class="events-tools"><input class="events-search" id="eventsSearch" type="search" placeholder="Buscar por evento ou cidade" aria-label="Buscar por evento ou cidade"><span class="events-count" id="eventsCount" aria-live="polite"></span></div>
 <div class="events-list">
 <article class="event-card" data-event-sports="corrida">
 <div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_869c8c7851189bfc8bf64043c137aaf7.png" alt="Arte oficial do Treinão SportBRO Etapa Lua, 5 de dezembro de 2026" loading="lazy"><span>Arte oficial</span></div>
@@ -319,7 +326,7 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 <div class="eyebrow">Seu espaço no ÁVORA</div>
 <h1>Seu perfil</h1>
 <p>Um espaço para mostrar quem você é, encontrar conexões e acompanhar sua própria jornada. Você decide o que compartilhar.</p>
-<div id="profileGuest" class="empty-panel"><div class="eyebrow">Faça parte</div><h2>Seu espaço começa com você.</h2><p>Entre na sua conta para montar seu perfil, escolher suas modalidades e registrar suas atividades.</p><button class="pill" type="button" onclick="openModal()">Entrar ou criar conta</button></div>
+<div id="profileGuest" class="empty-panel"><div class="eyebrow">Faça parte</div><h2>Seu espaço começa com você.</h2><p>Entre na sua conta para montar seu perfil, escolher suas modalidades e registrar suas atividades.</p><div class="guest-preview"><div class="guest-preview-label">Prévia ilustrativa de perfil</div><div class="guest-preview-row"><strong>Seu nome</strong><span>Visibilidade sob seu controle</span></div><div class="guest-preview-row"><span>Modalidades favoritas</span><span>Corrida · Caminhada</span></div><div class="guest-preview-row"><span>Apresentação</span><span>Você decide o que mostrar</span></div></div><p><strong>Você escolhe o que fica público ou privado.</strong></p><button class="pill" type="button" onclick="openModal()">Criar conta</button> <button class="header-login" type="button" onclick="openModal();showAuthPanel('signin')">Já tenho conta</button></div>
 <div id="profileApp" hidden>
   <div class="profile-hero">
     <div class="profile-avatar-wrap"><img id="profileAvatar" alt="Foto do perfil" hidden><div id="profileAvatarFallback" class="profile-avatar-fallback">A</div></div>
@@ -400,7 +407,7 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
   <div class="eyebrow">No seu ritmo</div>
   <h1>Minha evolução</h1>
   <p>Registre atividades que você realmente fez. Não há ranking nem comparação com outras pessoas.</p>
-  <div id="evolutionGuest" class="empty-panel"><div class="eyebrow">Sua jornada</div><h2>Acompanhe sua evolução.</h2><p>Entre na sua conta para registrar atividades e acompanhar sua própria evolução.</p><button class="pill" type="button" onclick="openModal()">Entrar ou criar conta</button></div>
+  <div id="evolutionGuest" class="empty-panel"><div class="eyebrow">Sua jornada</div><h2>Acompanhe sua evolução.</h2><p>Registre atividades e acompanhe seu próprio caminho, sem ranking e sem comparação com outras pessoas.</p><div class="guest-preview"><div class="guest-preview-label">Prévia ilustrativa de evolução</div><div class="guest-preview-row"><strong>Atividades registradas</strong><span>Seu histórico</span></div><div class="guest-preview-row"><span>Distância e tempo</span><span>Seu progresso</span></div><div class="guest-preview-row"><span>Privacidade</span><span>Seus dados, seu controle</span></div></div><button class="pill" type="button" onclick="openModal()">Criar conta</button> <button class="header-login" type="button" onclick="openModal();showAuthPanel('signin')">Já tenho conta</button></div>
   <div id="evolutionApp" hidden>
     <div id="evolutionMessage" class="profile-message" role="status" aria-live="polite"></div>
     <section class="profile-panel">
@@ -466,19 +473,10 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
  <div class="cookie-actions" style="margin-top:18px"><button class="accept" id="saveCookieSettings">Salvar preferências</button><button id="rejectCookies">Rejeitar não essenciais</button></div>
  </article>
 </div>
-<div class="entry-legal-bar" id="entryLegalBar" role="region" aria-label="Informações legais do ÁVORA">
- <p><strong>Transparência:</strong> consulte nossos termos e políticas quando quiser.</p>
- <div class="entry-links">
-  <button type="button" data-legal="terms">Termos de Uso</button>
-  <button type="button" data-legal="privacy">Privacidade e LGPD</button>
-  <button type="button" data-legal="cookies">Cookies</button>
-  <button type="button" data-legal="image">Uso de Imagem</button>
- </div>
- <div class="entry-actions">
-  <button type="button" class="entry-accept" id="entryAccept">Aceitar</button>
-  <button type="button" id="entryReject">Rejeitar</button>
-  
- </div>
+<div class="entry-legal-bar" id="entryLegalBar" role="region" aria-label="Preferências de privacidade" aria-live="polite">
+ <p><strong>Privacidade:</strong> usamos armazenamento necessário para lembrar suas escolhas. Não usamos cookies próprios de publicidade ou analytics.</p>
+ <div class="entry-links"><button type="button" data-legal="cookies">Política de Cookies e Privacidade</button></div>
+ <div class="entry-actions"><button type="button" class="entry-accept" id="entryAccept">Aceitar</button><button type="button" id="entryReject">Rejeitar opcionais</button></div>
 </div>
 <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Aviso de cookies">
  <strong>Suas escolhas importam.</strong>
@@ -491,7 +489,7 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 const AVORA_SUPABASE_URL='https://hpkbftyqqagqifcndtcl.supabase.co';
 const AVORA_SUPABASE_KEY='sb_publishable_xJRhEyTCyBOrPNjDm18pEQ_ZVmS2Nnv';
 const avoraSupabase=window.supabase.createClient(AVORA_SUPABASE_URL,AVORA_SUPABASE_KEY);
-async function updateHeaderAccount(user){const button=document.getElementById('headerProfileButton'),create=document.getElementById('createAccount'),img=document.getElementById('headerProfileImage'),fallback=document.getElementById('headerProfileFallback');const signed=!!user;button.hidden=!signed;create.hidden=signed;if(!signed){img.hidden=true;img.removeAttribute('src');fallback.hidden=false;return}let name=user.user_metadata?.full_name||user.email?.split('@')[0]||'A';let path=null;try{const {data}=await avoraSupabase.from('profiles').select('display_name,avatar_path').eq('id',user.id).maybeSingle();if(data){name=data.display_name||name;path=data.avatar_path}}catch(e){console.warn('Não foi possível carregar o avatar do cabeçalho',e)}fallback.textContent=(name.trim()[0]||'A').toUpperCase();fallback.hidden=false;img.hidden=true;img.removeAttribute('src');if(path){const {data,error}=await avoraSupabase.storage.from('avora-avatars').createSignedUrl(path,3600);if(!error&&data?.signedUrl){img.onload=()=>{img.hidden=false;fallback.hidden=true};img.onerror=()=>{img.hidden=true;fallback.hidden=false};img.src=data.signedUrl}}}
+async function updateHeaderAccount(user){const button=document.getElementById('headerProfileButton'),create=document.getElementById('createAccount'),login=document.getElementById('signInHeader'),img=document.getElementById('headerProfileImage'),fallback=document.getElementById('headerProfileFallback');const signed=!!user;button.hidden=!signed;create.hidden=signed;if(login)login.hidden=signed;if(!signed){img.hidden=true;img.removeAttribute('src');fallback.hidden=false;return}let name=user.user_metadata?.full_name||user.email?.split('@')[0]||'A';let path=null;try{const {data}=await avoraSupabase.from('profiles').select('display_name,avatar_path').eq('id',user.id).maybeSingle();if(data){name=data.display_name||name;path=data.avatar_path}}catch(e){console.warn('Não foi possível carregar o avatar do cabeçalho',e)}fallback.textContent=(name.trim()[0]||'A').toUpperCase();fallback.hidden=false;img.hidden=true;img.removeAttribute('src');if(path){const {data,error}=await avoraSupabase.storage.from('avora-avatars').createSignedUrl(path,3600);if(!error&&data?.signedUrl){img.onload=()=>{img.hidden=false;fallback.hidden=true};img.onerror=()=>{img.hidden=true;fallback.hidden=false};img.src=data.signedUrl}}}
 async function refreshAuthUi(){
  const {data:{session}}=await avoraSupabase.auth.getSession();
  const signed=!!session;
@@ -542,6 +540,7 @@ document.getElementById('signOutButton').addEventListener('click',async()=>{
  setAuthMessage('Você saiu da sua conta.');showAuthPanel('signin');await refreshAuthUi();
 });
 document.getElementById('createAccount').addEventListener('click',refreshAuthUi);
+document.getElementById('signInHeader').addEventListener('click',()=>{openModal();showAuthPanel('signin')});
 document.getElementById('headerProfileButton').addEventListener('click',()=>{showPage('perfil');if(window.avoraLoadMemberProfile)window.avoraLoadMemberProfile()});
 refreshAuthUi();
 </script>
