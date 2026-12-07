@@ -1571,6 +1571,14 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
       <div><strong id="sumPace" style="display:block;font-size:1.6rem;color:#fff">--:--</strong><span id="sumPaceLabel" style="color:#b7beb6;font-size:.78rem">Ritmo /km</span></div>
     </div>
     <p id="sumStatus" role="status" aria-live="polite" style="color:#b7beb6;font-size:.85rem;text-align:center;margin:0 0 12px"></p>
+    <div style="background:repeating-conic-gradient(#1a201b 0% 25%,#121612 0% 50%) 0 0/22px 22px;border:1px solid #3a423a;border-radius:16px;padding:10px;margin-bottom:12px;text-align:center">
+      <img id="sharePreview" alt="Imagem da atividade com percurso, distância, tempo e ritmo, fundo transparente" style="max-width:100%;max-height:300px;border-radius:8px">
+      <div style="color:#b7beb6;font-size:.78rem;margin-top:6px">Imagem PNG com fundo transparente, pronta para postar sobre sua foto</div>
+    </div>
+    <div style="display:flex;gap:10px;margin-bottom:10px">
+      <button type="button" class="pill" id="gpsShare" style="flex:1;padding:14px">Compartilhar imagem</button>
+      <button type="button" id="gpsDownload" style="flex:1;padding:14px;border-radius:999px;background:transparent;color:#fff;border:1px solid #64705f;font-weight:800;cursor:pointer">Baixar PNG</button>
+    </div>
     <button type="button" class="pill" id="gpsSave" style="width:100%;padding:16px;font-size:1.05rem">Salvar atividade</button>
     <button type="button" id="gpsSummaryDiscard" style="width:100%;margin-top:10px;padding:13px;border-radius:999px;background:transparent;color:#fff;border:1px solid #64705f;font-weight:800;cursor:pointer">Descartar</button>
   </div>
@@ -1632,6 +1640,74 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
   $('gpsDiscard').addEventListener('click',()=>{stop();points=[];distanceM=0;elapsed=0;$('gpsStatus').textContent='Atividade descartada.';render()});
   let pending=null;
   function paceText(km){if(km<=0||elapsed<=0)return '--:--';return mode==='ciclismo'?(km/(elapsed/3600)).toFixed(1).replace('.',',')+' km/h':Math.floor(elapsed/km/60)+':'+String(Math.floor(elapsed/km%60)).padStart(2,'0')}
+
+  let shareBlob=null,shareUrl=null;
+  function makeShareImage(){
+    const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;
+    const x=c.getContext('2d');x.clearRect(0,0,W,H);
+    x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=18;x.shadowOffsetY=4;
+    // logo AV + nome
+    x.fillStyle='#CBFC40';x.beginPath();x.roundRect(70,64,118,118,26);x.fill();
+    x.shadowBlur=0;x.shadowOffsetY=0;x.fillStyle='#080A09';x.font='950 62px system-ui,Arial';x.textAlign='center';x.textBaseline='middle';
+    x.fillText('AV',129,126);
+    x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=18;x.shadowOffsetY=4;
+    x.fillStyle='#fff';x.textAlign='left';x.font='950 76px system-ui,Arial';x.fillText('ÁVORA',214,112);
+    x.font='700 34px system-ui,Arial';x.fillStyle='#CBFC40';
+    const names={corrida:'Corrida',caminhada:'Caminhada',ciclismo:'Pedal'};
+    x.fillText(names[mode]+' · '+new Date().toLocaleDateString('pt-BR'),216,162);
+    // rota
+    const box={x:90,y:250,w:900,h:640};
+    if(points.length>1){
+      const lats=points.map(p=>p.lat),lons=points.map(p=>p.lon);
+      const minLat=Math.min(...lats),maxLat=Math.max(...lats),minLon=Math.min(...lons),maxLon=Math.max(...lons);
+      const kx=Math.cos((minLat+maxLat)/2*Math.PI/180);
+      const spanX=Math.max((maxLon-minLon)*kx,0.0001),spanY=Math.max(maxLat-minLat,0.0001);
+      const scale=Math.min(box.w/spanX,box.h/spanY);
+      const ox=box.x+(box.w-spanX*scale)/2,oy=box.y+(box.h-spanY*scale)/2;
+      const px=p=>[ox+(p.lon-minLon)*kx*scale,oy+(maxLat-p.lat)*scale];
+      const path=()=>{x.beginPath();points.forEach((p,i)=>{const[a,b]=px(p);i?x.lineTo(a,b):x.moveTo(a,b)})};
+      x.lineJoin='round';x.lineCap='round';
+      x.strokeStyle='rgba(8,10,9,.85)';x.lineWidth=30;path();x.stroke();
+      x.strokeStyle='#CBFC40';x.lineWidth=17;path();x.stroke();
+      const[a1,b1]=px(points[0]),[a2,b2]=px(points[points.length-1]);
+      [[a1,b1,'#fff'],[a2,b2,'#CBFC40']].forEach(([a,b,col])=>{x.beginPath();x.arc(a,b,20,0,7);x.fillStyle=col;x.fill();x.lineWidth=7;x.strokeStyle='#080A09';x.stroke()});
+    }else{
+      x.fillStyle='#fff';x.font='800 40px system-ui,Arial';x.textAlign='center';
+      x.fillText('Percurso não registrado',W/2,box.y+box.h/2);
+    }
+    // estatísticas
+    const km=distanceM/1000;
+    const stats=[[km.toFixed(2).replace('.',',')+' km','Distância'],[fmtTime(elapsed),'Tempo'],[paceText(km)+(mode==='ciclismo'?'':' /km'),mode==='ciclismo'?'Velocidade média':'Ritmo médio']];
+    x.textAlign='center';
+    stats.forEach(([v,l],i)=>{const cx=210+i*330;
+      x.fillStyle=i===0?'#CBFC40':'#fff';x.font='950 74px system-ui,Arial';x.fillText(v,cx,1035);
+      x.fillStyle='rgba(255,255,255,.92)';x.font='700 34px system-ui,Arial';x.fillText(l,cx,1095);});
+    x.fillStyle='#CBFC40';x.font='900 38px system-ui,Arial';
+    x.fillText('Faça parte desse movimento!',W/2,1215);
+    x.fillStyle='rgba(255,255,255,.92)';x.font='700 32px system-ui,Arial';
+    x.fillText('@avora_move',W/2,1270);
+    return new Promise(res=>c.toBlob(res,'image/png'));
+  }
+  async function refreshShare(){
+    shareBlob=await makeShareImage();
+    if(shareUrl)URL.revokeObjectURL(shareUrl);
+    shareUrl=URL.createObjectURL(shareBlob);
+    $('sharePreview').src=shareUrl;
+  }
+  $('gpsDownload').addEventListener('click',async()=>{
+    if(!shareBlob)await refreshShare();
+    const a=document.createElement('a');a.href=shareUrl;a.download='avora-atividade.png';a.click();
+  });
+  $('gpsShare').addEventListener('click',async()=>{
+    if(!shareBlob)await refreshShare();
+    const file=new File([shareBlob],'avora-atividade.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:'Minha atividade no ÁVORA',text:'Faça parte desse movimento! @avora_move'})}catch(e){}
+    }else{
+      const a=document.createElement('a');a.href=shareUrl;a.download='avora-atividade.png';a.click();
+      $('sumStatus').textContent='Imagem baixada: poste sobre sua foto nos stories.';
+    }
+  });
   $('gpsFinish').addEventListener('click',()=>{
     if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;clearInterval(timer);wakeLock?.release().catch(()=>{});
     const km=distanceM/1000,names={corrida:'Corrida',caminhada:'Caminhada',ciclismo:'Pedal'};
@@ -1643,6 +1719,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     $('sumPaceLabel').textContent=mode==='ciclismo'?'Velocidade média':'Ritmo /km';
     $('sumStatus').textContent='';
     $('gpsSummary').hidden=false;
+    refreshShare();
     if(points.length>1&&map)map.fitBounds(line.getBounds(),{padding:[40,40]});
   });
   async function savePending(){
