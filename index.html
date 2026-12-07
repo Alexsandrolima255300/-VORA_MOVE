@@ -139,16 +139,81 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 @media(max-width:900px){.hero{grid-template-columns:1fr;gap:28px}.hero-visual{justify-self:start;max-width:100%}}
 @media(max-width:720px){.desktop-nav{display:none!important}.header-actions{margin-left:auto}.bottom-nav{display:flex}.hero{min-height:0;padding:42px 0 46px}.hero-visual{padding:18px}.hero-activity{grid-template-columns:42px 1fr auto;gap:10px}.hero-activity-icon{width:38px;height:38px}.events-search{max-width:none;width:100%}.events-group-title{font-size:1.2rem;margin-top:28px}}
 @media(prefers-reduced-motion:reduce){.event-image{animation:none!important}.event-image img{transition:none!important}}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:clamp(28px,6vw,88px)}.hero:before,.hero:after{content:none!important}.hero-visual{position:relative;z-index:1;display:grid;gap:12px;max-width:470px;width:100%;justify-self:end;padding:24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#191e1a 0%,#101410 100%)}.hero-visual-label{color:var(--muted);font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}.hero-activity{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:14px;padding:16px 0;border-top:1px solid var(--line)}.hero-activity-icon{width:42px;height:42px;display:grid;place-items:center;border:1px solid #b7ff0055;border-radius:12px;color:var(--green)}.hero-activity-icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.hero-activity strong{display:block}.hero-activity small{display:block;color:var(--muted);font-size:.78rem;margin-top:4px}.hero-activity-mark{color:var(--green);font-weight:900}.events-upcoming,.events-past{display:grid;gap:16px}.event-date strong{font-size:clamp(1.2rem,2.8vw,1.8rem);white-space:nowrap;letter-spacing:-.04em}.event-image{background:linear-gradient(110deg,#101410 8%,#242b23 18%,#101410 33%);background-size:200% 100%;animation:event-skeleton 1.5s linear infinite}.event-image.is-loaded,.event-image.is-error{animation:none}.event-image img{opacity:0;transition:opacity .25s}.event-image.is-loaded img{opacity:1}@keyframes event-skeleton{to{background-position-x:-200%}}@media(max-width:900px){.hero{grid-template-columns:1fr;gap:28px}.hero-visual{justify-self:start;max-width:100%}}@media(max-width:720px){.hero{min-height:0;padding:42px 0 46px}.hero-visual{padding:18px}.hero-activity{grid-template-columns:42px 1fr auto;gap:10px}.hero-activity-icon{width:38px;height:38px}.event-date strong{font-size:1.2rem}.events-search{max-width:none;width:100%}}@media(prefers-reduced-motion:reduce){.event-image{animation:none!important}.event-image img{transition:none!important}}.desktop-nav a:focus-visible,.header-actions button:focus-visible,.text-link:focus-visible,.event-link:focus-visible,.entry-legal-bar button:focus-visible,.events-search:focus-visible{outline:2px solid var(--green);outline-offset:3px}.event-link small{font-size:.7rem;color:var(--muted);font-weight:650}</style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:clamp(28px,6vw,88px)}.hero:before,.hero:after{content:none!important}.hero-visual{position:relative;z-index:1;display:grid;gap:12px;max-width:470px;width:100%;justify-self:end;padding:24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#191e1a 0%,#101410 100%)}.hero-visual-label{color:var(--muted);font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}.hero-activity{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:14px;padding:16px 0;border-top:1px solid var(--line)}.hero-activity-icon{width:42px;height:42px;display:grid;place-items:center;border:1px solid #b7ff0055;border-radius:12px;color:var(--green)}.hero-activity-icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.hero-activity strong{display:block}.hero-activity small{display:block;color:var(--muted);font-size:.78rem;margin-top:4px}.hero-activity-mark{color:var(--green);font-weight:900}.events-upcoming,.events-past{display:grid;gap:16px}.event-date strong{font-size:clamp(1.2rem,2.8vw,1.8rem);white-space:nowrap;letter-spacing:-.04em}.event-image{background:linear-gradient(110deg,#101410 8%,#242b23 18%,#101410 33%);background-size:200% 100%;animation:event-skeleton 1.5s linear infinite}.event-image.is-loaded,.event-image.is-error{animation:none}.event-image img{opacity:0;transition:opacity .25s}.event-image.is-loaded img{opacity:1}@keyframes event-skeleton{to{background-position-x:-200%}}@media(max-width:900px){.hero{grid-template-columns:1fr;gap:28px}.hero-visual{justify-self:start;max-width:100%}}@media(max-width:720px){.hero{min-height:0;padding:42px 0 46px}.hero-visual{padding:18px}.hero-activity{grid-template-columns:42px 1fr auto;gap:10px}.hero-activity-icon{width:38px;height:38px}.event-date strong{font-size:1.2rem}.events-search{max-width:none;width:100%}}@media(prefers-reduced-motion:reduce){.event-image{animation:none!important}.event-image img{transition:none!important}}.desktop-nav a:focus-visible,.header-actions button:focus-visible,.text-link:focus-visible,.event-link:focus-visible,.entry-legal-bar button:focus-visible,.events-search:focus-visible{outline:2px solid var(--green);outline-offset:3px}.event-link small{font-size:.7rem;color:var(--muted);font-weight:650}
+/* Ajustes finais: consentimento em fluxo, sem sobrepor conteúdo. */
+.splash{display:none!important}
+.entry-legal-bar{position:relative;inset:auto;width:calc(100% - 24px);max-width:680px;margin:10px auto 0;padding:10px 14px;box-shadow:none;z-index:1}
+.entry-legal-bar.show{display:flex}
+body.cookie-consent-open{padding-bottom:0!important}
+@media(max-width:720px){
+  .entry-legal-bar{left:auto;right:auto;bottom:auto;width:calc(100% - 16px);margin:8px auto 0;padding:10px 12px;gap:8px}
+  .entry-legal-bar p{flex:1 1 100%;font-size:.74rem}
+  .entry-legal-bar .entry-links{gap:4px 8px}
+  .entry-legal-bar .entry-actions{width:100%;margin-left:0}
+  .entry-legal-bar .entry-actions button{flex:1;min-height:38px;padding:8px 10px}
+  body.cookie-consent-open{padding-bottom:0!important}
+}
+/* Hero: composição mais próxima da próxima seção, sem faixa vazia. */
+#page-inicio.page{min-height:0;padding:24px 0 0}
+#page-inicio .hero{min-height:0;padding:30px 0 38px}
+#page-inicio .section{padding:38px 0}
+/* Comunidade: estado vazio editorial, sem preencher com histórias fictícias. */
+#page-comunidade.page{min-height:0;padding:52px 0 44px}
+#page-comunidade>.page-intro{max-width:760px}
+#page-comunidade .community-empty{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(230px,.9fr);align-items:center;gap:clamp(22px,5vw,64px);min-height:270px;margin-top:30px;padding:clamp(24px,4vw,42px);overflow:hidden;position:relative}
+.community-empty-copy{max-width:620px;position:relative;z-index:1}
+.community-empty h2{font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.02;letter-spacing:-.055em;margin:10px 0 14px}
+.community-empty p{max-width:560px;margin:0;color:#c4cbc3}
+.community-empty-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.community-empty-tags span{border:1px solid #b7ff0055;border-radius:999px;padding:7px 11px;color:var(--white);font-size:.75rem;font-weight:750}
+.community-empty-visual{min-width:0;display:grid;justify-items:center;gap:10px;color:var(--green)}
+.community-empty-visual svg{display:block;width:min(100%,340px);height:auto;max-height:220px;overflow:visible}
+.community-empty-note{display:flex;flex-direction:column;gap:5px;width:min(100%,340px);padding:12px 14px;border-left:2px solid var(--green);background:#080a09a8}
+.community-empty-note span{font-size:.63rem;letter-spacing:.16em;font-weight:850;color:var(--green)}
+.community-empty-note strong{font-size:.9rem;color:var(--white)}
+#page-comunidade .story-cta-wrap{margin:14px 0 0}
+#page-comunidade .story-feed-section{margin-top:44px}
+#page-comunidade .story-section-head{align-items:end;justify-content:flex-start;gap:16px}
+#page-comunidade .story-feed:has(.story-empty){grid-template-columns:1fr}
+#page-comunidade .story-empty{margin:0;padding:22px 24px;border:1px dashed #465044;border-radius:14px;background:#101410;color:#c4cbc3;line-height:1.55}
+@media(max-width:720px){
+  #page-inicio.page{padding-top:12px}
+  #page-inicio .hero{padding:34px 0 40px}
+  #page-comunidade.page{padding:38px 0 32px}
+  #page-comunidade .community-empty{grid-template-columns:1fr;gap:20px;min-height:0}
+  .community-empty-visual{max-width:100%}
+  .community-empty-visual svg{max-width:260px}
+  #page-comunidade .story-feed-section{margin-top:34px}
+}
+/* Contraste dos filtros: estado inativo neutro e ativo inequívoco. */
+.event-filter:not(.active){background:#252c25;border-color:#586253;color:#F3F5F2}
+.event-filter:not(.active):hover{background:#303830;border-color:#B7FF00;color:#F3F5F2}
+.event-filter.active{background:#B7FF00;border-color:#B7FF00;color:#080A09}
+.event-filter:focus-visible{outline:2px solid #F3F5F2;outline-offset:3px;box-shadow:0 0 0 5px #080A09}
+/* Links que abrem fora do ÁVORA ficam identificados no próprio título. */
+.event-info h2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.event-info h2 a{display:inline-flex;align-items:center;gap:7px}
+.event-external-mark{display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid #64705f;border-radius:50%;color:#B7FF00;font-size:.85rem;line-height:1}
+.event-link small{font-size:.7rem;color:var(--muted);font-weight:650}
+/* Proporção reservada antes de a imagem terminar de carregar. */
+.event-image{aspect-ratio:190 / 210;min-height:210px;background-color:#101410}
+@media(max-width:560px){.event-image{aspect-ratio:4 / 3;min-height:0}}
+@media(prefers-reduced-motion:reduce){.event-image{animation:none!important}.event-image img{transition:none!important}}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ÁVORA","url":"https://avora-azure-six.vercel.app/","description":"Comunidade de corrida, caminhada e ciclismo em Uberaba e região."}</script>
 </head>
 <body>
-<div class="splash" id="splash" aria-label="Carregando ÁVORA"><img class="splash-name" src="https://raw.githubusercontent.com/Alexsandrolima255300/-VORA_MOVE/3fc9de670abcda0c97adc48a9bd029e6e09141bc/IMG_20261202_092256.png" alt="ÁVORA"></div>
+
 <header>
 <a class="brand" href="/" aria-label="ÁVORA — página inicial" onclick="showPage('inicio');return false"><img src="https://raw.githubusercontent.com/Alexsandrolima255300/-VORA_MOVE/3fc9de670abcda0c97adc48a9bd029e6e09141bc/IMG_20261202_092256.png" alt=""><span class="brand-name">ÁVORA</span></a>
 <nav class="desktop-nav" aria-label="Navegação principal"><a href="/" data-route="inicio" aria-current="page">Início</a><a href="/eventos" data-route="eventos">Eventos</a><a href="/comunidade" data-route="comunidade">Comunidade</a><a href="/perfil" data-route="perfil">Perfil</a><a href="/evolucao" data-route="evolucao">Evolução</a></nav>
 <div class="header-actions"><button class="header-login" id="signInHeader" type="button">Entrar</button><button class="pill" id="createAccount" type="button">Criar conta</button><button class="header-profile-button" id="headerProfileButton" type="button" aria-label="Abrir meu perfil" title="Meu perfil" hidden><img id="headerProfileImage" alt="" hidden><span class="header-profile-fallback" id="headerProfileFallback">A</span></button></div>
 </header>
+<div class="entry-legal-bar" id="entryLegalBar" role="region" aria-label="Preferências de privacidade" aria-live="polite">
+ <p><strong>Privacidade:</strong> usamos armazenamento necessário para lembrar suas escolhas. Não usamos cookies próprios de publicidade ou analytics.</p>
+ <div class="entry-links"><button type="button" data-legal="cookies">Política de Cookies e Privacidade</button></div>
+ <div class="entry-actions"><button type="button" class="entry-accept" id="entryAccept">Aceitar</button><button type="button" id="entryReject">Rejeitar opcionais</button></div>
+</div>
 <main>
 <section class="page active" id="page-inicio">
 <div class="hero">
@@ -286,9 +351,25 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 <section class="page" id="page-comunidade">
 <div class="eyebrow">Pessoas que movimentam pessoas</div><h1>Comunidade</h1>
 <p>Um espaço para aproximar corredores, caminhantes, ciclistas, grupos esportivos e quem está pensando em começar.</p>
-<div class="empty-panel story-hero">
-  <div class="eyebrow">Construindo juntos</div><h2>Sua história também faz parte.</h2>
-  <p>Cada pessoa tem um motivo para começar. Conte o seu e inspire quem está dando os primeiros passos.</p>
+<div class="empty-panel story-hero community-empty">
+  <div class="community-empty-copy">
+    <div class="eyebrow">Construindo juntos</div>
+    <h2>Sua história também faz parte.</h2>
+    <p>Cada pessoa tem um motivo para começar. Conte o seu e inspire quem está dando os primeiros passos.</p>
+    <div class="community-empty-tags" aria-label="Modalidades da comunidade"><span>Corrida</span><span>Caminhada</span><span>Ciclismo</span></div>
+  </div>
+  <div class="community-empty-visual" aria-hidden="true">
+    <svg viewBox="0 0 320 220" role="presentation" focusable="false">
+      <path d="M22 174H298M45 142H275M70 110H250" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="1"/>
+      <circle cx="160" cy="104" r="76" fill="none" stroke="#B7FF00" stroke-opacity=".22" stroke-width="1.5"/>
+      <circle cx="160" cy="104" r="54" fill="none" stroke="#B7FF00" stroke-opacity=".48" stroke-width="1.5" stroke-dasharray="4 7"/>
+      <path d="M48 184 110 122l35 25 72-82 55 44" fill="none" stroke="#B7FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="110" cy="122" r="5" fill="#B7FF00"/><circle cx="217" cy="65" r="5" fill="#B7FF00"/><circle cx="272" cy="109" r="5" fill="#B7FF00"/>
+      <path d="M134 93a13 13 0 1 1 26 0v3M147 109v28m-15-14 15-8 15 8m-29 25 14-11 14 11" fill="none" stroke="#F3F5F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M181 103a10 10 0 1 1 20 0v3m-10 12v20m-12-10 12-7 12 7" fill="none" stroke="#B7FF00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="community-empty-note"><span>PRIMEIROS MEMBROS</span><strong>O próximo passo começa com você.</strong></div>
+  </div>
 </div>
 <div class="story-cta-wrap">
   <button class="pill story-cta" type="button" id="openStoryForm" style="display:inline-flex!important;visibility:visible!important;opacity:1!important">Conte sua história</button>
@@ -307,7 +388,7 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
     <p id="storyFormMessage" class="story-message" role="status" aria-live="polite"></p>
   </form>
 </section>
-<section class="story-feed-section"><div class="story-section-head"><div class="eyebrow">Histórias reais</div><h2>Quem movimenta o ÁVORA</h2></div><div id="approvedStories" class="story-feed"><p class="story-empty">As primeiras histórias aprovadas aparecerão aqui.</p></div></section>
+<section class="story-feed-section"><div class="story-section-head"><div class="eyebrow">Histórias reais</div><h2>Quem movimenta o ÁVORA</h2></div><div id="approvedStories" class="story-feed"><p class="story-empty">Ainda não há histórias aprovadas. Seja uma das primeiras pessoas a compartilhar sua jornada.</p></div></section>
 <section class="story-admin-panel" id="storyAdminPanel" hidden><div class="eyebrow">Área administrativa</div><h2>Histórias aguardando aprovação</h2><div id="pendingStories" class="story-feed"><p class="story-empty">Carregando envios pendentes...</p></div></section>
 </section>
 <section class="page" id="page-adm">
@@ -478,11 +559,7 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
  <div class="cookie-actions" style="margin-top:18px"><button class="accept" id="saveCookieSettings">Salvar preferências</button><button id="rejectCookies">Rejeitar não essenciais</button></div>
  </article>
 </div>
-<div class="entry-legal-bar" id="entryLegalBar" role="region" aria-label="Preferências de privacidade" aria-live="polite">
- <p><strong>Privacidade:</strong> usamos armazenamento necessário para lembrar suas escolhas. Não usamos cookies próprios de publicidade ou analytics.</p>
- <div class="entry-links"><button type="button" data-legal="cookies">Política de Cookies e Privacidade</button></div>
- <div class="entry-actions"><button type="button" class="entry-accept" id="entryAccept">Aceitar</button><button type="button" id="entryReject">Rejeitar opcionais</button></div>
-</div>
+
 <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Aviso de cookies">
  <strong>Suas escolhas importam.</strong>
  <p>Usamos armazenamento necessário para lembrar suas preferências. Não usamos cookies de publicidade ou analytics próprios nesta versão. Você pode consultar a Política de Cookies e alterar sua escolha quando quiser.</p>
@@ -568,12 +645,9 @@ document.querySelectorAll('[data-auth-tab]').forEach(b=>b.addEventListener('clic
 function setAuthMessage(message,isError=false){const el=document.getElementById('authMessage');el.textContent=message;el.style.color=isError?'#ff9b8f':'var(--green)'}
 
 window.addEventListener('load',()=>{
-  setTimeout(()=>{
-    const splash=document.getElementById('splash');
-    splash.classList.add('hide');
-    setTimeout(()=>{if(!hasAcceptedLegalTerms())showEntryTerms();else showCookieConsent()},560);
-  },700);
-});
+  if(!hasAcceptedLegalTerms())showEntryTerms();
+  else showCookieConsent();
+},{once:true});
 
 const legalTexts = {
  terms: `<h2 id="legalTitle">Termos de Uso</h2>
@@ -1021,11 +1095,13 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
   const date=eventDate(card);card.dataset.eventDate=date.toISOString();
   const meta=card.querySelector('.event-meta'),existingStatus=card.querySelector('.event-status');let dateStatus=existingStatus&&existingStatus.textContent.trim()==='PRÓXIMO EVENTO'?existingStatus:null;if(!dateStatus&&meta){dateStatus=document.createElement('span');dateStatus.className='event-status event-status-muted';meta.append(dateStatus)}if(dateStatus){const isPast=date<now;dateStatus.textContent=isPast?'EVENTO PASSADO':'PRÓXIMO EVENTO';dateStatus.classList.toggle('event-status-muted',isPast)}
   const heading=card.querySelector('h2'),external=card.querySelector('.event-link');
-  if(heading&&external){external.setAttribute('aria-label','Abrir site externo do organizador: '+heading.textContent);if(!external.dataset.externalLabel){const label=document.createElement('small');label.textContent=' · Site externo';const arrow=external.querySelector('span');external.insertBefore(label,arrow||null);external.dataset.externalLabel='true'}if(heading&&!heading.querySelector('a')){const a=document.createElement('a');a.href=external.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=heading.textContent;heading.textContent='';heading.append(a)}}
+  if(heading&&external){external.setAttribute('aria-label','Abrir site externo do organizador: '+heading.textContent);if(!external.dataset.externalLabel){const label=document.createElement('small');label.textContent=' · Site externo';const arrow=external.querySelector('span');external.insertBefore(label,arrow||null);external.dataset.externalLabel='true'}if(!heading.querySelector('a')){const a=document.createElement('a');a.href=external.href;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',heading.textContent+' — abrir site externo do organizador em nova aba');a.textContent=heading.textContent;heading.textContent='';heading.append(a)}if(!heading.querySelector('.event-external-mark')){const mark=document.createElement('span');mark.className='event-external-mark';mark.setAttribute('aria-hidden','true');mark.textContent='↗';heading.append(mark)}}
   const image=card.querySelector('.event-image'),img=image?.querySelector('img');
   if(image&&img){const loaded=()=>image.classList.add('is-loaded');const failed=()=>{image.classList.add('is-error');image.innerHTML='<div class="event-image-fallback"><strong>ÁVORA · '+(card.querySelector('.event-type')?.textContent.split('·')[0].trim()||'EVENTO')+'</strong><span>'+(card.querySelector('h2')?.textContent||'Imagem indisponível')+'</span></div>'};if(img.complete){if(img.naturalWidth>0)loaded();else failed()}else{img.addEventListener('load',loaded,{once:true});img.addEventListener('error',failed,{once:true})}}
  });
- [...cards].sort((a,b)=>new Date(a.dataset.eventDate)-new Date(b.dataset.eventDate)).forEach(card=>(new Date(card.dataset.eventDate)<now?past:upcoming).append(card));
+ const dated=[...cards].sort((a,b)=>new Date(a.dataset.eventDate)-new Date(b.dataset.eventDate));
+ dated.filter(card=>new Date(card.dataset.eventDate)>=now).forEach(card=>upcoming.append(card));
+ dated.filter(card=>new Date(card.dataset.eventDate)<now).reverse().forEach(card=>past.append(card));
  function apply(){
   let visible=0;const q=term.trim().toLocaleLowerCase('pt-BR');
   cards.forEach(card=>{const sports=(card.dataset.eventSports||'').split(/\s+/),haystack=((card.querySelector('h2')?.textContent||'')+' '+(card.querySelector('.event-place')?.textContent||'')).toLocaleLowerCase('pt-BR');const show=(selected==='todos'||sports.includes(selected))&&(!q||haystack.includes(q));card.hidden=!show;if(show)visible++});
