@@ -167,6 +167,31 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 .group-message.error{color:#ff8a80}
 @media(max-width:900px){.groups-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.groups-grid{grid-template-columns:1fr}.group-form-row{grid-template-columns:1fr}}
+
+/* Animações do site (avora-anim) */
+@keyframes avoraPageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes avoraRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes avoraGlowPulse{0%,100%{box-shadow:0 0 0 rgba(183,255,0,0)}50%{box-shadow:0 0 22px rgba(183,255,0,.35)}}
+html.anim .page.active{animation:avoraPageIn .5s cubic-bezier(.22,1,.36,1) both}
+html.anim .hero-content>*{animation:avoraRise .8s cubic-bezier(.22,1,.36,1) both}
+html.anim .hero-content>*:nth-child(2){animation-delay:.1s}
+html.anim .hero-content>*:nth-child(3){animation-delay:.22s}
+html.anim .hero-content>*:nth-child(4){animation-delay:.34s}
+html.anim .hero-visual{animation:avoraRise .9s cubic-bezier(.22,1,.36,1) .25s both}
+html.anim .hero-activity{animation:avoraRise .7s cubic-bezier(.22,1,.36,1) both}
+html.anim .hero-activity:nth-of-type(2){animation-delay:.45s}
+html.anim .hero-activity:nth-of-type(3){animation-delay:.6s}
+html.anim .hero-activity:nth-of-type(4){animation-delay:.75s}
+html.anim .hero-activity-icon{animation:avoraGlowPulse 3.2s ease-in-out infinite}
+html.anim .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+html.anim .rv.in{opacity:1;transform:none}
+.card,.event-card,.group-card{transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s,box-shadow .35s}
+.card:hover,.event-card:hover,.group-card:hover{transform:translateY(-6px);border-color:#b7ff0066;box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 1px #b7ff0022}
+.pill{transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s}
+.pill:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(183,255,0,.28)}
+.pill:active{transform:scale(.98)}
+.desktop-nav a,.nav-item{transition:color .25s}
+@media(prefers-reduced-motion:reduce){html.anim .page.active,html.anim .hero-content>*,html.anim .hero-visual,html.anim .hero-activity,html.anim .hero-activity-icon{animation:none!important}html.anim .rv{opacity:1;transform:none;transition:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ÁVORA","url":"https://avora-azure-six.vercel.app/","description":"Comunidade de corrida, caminhada e ciclismo em Uberaba e região."}</script>
 </head>
@@ -1162,6 +1187,27 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     finally{btn.disabled=false;btn.textContent='Criar grupo';}
   });
   load();
+})();
+</script>
+
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.documentElement.classList.add('anim');
+  const sel='.section-head,.card,.community-band,.event-card,.group-card,.story-hero,.groups-head,.groups-empty,.story-card,.empty-panel';
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+  const arm=root=>{
+    (root.querySelectorAll?root.querySelectorAll(sel):[]).forEach(el=>{
+      if(el.classList.contains('rv'))return;
+      el.classList.add('rv');
+      const sibs=[...el.parentElement.children].filter(c=>c.matches&&c.matches(sel));
+      el.style.transitionDelay=Math.min(sibs.indexOf(el),5)*90+'ms';
+      io.observe(el);
+    });
+  };
+  arm(document);
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches&&n.matches(sel))arm(n.parentElement||document);else arm(n);}})))
+    .observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body></html>
