@@ -592,6 +592,14 @@ html.anim .rv.in{opacity:1;transform:none}
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
         <button type="button" class="pill" id="gpsStart">Iniciar atividade</button>
       </div>
+      <p id="gpsPendingNotice" role="status" aria-live="polite" hidden style="margin:14px 0 0;padding:12px 14px;border:1px solid rgba(203,252,64,.45);border-radius:14px;background:rgba(203,252,64,.08);color:#e8f5d8;font-size:.9rem"></p>
+      <div id="gpsRecover" hidden style="margin-top:14px;padding:14px;border:1px solid rgba(203,252,64,.45);border-radius:14px;background:rgba(203,252,64,.08)">
+        <p id="gpsRecoverText" style="margin:0 0 12px;color:#e8f5d8;font-size:.92rem"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" class="pill" id="gpsRecoverContinue">Continuar atividade</button>
+          <button type="button" id="gpsRecoverDiscard" style="padding:12px 18px;border-radius:999px;background:transparent;color:#fff;border:1px solid #64705f;font-weight:800;cursor:pointer">Descartar</button>
+        </div>
+      </div>
     </section>
   <div id="evolutionGuest" class="empty-panel"><div class="eyebrow">Sua jornada</div><h2>Acompanhe sua evolução.</h2><p>Registre atividades e acompanhe seu próprio caminho, sem ranking e sem comparação com outras pessoas.</p><div class="guest-preview"><div class="guest-preview-label">Prévia ilustrativa de evolução</div><div class="guest-preview-row"><strong>Atividades registradas</strong><span>Seu histórico</span></div><div class="guest-preview-row"><span>Distância e tempo</span><span>Seu progresso</span></div><div class="guest-preview-row"><span>Privacidade</span><span>Seus dados, seu controle</span></div></div><button class="pill" type="button" onclick="openModal()">Criar conta</button> <button class="header-login" type="button" onclick="openModal();showAuthPanel('signin')">Já tenho conta</button></div>
   <div id="evolutionApp" hidden>
@@ -1589,6 +1597,54 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
   const $=id=>document.getElementById(id);
   if(!$('gpsPanel'))return;
   let mode='corrida',watchId=null,points=[],samples=[],distanceM=0,elapsed=0,startedAt=null,timer=null,paused=false,wakeLock=null;
+  // ---- Modo offline -------------------------------------------------
+  // Progresso da atividade em andamento e fila de envio ficam no
+  // aparelho (localStorage). Limite do PWA: GPS e notificação só
+  // funcionam com o app aberto/em primeiro plano; app fechado ou tela
+  // bloqueada no Android exigiria app nativo (Capacitor + foreground
+  // service), fora do escopo desta versão.
+  const ACTIVE_KEY='avoraActiveActivity',PENDING_KEY='avoraPendingActivity';
+  const MODE_NAMES={corrida:'Corrida',caminhada:'Caminhada',ciclismo:'Pedal'};
+  let activityStartedWall=null,lastProgressSave=0,lastNotify=0,flushingQueue=false;
+  function loadQueue(){try{const raw=localStorage.getItem(PENDING_KEY);if(!raw)return[];const v=JSON.parse(raw);return Array.isArray(v)?v:[v]}catch(e){return[]}}
+  function saveQueue(q){try{if(q.length)localStorage.setItem(PENDING_KEY,JSON.stringify(q));else localStorage.removeItem(PENDING_KEY)}catch(e){}updatePendingNotice()}
+  function updatePendingNotice(msg){const el=$('gpsPendingNotice');if(!el)return;const n=loadQueue().length;
+    if(msg){el.textContent=msg;el.hidden=false;return}
+    if(n){el.textContent=n===1?'1 atividade pendente de envio: guardada neste aparelho, ela sobe sozinha quando a internet voltar.':n+' atividades pendentes de envio: guardadas neste aparelho, elas sobem sozinhas quando a internet voltar.';el.hidden=false}
+    else el.hidden=true}
+  function queuePending(item){const q=loadQueue();const entry={...item,_id:item._id||(Date.now()+'-'+Math.random().toString(36).slice(2,9)),_queuedAt:new Date().toISOString()};
+    if(!q.some(x=>x._id===entry._id))q.push(entry);saveQueue(q);return entry}
+  function saveProgress(force){const now=Date.now();if(!force&&now-lastProgressSave<3000)return;lastProgressSave=now;
+    try{localStorage.setItem(ACTIVE_KEY,JSON.stringify({mode,startedWall:activityStartedWall,elapsed,distanceM,points,samples:samples.slice(-240),paused,finished:!!pending,pending,savedAt:now}))}catch(e){}}
+  function clearProgress(){try{localStorage.removeItem(ACTIVE_KEY)}catch(e){}}
+  function paceLabelText(){const km=distanceM/1000;
+    if(mode==='ciclismo')return elapsed>5&&km>0.02?(km/(elapsed/3600)).toFixed(1).replace('.',',')+' km/h':'-- km/h';
+    if(elapsed>5&&km>0.02){const pace=elapsed/km;return Math.floor(pace/60)+':'+String(Math.floor(pace%60)).padStart(2,'0')+' /km'}return '--:-- /km'}
+  async function notifyActivity(state){try{
+    if(!('Notification' in window)||Notification.permission!=='granted')return;
+    const reg=await navigator.serviceWorker?.ready;if(!reg||!reg.showNotification)return;
+    const km=(distanceM/1000).toFixed(2).replace('.',',');
+    await reg.showNotification(MODE_NAMES[mode]+(state==='paused'?' pausado':' em andamento')+' · ÁVORA',
+      {body:km+' km · '+fmtTime(elapsed)+' · '+paceLabelText(),tag:'avora-atividade',renotify:false,silent:true,icon:'/icon.svg',badge:'/icon.svg'});
+  }catch(e){}}
+  async function closeActivityNotification(){try{const reg=await navigator.serviceWorker?.ready;
+    const list=await reg?.getNotifications({tag:'avora-atividade'});list?.forEach(n=>n.close())}catch(e){}}
+  function requestNotifyPermission(){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission().catch(()=>{})}catch(e){}}
+  async function flushQueue(){if(flushingQueue||!navigator.onLine)return;let q=loadQueue();if(!q.length)return
+    flushingQueue=true;let sent=0;
+    try{
+      const {data:{user}}=await avoraSupabase.auth.getUser();if(!user){updatePendingNotice();return}
+      for(const item of [...q]){const {_id,_queuedAt,...payload}=item;
+        const {error}=await avoraSupabase.from('profile_activities').insert({user_id:user.id,...payload}).select('id').single();
+        if(error)throw error;
+        q=q.filter(x=>x._id!==_id);saveQueue(q);sent++}
+    }catch(e){console.error(e)}
+    finally{flushingQueue=false;
+      if(sent)updatePendingNotice(sent===1?'Atividade pendente enviada para a sua evolução! 💚':sent+' atividades pendentes enviadas para a sua evolução! 💚');
+      else updatePendingNotice()}}
+  addEventListener('online',()=>{flushQueue()});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&(watchId!==null||pending))saveProgress(true);else flushQueue()});
+  addEventListener('pagehide',()=>{if(watchId!==null||pending)saveProgress(true)});
   const fmtTime=sec=>{sec=Math.floor(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return (h?String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')};
   function haversine(a,b){const R=6371000,dLat=(b.lat-a.lat)*Math.PI/180,dLon=(b.lon-a.lon)*Math.PI/180;const x=Math.sin(dLat/2)**2+Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
   let map=null,line=null,marker=null;
@@ -1618,26 +1674,28 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
   async function lock(){try{wakeLock=await navigator.wakeLock?.request('screen')}catch(e){}}
   $('gpsStart').addEventListener('click',()=>{
     if(!navigator.geolocation){$('gpsStatus').textContent='Este aparelho não oferece GPS ao navegador.';return}
-    points=[];samples=[];distanceM=0;elapsed=0;paused=false;startedAt=Date.now();lock();
+    points=[];samples=[];distanceM=0;elapsed=0;paused=false;startedAt=Date.now();activityStartedWall=Date.now();pending=null;lock();requestNotifyPermission();saveProgress(true);
     $('gpsSummary').hidden=true;$('gpsOverlay').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>{draw();map&&map.invalidateSize()},80);
     $('gpsStatus').textContent='Buscando sinal de GPS...';
-    timer=setInterval(()=>{if(!paused){elapsed=(Date.now()-startedAt)/1000;render()}},500);
+    timer=setInterval(()=>{if(!paused){elapsed=(Date.now()-startedAt)/1000;render();saveProgress();
+      if(Date.now()-lastNotify>15000){lastNotify=Date.now();notifyActivity('running')}}},500);
     watchId=navigator.geolocation.watchPosition(pos=>{
       if(paused)return;
       const p={lat:pos.coords.latitude,lon:pos.coords.longitude,acc:pos.coords.accuracy};
       if(p.acc>250){$('gpsStatus').textContent='Sinal fraco, aguardando precisão...';return}
       const last=points[points.length-1];
       if(last){const d=haversine(last,p);if(d<3)return;if(d>200){points.push(p);return}distanceM+=d}
-      points.push(p);samples.push({t:elapsed,d:distanceM});$('gpsStatus').textContent='Registrando... precisão de '+Math.round(p.acc)+' m';render();
+      points.push(p);samples.push({t:elapsed,d:distanceM});$('gpsStatus').textContent='Registrando... precisão de '+Math.round(p.acc)+' m'+(navigator.onLine?'':' · sem internet, salvando neste aparelho');saveProgress();render();
     },err=>{$('gpsStatus').textContent=err.code===1?'Permita o acesso à localização para registrar com GPS.':'Não foi possível obter o GPS agora.'},{enableHighAccuracy:true,maximumAge:1000,timeout:20000});
   });
   $('gpsPause').addEventListener('click',()=>{paused=!paused;$('gpsPause').textContent=paused?'Continuar':'Pausar';
-    if(paused){elapsed=(Date.now()-startedAt)/1000;$('gpsStatus').textContent='Pausado.'}
-    else{startedAt=Date.now()-elapsed*1000;$('gpsStatus').textContent='Registrando...'}});
+    if(paused){elapsed=(Date.now()-startedAt)/1000;$('gpsStatus').textContent='Pausado.';saveProgress(true);notifyActivity('paused')}
+    else{startedAt=Date.now()-elapsed*1000;$('gpsStatus').textContent='Registrando...';saveProgress(true);notifyActivity('running')}});
   function stop(){if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;clearInterval(timer);wakeLock?.release().catch(()=>{});
+    closeActivityNotification();
     $('gpsOverlay').hidden=true;document.body.style.overflow='';$('gpsPause').textContent='Pausar';paused=false}
-  $('gpsClose').addEventListener('click',()=>{stop();points=[];distanceM=0;elapsed=0;render()});
-  $('gpsDiscard').addEventListener('click',()=>{stop();points=[];distanceM=0;elapsed=0;$('gpsStatus').textContent='Atividade descartada.';render()});
+  $('gpsClose').addEventListener('click',()=>{stop();clearProgress();pending=null;points=[];distanceM=0;elapsed=0;render()});
+  $('gpsDiscard').addEventListener('click',()=>{stop();clearProgress();pending=null;points=[];distanceM=0;elapsed=0;$('gpsStatus').textContent='Atividade descartada.';render()});
   let pending=null;
   function paceText(km){if(km<=0||elapsed<=0)return '--:--';return mode==='ciclismo'?(km/(elapsed/3600)).toFixed(1).replace('.',',')+' km/h':Math.floor(elapsed/km/60)+':'+String(Math.floor(elapsed/km%60)).padStart(2,'0')}
 
@@ -1708,7 +1766,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     }
   });
   $('gpsFinish').addEventListener('click',()=>{
-    if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;clearInterval(timer);wakeLock?.release().catch(()=>{});
+    if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;clearInterval(timer);wakeLock?.release().catch(()=>{});closeActivityNotification();
     const km=distanceM/1000,names={corrida:'Corrida',caminhada:'Caminhada',ciclismo:'Pedal'};
     pending={activity_type:mode,title:names[mode]+' com GPS',activity_date:new Date().toISOString().slice(0,10),distance_km:Number(km.toFixed(2)),duration_minutes:Math.max(1,Math.round(elapsed/60)),notes:'Registrado com GPS · ritmo '+paceText(km)+(mode==='ciclismo'?'':' /km')};
     $('gpsTitle').value=pending.title;
@@ -1718,35 +1776,102 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     $('sumPaceLabel').textContent=mode==='ciclismo'?'Velocidade média':'Ritmo /km';
     $('sumStatus').textContent='';
     $('gpsSummary').hidden=false;
+    saveProgress(true);
     refreshShare();
     if(points.length>1&&map)map.fitBounds(line.getBounds(),{padding:[40,40]});
   });
+  // Salva direto quando há internet e login. Sem internet (ou se o
+  // envio falhar), a atividade entra na fila guardada no aparelho e
+  // sobe sozinha quando a conexão voltar (evento online / abrir o app).
   async function savePending(){
-    if(!pending)return false;
+    if(!pending)return 'none';
+    if(!navigator.onLine)return 'offline';
     const {data:{user}}=await avoraSupabase.auth.getUser();
-    if(!user)return false;
+    if(!user)return 'nouser';
     const {data,error}=await avoraSupabase.from('profile_activities').insert({user_id:user.id,...pending}).select('id').single();
     if(error)throw error;
-    localStorage.removeItem('avoraPendingActivity');pending=null;
-    return !!data;
+    pending=null;clearProgress();
+    return data?'saved':'none';
+  }
+  function finishToQueue(msg){
+    queuePending(pending);pending=null;clearProgress();
+    $('sumStatus').textContent=msg;
+    setTimeout(()=>{stop();points=[];distanceM=0;elapsed=0;$('gpsSummary').hidden=true;render();
+      document.querySelector('[data-page="evolucao"]')?.click()},1100);
   }
   $('gpsSave').addEventListener('click',async()=>{
     if(!pending)return;
     pending.title=$('gpsTitle').value.trim()||pending.title;
     $('gpsSave').disabled=true;$('gpsSave').textContent='Salvando...';
     try{
-      const saved=await savePending();
-      if(!saved){localStorage.setItem('avoraPendingActivity',JSON.stringify(pending));
+      const result=await savePending();
+      if(result==='offline'){finishToQueue('Sem internet: atividade guardada neste aparelho. Ela sobe sozinha quando a conexão voltar.');return}
+      if(result==='nouser'){queuePending(pending);pending=null;clearProgress();
         $('sumStatus').textContent='Entre na sua conta: a atividade fica guardada e salva sozinha ao entrar.';
         $('gpsOverlay').hidden=true;document.body.style.overflow='';openModal();showAuthPanel('signin');return}
       $('sumStatus').textContent='Atividade salva na sua evolução! 💚';
       setTimeout(()=>{stop();points=[];distanceM=0;elapsed=0;$('gpsSummary').hidden=true;render();
         document.querySelector('[data-page="evolucao"]')?.click()},900);
-    }catch(e){console.error(e);$('sumStatus').textContent='Não foi possível salvar. Confira a conexão e toque em Salvar de novo.'}
+    }catch(e){console.error(e);
+      finishToQueue('Não deu para enviar agora: atividade guardada neste aparelho e pendente de envio. Ela sobe sozinha quando a internet voltar.')}
     finally{$('gpsSave').disabled=false;$('gpsSave').textContent='Salvar atividade'}
   });
-  $('gpsSummaryDiscard').addEventListener('click',()=>{pending=null;$('gpsSummary').hidden=true;stop();points=[];distanceM=0;elapsed=0;render()});
-  (async()=>{try{const raw=localStorage.getItem('avoraPendingActivity');if(raw){pending=JSON.parse(raw);await savePending()}}catch(e){}})();
+  $('gpsSummaryDiscard').addEventListener('click',()=>{pending=null;clearProgress();$('gpsSummary').hidden=true;stop();points=[];distanceM=0;elapsed=0;render()});
+  // ---- Recuperação de atividade interrompida ------------------------
+  let recovered=null;
+  try{const raw=localStorage.getItem(ACTIVE_KEY);if(raw){const v=JSON.parse(raw);
+    if(v&&(v.elapsed>5||(v.points&&v.points.length)))recovered=v;else clearProgress()}}catch(e){}
+  if(recovered){
+    const km=((recovered.distanceM||0)/1000).toFixed(2).replace('.',',');
+    $('gpsRecoverText').textContent=(recovered.finished?'Você tem uma atividade concluída aguardando salvar: ':'Você tem uma atividade interrompida neste aparelho: ')
+      +(MODE_NAMES[recovered.mode]||'Atividade')+' · '+km+' km · '+fmtTime(recovered.elapsed||0)+'. Quer continuar de onde parou?';
+    $('gpsRecover').hidden=false;
+  }
+  $('gpsRecoverDiscard').addEventListener('click',()=>{recovered=null;clearProgress();$('gpsRecover').hidden=true});
+  $('gpsRecoverContinue').addEventListener('click',()=>{
+    if(!recovered)return;
+    mode=recovered.mode||'corrida';points=recovered.points||[];samples=recovered.samples||[];
+    distanceM=recovered.distanceM||0;elapsed=recovered.elapsed||0;paused=!!recovered.paused&&!recovered.finished;
+    activityStartedWall=recovered.startedWall||Date.now();
+    document.querySelectorAll('[data-gps-mode]').forEach(x=>{const on=x.dataset.gpsMode===mode;
+      x.style.background=on?'':'transparent';x.style.color=on?'':'var(--white)';x.style.border=on?'':'1px solid #64705f'});
+    $('gpsRecover').hidden=true;
+    const wasFinished=!!recovered.finished;pending=recovered.pending||null;recovered=null;
+    $('gpsOverlay').hidden=false;document.body.style.overflow='hidden';lock();requestNotifyPermission();
+    setTimeout(()=>{draw();map&&map.invalidateSize()},80);
+    render();
+    if(wasFinished&&pending){
+      $('gpsTitle').value=pending.title;
+      $('sumDistance').textContent=(distanceM/1000).toFixed(2).replace('.',',')+' km';
+      $('sumTime').textContent=fmtTime(elapsed);
+      $('sumPace').textContent=paceText(distanceM/1000);
+      $('sumPaceLabel').textContent=mode==='ciclismo'?'Velocidade média':'Ritmo /km';
+      $('sumStatus').textContent='Atividade recuperada neste aparelho.';
+      $('gpsSummary').hidden=false;refreshShare();
+      if(points.length>1&&map)map.fitBounds(line.getBounds(),{padding:[40,40]});
+      return;
+    }
+    pending=null;
+    $('gpsSummary').hidden=true;
+    $('gpsPause').textContent=paused?'Continuar':'Pausar';
+    $('gpsStatus').textContent=paused?'Pausado.':'Atividade recuperada. Registrando...';
+    startedAt=Date.now()-elapsed*1000;
+    timer=setInterval(()=>{if(!paused){elapsed=(Date.now()-startedAt)/1000;render();saveProgress();
+      if(Date.now()-lastNotify>15000){lastNotify=Date.now();notifyActivity('running')}}},500);
+    watchId=navigator.geolocation.watchPosition(pos=>{
+      if(paused)return;
+      const pt={lat:pos.coords.latitude,lon:pos.coords.longitude,acc:pos.coords.accuracy};
+      if(pt.acc>250){$('gpsStatus').textContent='Sinal fraco, aguardando precisão...';return}
+      const last=points[points.length-1];
+      if(last){const d=haversine(last,pt);if(d<3)return;if(d>200){points.push(pt);saveProgress();return}distanceM+=d}
+      points.push(pt);samples.push({t:elapsed,d:distanceM});
+      $('gpsStatus').textContent='Registrando... precisão de '+Math.round(pt.acc)+' m'+(navigator.onLine?'':' · sem internet, salvando neste aparelho');
+      saveProgress();render();
+    },err=>{$('gpsStatus').textContent=err.code===1?'Permita o acesso à localização para registrar com GPS.':'Não foi possível obter o GPS agora.'},{enableHighAccuracy:true,maximumAge:1000,timeout:20000});
+    notifyActivity(paused?'paused':'running');
+  });
+  updatePendingNotice();
+  flushQueue();
   render();
 })();
 </script>
