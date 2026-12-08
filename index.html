@@ -36,7 +36,7 @@
 <link rel="dns-prefetch" href="https://sportbro.com.br">
 <style>
 :root{--black:#080A09;--graphite:#191E1A;--green:#B7FF00;--white:#F3F5F2;--muted:#A3AAA2;--line:#303730}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:var(--white);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:0}button{font:inherit}
+*{box-sizing:border-box}img{max-width:100%}html,body{overflow-x:hidden}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:var(--white);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:0}button{font:inherit}
 .splash{position:fixed;inset:0;background:var(--black);z-index:20;display:grid;place-items:center;transition:opacity .55s ease,visibility .55s ease}.splash.hide{opacity:0;visibility:hidden}.splash-name{display:block;width:min(68vw,270px);max-height:190px;object-fit:contain;animation:pulse 1.05s ease-in-out infinite;filter:drop-shadow(0 0 22px #b7ff0025)}@keyframes pulse{0%,100%{transform:scale(.96);opacity:.82}50%{transform:scale(1.045);opacity:1}}
 header{min-height:76px;background:var(--graphite);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 clamp(20px,5vw,72px);position:sticky;top:0;z-index:10;border-bottom:1px solid #ffffff08}.header-profile-button{width:46px;height:46px;padding:0;border:2px solid var(--green);border-radius:50%;background:#101510;display:grid;place-items:center;overflow:hidden;cursor:pointer}.header-profile-button[hidden]{display:none!important}.header-profile-button img{width:100%;height:100%;object-fit:cover}.header-profile-fallback{color:var(--green);font-size:1.1rem;font-weight:900}.profile-logout{display:block;width:100%;max-width:260px;margin:24px auto 8px;padding:13px 22px;border:0;border-radius:999px;background:#c62828;color:#fff;font-weight:800;cursor:pointer}.profile-logout:hover{background:#a91f1f}.brand{display:flex;align-items:center;gap:10px;text-decoration:none}.brand img{display:block;width:auto;height:34px;max-width:min(24vw,76px);object-fit:contain}.brand-name{color:var(--green);font-weight:950;font-size:1.35rem;letter-spacing:.1em;line-height:1}.pill{border:0;border-radius:999px;background:var(--green);color:var(--black);font-weight:800;padding:12px 22px;cursor:pointer;transition:transform .2s,box-shadow .2s}.pill:hover{transform:translateY(-2px);box-shadow:0 8px 28px #b7ff0025}
 main{max-width:1280px;margin:auto;padding:0 clamp(20px,4vw,56px)}.hero{min-height:500px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);align-items:center;gap:clamp(28px,6vw,88px);position:relative;overflow:hidden;padding:64px 0 70px}.hero:before,.hero:after{content:none!important}.hero:before{content:"";position:absolute;width:520px;height:520px;border:54px solid #b7ff0010;border-radius:46% 54% 48% 52%;right:-190px;top:15px;transform:rotate(-28deg)}.hero:after{content:"";position:absolute;width:440px;height:85px;background:var(--green);opacity:.9;border-radius:100px;right:-95px;top:220px;transform:rotate(-37deg);filter:drop-shadow(0 0 28px #b7ff0035)}.hero-content{max-width:690px;position:relative;z-index:1}.eyebrow{color:var(--green);font-size:.76rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(2.6rem,7vw,5.6rem);line-height:.98;letter-spacing:-.065em;margin:18px 0 22px;font-weight:900}.hero h1 span{color:var(--green)}.hero p{font-size:1.1rem;line-height:1.7;color:#c4cbc3;max-width:560px;margin:0 0 30px}.hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.text-link{color:var(--white);text-decoration:none;font-weight:700;border-bottom:1px solid var(--green);padding:8px 0}
@@ -159,7 +159,7 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 .nav-inner{grid-template-columns:repeat(5,minmax(0,1fr))}.nav-inner.has-admin{grid-template-columns:repeat(6,minmax(0,1fr))}
 .admin-nav{display:none!important}.admin-nav.admin-visible{display:flex!important}
 .admin-shell{margin-top:28px}.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.admin-tab{border:1px solid var(--line);background:var(--graphite);color:var(--white);border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer}.admin-tab.active{background:var(--green);color:var(--black);border-color:var(--green)}
-.admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}.admin-stat{background:var(--graphite);border:1px solid var(--line);border-radius:16px;padding:20px}.admin-stat strong{display:block;font-size:2rem;color:var(--green);letter-spacing:-.05em}.admin-stat span{font-size:.8rem;color:var(--muted)}
+.admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:22px 0}.admin-stat{background:var(--graphite);border:1px solid var(--line);border-radius:16px;padding:20px}.admin-stat strong{display:block;font-size:2rem;color:var(--green);letter-spacing:-.05em}.admin-stat span{font-size:.8rem;color:var(--muted)}
 .admin-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;margin-top:18px}.admin-table{width:100%;border-collapse:collapse;min-width:520px}.admin-table th,.admin-table td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line);font-size:.86rem}.admin-table th{color:var(--green);font-size:.74rem;text-transform:uppercase;letter-spacing:.08em}.admin-table td{color:#d5dbd3}.admin-muted{color:var(--muted)!important}.admin-panel[hidden]{display:none!important}.admin-refresh{float:right}
 @media(max-width:650px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-inner{gap:1px}.nav-item{font-size:.64rem}.nav-item svg{width:19px;height:19px}}\n@media(max-width:560px){.modal-backdrop{align-items:flex-start;overflow-y:auto;padding: max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}.modal{width:100%;max-height:calc(100dvh - 24px);padding:22px 18px}.auth-tabs{margin:14px 0}.auth-form{gap:10px}.auth-form input{min-width:0}.auth-google{white-space:normal;min-height:46px;line-height:1.3;text-align:center}.auth-links{flex-wrap:wrap}.auth-link{min-width:0;overflow-wrap:anywhere}}
 
@@ -348,97 +348,97 @@ html.anim .rv.in{opacity:1;transform:none}
 <div class="events-tools"><input class="events-search" id="eventsSearch" type="search" placeholder="Buscar por evento ou cidade" aria-label="Buscar por evento ou cidade"><span class="events-count" id="eventsCount" aria-live="polite"></span></div>
 <div class="events-list">
 <article class="event-card" data-event-sports="corrida">
-<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_869c8c7851189bfc8bf64043c137aaf7.png" alt="Arte oficial do Treinão SportBRO Etapa Lua, 5 de dezembro de 2026" loading="lazy"><span>Arte oficial</span></div>
+<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_869c8c7851189bfc8bf64043c137aaf7.png" alt="Arte oficial do Treinão SportBRO Etapa Lua, 5 de dezembro de 2026" loading="lazy" decoding="async"><span>Arte oficial</span></div>
 <div class="event-date"><strong>05</strong><span>DEZ</span><small>SÁBADO</small></div>
 <div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA · TREINÃO BENEFICENTE</span><span class="event-status">PRÓXIMO EVENTO</span></div>
 <h2>Treinão SportBRO — Etapa Lua</h2><p class="event-detail">18h30 · percurso de 5 km</p><p class="event-place">Av. Randolfo Borges Júnior, 1000 — Univerdecidade, Uberaba/MG</p><p class="event-extra">Treino beneficente com inscrição e doação de 1 kg de alimento.</p><a class="event-link" href="https://sportbro.com.br/v3/treino-sportbro-etapa-lua-2026" target="_blank" rel="noopener noreferrer">Página oficial e inscrição <span>↗</span></a></div>
 </article>
 <article class="event-card" data-event-sports="corrida caminhada">
-<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_29fbbde465360d4614429e8cb2b9355d.jpg" alt="Cartaz oficial da 1ª Corrida do Bombeiro Circuito Ituiutaba" loading="lazy"><span>Arte oficial</span></div>
+<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_29fbbde465360d4614429e8cb2b9355d.jpg" alt="Cartaz oficial da 1ª Corrida do Bombeiro Circuito Ituiutaba" loading="lazy" decoding="async"><span>Arte oficial</span></div>
 <div class="event-date"><strong>06</strong><span>DEZ</span><small>DOMINGO</small></div>
 <div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA · CAMINHADA · KIDS</span><span class="event-status event-status-muted">INSCRIÇÕES ENCERRADAS</span></div>
 <h2>1ª Corrida do Bombeiro — Circuito Ituiutaba</h2><p class="event-detail">07h · caminhada 3 km · corridas 5 km e 10 km · kids</p><p class="event-place">Ituiutaba/MG · região do Triângulo Mineiro</p><p class="event-extra">Evento confirmado na agenda da organização. A página oficial informa inscrições encerradas.</p><a class="event-link" href="https://sportbro.com.br/v3/1-corrida-do-bombeiro-circuito-ituiutaba" target="_blank" rel="noopener noreferrer">Detalhes oficiais do evento <span>↗</span></a></div>
 </article>
 <article class="event-card" data-event-sports="corrida">
-<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_resultado/2a26d545145fea579ee898be4bba8248.jpeg" alt="Material oficial de kits do Gerê Run Fest 2026" loading="lazy"><span>Material oficial</span></div>
+<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_resultado/2a26d545145fea579ee898be4bba8248.jpeg" alt="Material oficial de kits do Gerê Run Fest 2026" loading="lazy" decoding="async"><span>Material oficial</span></div>
 <div class="event-date"><strong>13</strong><span>DEZ</span><small>DOMINGO</small></div>
 <div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA DE RUA</span></div>
 <h2>Gerê Run Fest 2026</h2><p class="event-detail">07h · 5 km e 8 km</p><p class="event-place">Parque Fernando Costa — ABCZ, Uberaba/MG</p><p class="event-extra">Prova com cronometragem eletrônica, kits e arena pós-evento.</p><a class="event-link" href="https://sportbro.com.br/v3/gere-run-fest-2026" target="_blank" rel="noopener noreferrer">Página oficial, inscrições e regulamento <span>↗</span></a></div>
 </article>
 <article class="event-card" data-event-sports="corrida">
-<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_679d374e97530ab2c195a9a195462ebd.jpeg" alt="Cartaz oficial do ABCZ Walk N’ Run 1ª Kids" loading="lazy"><span>Arte oficial</span></div>
+<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_679d374e97530ab2c195a9a195462ebd.jpeg" alt="Cartaz oficial do ABCZ Walk N’ Run 1ª Kids" loading="lazy" decoding="async"><span>Arte oficial</span></div>
 <div class="event-date"><strong>16</strong><span>DEZ</span><small>QUARTA</small></div>
 <div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA INFANTIL</span><span class="event-status event-status-muted">INSCRIÇÕES ESGOTADAS</span></div>
 <h2>ABCZ Walk N’ Run — 1ª Kids</h2><p class="event-detail">19h · crianças até 12 anos</p><p class="event-place">Parque Fernando Costa — Uberaba/MG</p><p class="event-extra">Evento infantil solidário. A organização informa doação obrigatória de 5 kg de arroz por criança inscrita; inscrições aparecem como esgotadas.</p><a class="event-link" href="https://sportbro.com.br/v3/abcz-walk-n-run-kids-2026" target="_blank" rel="noopener noreferrer">Detalhes oficiais do evento <span>↗</span></a></div>
 </article>
 <article class="event-card" data-event-sports="corrida caminhada">
-<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_4b8ed49eb2bea4ee15f00c651282a392.jpg" alt="Cartaz oficial do 1º Treinão da Nutri — Corra com Propósito" loading="lazy"><span>Arte oficial</span></div>
+<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_4b8ed49eb2bea4ee15f00c651282a392.jpg" alt="Cartaz oficial do 1º Treinão da Nutri — Corra com Propósito" loading="lazy" decoding="async"><span>Arte oficial</span></div>
 <div class="event-date"><strong>19</strong><span>DEZ</span><small>SÁBADO</small></div>
 <div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA · CAMINHADA · SOLIDÁRIO</span></div>
 <h2>1º Treinão da Nutri — Corra com Propósito</h2><p class="event-detail">Concentração 17h30 · largada 18h · caminhada 5 km e corrida 5 km ou 10 km</p><p class="event-place">Praça Pôr do Sol — região da Av. Nenê Sabino, Uberaba/MG</p><p class="event-extra">Ação em prol da Casa Amar e Servir. A organização solicita contribuição com brinquedos, roupas, calçados ou alimentos não perecíveis.</p><a class="event-link" href="https://sportbro.com.br/v3/1-treino-da-nutri-corra-com-proposito" target="_blank" rel="noopener noreferrer">Página oficial e inscrição <span>↗</span></a></div>
 </article>
 <article class="event-card" data-event-sports="corrida caminhada">
-<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_9f91ea9244de66a9f3974c9cf7db474a.jpeg" alt="Cartaz oficial da Rotary Run Uberaba 2027" loading="lazy"><span>Arte oficial</span></div>
+<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_9f91ea9244de66a9f3974c9cf7db474a.jpeg" alt="Cartaz oficial da Rotary Run Uberaba 2027" loading="lazy" decoding="async"><span>Arte oficial</span></div>
 <div class="event-date"><strong>31</strong><span>JAN</span><small>DOMINGO</small></div>
 <div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA · CAMINHADA · KIDS</span></div>
 <h2>Rotary Run Uberaba 2027</h2><p class="event-detail">07h · corrida 5 km · caminhada 3 km · corrida kids</p><p class="event-place">Praça Pôr do Sol — Av. Nenê Sabino, 1666, Olinda, Uberaba/MG</p><p class="event-extra">Evento promovido pelos Clubes de Rotary da Área XI do Distrito 4770.</p><a class="event-link" href="https://sportbro.com.br/v3/rotary-run-uberaba-2027" target="_blank" rel="noopener noreferrer">Página oficial, inscrições e regulamento <span>↗</span></a></div>
 </article>
 <article class="event-card" data-event-sports="corrida">
-<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_12bbd960237e7c96d0e045be7411aff8.jpg" alt="Cartaz oficial da Rifaina Run 2027 com a orla da praia" loading="lazy"><span>Arte oficial</span></div>
+<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_12bbd960237e7c96d0e045be7411aff8.jpg" alt="Cartaz oficial da Rifaina Run 2027 com a orla da praia" loading="lazy" decoding="async"><span>Arte oficial</span></div>
 <div class="event-date"><strong>14</strong><span>MAR</span><small>DOMINGO</small></div>
 <div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA · REGIÃO AMPLIADA</span><span class="event-status event-status-muted">RIFAINA · SP</span></div>
 <h2>Rifaina Run 2027</h2><p class="event-detail">07h · 5 km · 10 km · Kids Run</p><p class="event-place">Orla da Praia — Av. Calixto Jorge, Rifaina/SP</p><p class="event-extra">Incluído como opção da região ampliada; Rifaina fica fora de Uberaba e do Triângulo Mineiro.</p><a class="event-link" href="https://sportbro.com.br/v3/rifaina-run-2027" target="_blank" rel="noopener noreferrer">Página oficial, inscrições e regulamento <span>↗</span></a></div>
 </article>
 <article class="event-card" data-event-sports="corrida">
-<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_resultado/8c85fef4269a45ef794a89e93bc70af3.jpeg" alt="Cartaz oficial do Vivo para Correr Uberaba 2027 com aviso da nova data" loading="lazy"><span>Arte oficial atualizada</span></div>
+<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_resultado/8c85fef4269a45ef794a89e93bc70af3.jpeg" alt="Cartaz oficial do Vivo para Correr Uberaba 2027 com aviso da nova data" loading="lazy" decoding="async"><span>Arte oficial atualizada</span></div>
 <div class="event-date"><strong>18</strong><span>ABR</span><small>DOMINGO</small></div>
 <div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA DE RUA</span><span class="event-status">NOVA DATA CONFIRMADA</span></div>
 <h2>Vivo para Correr 2027</h2><p class="event-detail">07h30 · 5 km e 10 km</p><p class="event-place">Uberaba/MG · local exato a confirmar pela organização</p><p class="event-extra">A organização publicou comunicado oficial adiando a prova para 18 de abril de 2027; inscrições já realizadas permanecem válidas.</p><a class="event-link" href="https://sportbro.com.br/v3/vivo-para-correr-2027" target="_blank" rel="noopener noreferrer">Comunicado oficial e inscrição <span>↗</span></a></div>
 </article>
 <article class="event-card" data-event-sports="corrida">
-<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_e9d272fe35ed29a6016e93febfb53293.jpeg" alt="Identidade visual oficial do Desafio Geoparque Uberaba 2027" loading="lazy"><span>Identidade oficial</span></div>
+<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_e9d272fe35ed29a6016e93febfb53293.jpeg" alt="Identidade visual oficial do Desafio Geoparque Uberaba 2027" loading="lazy" decoding="async"><span>Identidade oficial</span></div>
 <div class="event-date"><strong>25</strong><span>ABR</span><small>DOMINGO</small></div>
 <div class="event-info"><div class="event-meta"><span class="event-type">TRAIL RUN · CIRCUITO</span></div>
 <h2>Desafio Geoparque Uberaba 2027</h2><p class="event-detail">Etapa Dino: 07h · 5 km e 19 km</p><p class="event-place">Região de Peirópolis — Uberaba/MG</p><p class="event-extra">Circuito oficial com três etapas: Dino (25/04), Chico Xavier (01/08) e Zebu (07/11). Cada etapa pode ser disputada individualmente.</p><a class="event-link" href="https://sportbro.com.br/v3/desafio-geoparque-2027-etapa-1-dino-trail-run" target="_blank" rel="noopener noreferrer">Página oficial do circuito e inscrição <span>↗</span></a></div>
 </article>
 <article class="event-card" data-event-sports="corrida">
-<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_e9d272fe35ed29a6016e93febfb53293.jpeg" alt="Identidade visual oficial do Desafio Geoparque Uberaba 2027" loading="lazy"><span>Identidade oficial</span></div>
+<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_e9d272fe35ed29a6016e93febfb53293.jpeg" alt="Identidade visual oficial do Desafio Geoparque Uberaba 2027" loading="lazy" decoding="async"><span>Identidade oficial</span></div>
 <div class="event-date"><strong>01</strong><span>AGO</span><small>DOMINGO</small></div>
 <div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA DE RUA · CIRCUITO</span></div>
 <h2>Desafio Geoparque — Etapa Chico Xavier</h2><p class="event-detail">01 de agosto de 2027 · horário e distâncias a confirmar</p><p class="event-place">Uberaba/MG</p><p class="event-extra">Etapa anunciada oficialmente pela organização como parte do circuito Desafio Geoparque 2027.</p><a class="event-link" href="https://sportbro.com.br/v3/desafio-geoparque-2027-etapa-1-dino-trail-run" target="_blank" rel="noopener noreferrer">Calendário oficial do circuito <span>↗</span></a></div>
 </article>
 <article class="event-card" data-event-sports="corrida">
-<div class="event-image"><img src="https://photos.fotop.com/fotos/imagens/produtos_eventos/foto_168977_g.jpg" alt="Imagem de divulgação da Canastra Warriors Ultra Trail Run, edição 2025" loading="lazy"><span>Imagem da edição 2025</span></div>
+<div class="event-image"><img src="https://photos.fotop.com/fotos/imagens/produtos_eventos/foto_168977_g.jpg" alt="Imagem de divulgação da Canastra Warriors Ultra Trail Run, edição 2025" loading="lazy" decoding="async"><span>Imagem da edição 2025</span></div>
 <div class="event-date"><strong>24–25</strong><span>ABR</span><small>SÁB. E DOM.</small></div>
 <div class="event-info"><div class="event-meta"><span class="event-type">TRAIL RUN · REGIÃO AMPLIADA</span><span class="event-status event-status-muted">DELFINÓPOLIS</span></div>
 <h2>WOS Canastra Trail Run 2027</h2><p class="event-detail">24 e 25 de abril de 2027 · programação a publicar</p><p class="event-place">Delfinópolis/MG · Serra da Canastra</p><p class="event-extra">Prova de trilha anunciada no calendário oficial da WOS para 2027. Imagem referente à edição anterior.</p><a class="event-link" href="https://www.wosbrasil.com.br/" target="_blank" rel="noopener noreferrer">Calendário oficial WOS <span>↗</span></a></div>
 </article>
 <article class="event-card" data-event-sports="ciclismo">
-<div class="event-image"><img src="https://www.mandaguacu.pr.gov.br/admin/globalarq/noticia/noticia/651_366/5e15f825202b874ba0a1eb0972f9acb2.jpeg" alt="Ciclistas competindo no WOS MTB Canastra, em Delfinópolis, edição 2024" loading="lazy"><span>Foto da edição 2024</span></div>
+<div class="event-image"><img src="https://www.mandaguacu.pr.gov.br/admin/globalarq/noticia/noticia/651_366/5e15f825202b874ba0a1eb0972f9acb2.jpeg" alt="Ciclistas competindo no WOS MTB Canastra, em Delfinópolis, edição 2024" loading="lazy" decoding="async"><span>Foto da edição 2024</span></div>
 <div class="event-date"><strong>03–04</strong><span>JUL</span><small>SÁB. E DOM.</small></div>
 <div class="event-info"><div class="event-meta"><span class="event-type">CICLISMO · ULTRA MTB</span><span class="event-status event-status-muted">DELFINÓPOLIS</span></div>
 <h2>WOS Canastra MTB 2027</h2><p class="event-detail">3 e 4 de julho de 2027 · programação a publicar</p><p class="event-place">Delfinópolis/MG · Serra da Canastra</p><p class="event-extra">Evento de mountain bike confirmado no calendário oficial WOS 2027. Foto de uma edição anterior realizada na região.</p><a class="event-link" href="https://www.wosbrasil.com.br/" target="_blank" rel="noopener noreferrer">Calendário oficial WOS <span>↗</span></a></div>
 </article>
 <article class="event-card" data-event-sports="ciclismo">
-<div class="event-image"><img src="https://cimtb.com.br/images/2026/11/araxa-3.jpg" alt="Ciclistas disputando prova de mountain bike na etapa de Araxá da CiMTB" loading="lazy"><span>Foto da etapa de 2026</span></div>
+<div class="event-image"><img src="https://cimtb.com.br/images/2026/11/araxa-3.jpg" alt="Ciclistas disputando prova de mountain bike na etapa de Araxá da CiMTB" loading="lazy" decoding="async"><span>Foto da etapa de 2026</span></div>
 <div class="event-date"><strong>12–15</strong><span>AGO</span><small>QUINTA A DOMINGO</small></div>
 <div class="event-info"><div class="event-meta"><span class="event-type">CICLISMO · MOUNTAIN BIKE</span><span class="event-status">CALENDÁRIO OFICIAL</span></div>
 <h2>Copa Internacional de Mountain Bike — Araxá 2027</h2><p class="event-detail">12 a 15 de agosto de 2027 · programação a publicar</p><p class="event-place">Araxá/MG · etapa da CiMTB 2027</p><p class="event-extra">Etapa confirmada no calendário oficial da Copa Internacional de Mountain Bike. A foto mostra a competição em Araxá na edição de 2026, não a prova de 2027.</p><a class="event-link" href="https://cimtb.com.br/etapas/araxa-2027/" target="_blank" rel="noopener noreferrer">Site oficial da etapa <span>↗</span></a></div>
 </article>
 <article class="event-card" data-event-sports="ciclismo">
-<div class="event-image"><img src="https://photos.fotop.com/fotos/arquivos/305495/cr0024c383h260919_132553gj_gobro_00-00-22-36_752138_305495_g.jpg" alt="Ciclista no WOS Gravel Beyond the Roads, em Uberlândia, edição 2026" loading="lazy"><span>Foto da edição 2026</span></div>
+<div class="event-image"><img src="https://photos.fotop.com/fotos/arquivos/305495/cr0024c383h260919_132553gj_gobro_00-00-22-36_752138_305495_g.jpg" alt="Ciclista no WOS Gravel Beyond the Roads, em Uberlândia, edição 2026" loading="lazy" decoding="async"><span>Foto da edição 2026</span></div>
 <div class="event-date"><strong>04–05</strong><span>SET</span><small>SÁB. E DOM.</small></div>
 <div class="event-info"><div class="event-meta"><span class="event-type">CICLISMO · GRAVEL</span><span class="event-status event-status-muted">UBERLÂNDIA</span></div>
 <h2>WOS Gravel 2027</h2><p class="event-detail">4 e 5 de setembro de 2027 · programação a publicar</p><p class="event-place">Uberlândia/MG</p><p class="event-extra">Evento de gravel confirmado no calendário oficial da WOS. A foto mostra a edição realizada em Uberlândia em 2026.</p><a class="event-link" href="https://www.wosbrasil.com.br/" target="_blank" rel="noopener noreferrer">Calendário oficial WOS <span>↗</span></a></div>
 </article>
 <article class="event-card" data-event-sports="corrida">
-<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_53d48ada8b9b69a9cd07515261ccbd50.jpeg" alt="Cartaz oficial Maratona Geoparque Uberaba 2027" loading="lazy"><span>Arte oficial</span></div>
+<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_53d48ada8b9b69a9cd07515261ccbd50.jpeg" alt="Cartaz oficial Maratona Geoparque Uberaba 2027" loading="lazy" decoding="async"><span>Arte oficial</span></div>
 <div class="event-date"><strong>12</strong><span>SET</span><small>DOMINGO</small></div>
 <div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA · MARATONA</span></div>
 <h2>Maratona Geoparque Uberaba 2027</h2><p class="event-detail">05h · 5 km · 10 km · 21 km · 42 km</p><p class="event-place">Uberaba/MG · arena no Parque Fernando Costa/ABCZ</p><p class="event-extra">Prova organizada pela ACRU, com quatro distâncias para diferentes níveis de corredores.</p><a class="event-link" href="https://sportbro.com.br/v3/maratona-geoparque-uberaba-2027" target="_blank" rel="noopener noreferrer">Página oficial, inscrições e regulamento <span>↗</span></a></div>
 </article>
 <article class="event-card" data-event-sports="corrida">
-<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_e9d272fe35ed29a6016e93febfb53293.jpeg" alt="Identidade visual oficial do Desafio Geoparque Uberaba 2027" loading="lazy"><span>Identidade oficial</span></div>
+<div class="event-image"><img src="https://sportbro.com.br/sportbro/evento_img/web_e9d272fe35ed29a6016e93febfb53293.jpeg" alt="Identidade visual oficial do Desafio Geoparque Uberaba 2027" loading="lazy" decoding="async"><span>Identidade oficial</span></div>
 <div class="event-date"><strong>07</strong><span>NOV</span><small>DOMINGO</small></div>
 <div class="event-info"><div class="event-meta"><span class="event-type">CORRIDA DE RUA · CIRCUITO</span></div>
 <h2>Desafio Geoparque — Etapa Zebu</h2><p class="event-detail">07 de novembro de 2027 · horário e distâncias a confirmar</p><p class="event-place">Uberaba/MG</p><p class="event-extra">Etapa final anunciada oficialmente para encerrar o circuito Desafio Geoparque 2027.</p><a class="event-link" href="https://sportbro.com.br/v3/desafio-geoparque-2027-etapa-1-dino-trail-run" target="_blank" rel="noopener noreferrer">Calendário oficial do circuito <span>↗</span></a></div>
@@ -528,14 +528,16 @@ html.anim .rv.in{opacity:1;transform:none}
 <article class="admin-stat"><strong id="admPostsCount">—</strong><span>Histórias enviadas</span></article>
 <article class="admin-stat"><strong id="admPendingCount">—</strong><span>Aguardando aprovação</span></article>
 <article class="admin-stat"><strong id="admGroupsCount">—</strong><span>Grupos de atividade</span></article>
+<article class="admin-stat"><strong id="admVisitsCount">—</strong><span>Visitas (30 dias)</span></article>
 </div>
 <div class="admin-tabs" role="tablist" aria-label="Seções administrativas">
-<button class="admin-tab active" data-admin-tab="overview">Visão geral</button><button class="admin-tab" data-admin-tab="users">Usuários</button><button class="admin-tab" data-admin-tab="stories">Histórias</button><button class="admin-tab" data-admin-tab="groups">Grupos</button>
+<button class="admin-tab active" data-admin-tab="overview">Visão geral</button><button class="admin-tab" data-admin-tab="users">Usuários</button><button class="admin-tab" data-admin-tab="stories">Histórias</button><button class="admin-tab" data-admin-tab="groups">Grupos</button><button class="admin-tab" data-admin-tab="visits">Visitas</button>
 </div>
 <section class="admin-panel" id="admPanelOverview"><div class="empty-panel"><h2>Bem-vindo à administração</h2><p>Use as abas para consultar os perfis cadastrados, acompanhar histórias e visualizar grupos criados pela comunidade.</p><p class="admin-muted">As ações de moderação continuam protegidas pelas permissões administrativas do Supabase.</p></div></section>
 <section class="admin-panel" id="admPanelUsers" hidden><h2>Usuários cadastrados</h2><p class="admin-muted">Lista de perfis públicos disponíveis no ÁVORA. E-mails e dados privados de autenticação não são expostos neste painel.</p><div id="admUsersList" class="admin-table-wrap">Carregando...</div></section>
 <section class="admin-panel" id="admPanelStories" hidden><h2>Moderação de histórias</h2><p class="admin-muted">Aprove ou rejeite envios na seção Comunidade. A fila abaixo resume o estado atual.</p><div id="admStoriesList" class="admin-table-wrap">Carregando...</div></section>
 <section class="admin-panel" id="admPanelGroups" hidden><h2>Grupos de atividade</h2><p class="admin-muted">Grupos públicos cadastrados na plataforma.</p><div id="admGroupsList" class="admin-table-wrap">Carregando...</div></section>
+<section class="admin-panel" id="admPanelVisits" hidden><h2>Visitas ao site</h2><p class="admin-muted">Medição anônima, sem dados pessoais: página, origem, dispositivo e data. Para compartilhar com origem marcada, use links como <code>?utm_source=instagram</code> ou <code>?utm_source=whatsapp</code>.</p><div class="admin-tabs" role="group" aria-label="Período das visitas"><button class="admin-tab" data-visits-days="7">7 dias</button><button class="admin-tab active" data-visits-days="30">30 dias</button><button class="admin-tab" data-visits-days="90">90 dias</button></div><div id="admVisitsSummary" class="admin-stats"></div><h3>Por página</h3><div id="admVisitsPages" class="admin-table-wrap">Carregando...</div><h3>De onde veio</h3><div id="admVisitsSources" class="admin-table-wrap">Carregando...</div><h3>Por dispositivo</h3><div id="admVisitsDevices" class="admin-table-wrap">Carregando...</div><h3>Por dia</h3><div id="admVisitsDays" class="admin-table-wrap">Carregando...</div></section>
 </div></section>
 <section class="page" id="page-perfil">
 <div class="eyebrow">Seu espaço no ÁVORA</div>
@@ -690,21 +692,21 @@ html.anim .rv.in{opacity:1;transform:none}
 </div>
 <div class="legal-overlay" id="cookieSettings" role="dialog" aria-modal="true" aria-labelledby="cookieSettingsTitle">
  <article class="legal-dialog"><button class="legal-close" id="closeCookieSettings" aria-label="Fechar">×</button><div class="eyebrow">Suas preferências</div><h2 id="cookieSettingsTitle">Configurações de cookies</h2>
- <p>Os cookies/armazenamentos estritamente necessários permitem guardar preferências essenciais. Nesta versão, o ÁVORA não instala cookies de publicidade nem ferramentas próprias de analytics.</p>
+ <p>Os cookies/armazenamentos estritamente necessários permitem guardar preferências essenciais. O ÁVORA não instala cookies de publicidade. A medição de visitas é anônima e não usa cookies.</p>
  <div class="cookie-option"><div><strong>Necessários</strong><small>Preferência de consentimento e funcionamento básico. Não podem ser desativados neste painel.</small></div><span>Ativos</span></div>
- <div class="cookie-option"><div><strong>Estatística e desempenho</strong><small>Atualmente não utilizados pelo ÁVORA.</small></div><input type="checkbox" id="cookieAnalytics" disabled></div>
- <div class="cookie-option"><div><strong>Publicidade e personalização</strong><small>Atualmente não utilizados pelo ÁVORA.</small></div><input type="checkbox" id="cookieAds" disabled></div>
+ <div class="cookie-option"><div><strong>Estatística e desempenho</strong><small>Medição anônima de visitas, sem cookies nem identificação.</small></div><input type="checkbox" id="cookieAnalytics" disabled></div>
+ <div class="cookie-option"><div><strong>Publicidade e personalização</strong><small>Medição anônima de visitas, sem cookies nem identificação.</small></div><input type="checkbox" id="cookieAds" disabled></div>
  <div class="cookie-actions" style="margin-top:18px"><button class="accept" id="saveCookieSettings">Salvar preferências</button><button id="rejectCookies">Rejeitar não essenciais</button></div>
  </article>
 </div>
 <div class="entry-legal-bar" id="entryLegalBar" role="region" aria-label="Preferências de privacidade" aria-live="polite">
- <p><strong>Privacidade:</strong> usamos armazenamento necessário para lembrar suas escolhas. Não usamos cookies próprios de publicidade ou analytics.</p>
+ <p><strong>Privacidade:</strong> usamos armazenamento necessário para lembrar suas escolhas. Não usamos cookies de publicidade; a medição de visitas é anônima, sem identificar você.</p>
  <div class="entry-links"><button type="button" data-legal="cookies">Política de Cookies e Privacidade</button></div>
  <div class="entry-actions"><button type="button" class="entry-accept" id="entryAccept">Aceitar</button><button type="button" id="entryReject">Rejeitar opcionais</button></div>
 </div>
 <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Aviso de cookies">
  <strong>Suas escolhas importam.</strong>
- <p>Usamos armazenamento necessário para lembrar suas preferências. Não usamos cookies de publicidade ou analytics próprios nesta versão. Você pode consultar a Política de Cookies e alterar sua escolha quando quiser.</p>
+ <p>Usamos armazenamento necessário para lembrar suas preferências. Não usamos cookies de publicidade. A medição de visitas é anônima (página, origem e dispositivo), sem identificar você. Você pode consultar a Política de Cookies e alterar sua escolha quando quiser.</p>
  <div class="cookie-actions"><button class="accept" id="acceptCookies">Aceitar</button><button id="rejectBannerCookies">Rejeitar não essenciais</button><button id="customizeCookies">Configurar</button></div>
 </div>
 
@@ -748,6 +750,49 @@ window.addEventListener('unhandledrejection',function(ev){
 const AVORA_SUPABASE_URL='https://hpkbftyqqagqifcndtcl.supabase.co';
 const AVORA_SUPABASE_KEY='sb_publishable_xJRhEyTCyBOrPNjDm18pEQ_ZVmS2Nnv';
 const avoraSupabase=window.supabase.createClient(AVORA_SUPABASE_URL,AVORA_SUPABASE_KEY);
+
+/* Medição de visitas anônima (tabela page_views, SQL em
+   supabase/page-views-setup.sql): página, origem, UTM resumida e
+   dispositivo. Sem IP, cookie ou identificador de pessoa.
+   Se a tabela não existir, falha em silêncio. */
+window.avoraTrackPageView=(function(){
+  var lastPage='',lastAt=0;
+  function clean(v,max){return String(v||'').toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,max)||null}
+  function source(){
+    try{
+      var q=new URLSearchParams(location.search);
+      var utm=clean(q.get('utm_source'),80);
+      if(utm)return utm;
+      if(document.referrer){
+        var host=new URL(document.referrer).hostname.replace(/^www\./,'');
+        if(host&&host!==location.hostname)return host.slice(0,80);
+      }
+    }catch(e){}
+    return 'direto';
+  }
+  function device(){
+    var ua=navigator.userAgent||'';
+    if(/ipad|tablet/i.test(ua)||(navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)>=600&&Math.min(screen.width,screen.height)<1024))return 'tablet';
+    if(/mobi|android|iphone/i.test(ua)||Math.min(screen.width,screen.height)<600)return 'celular';
+    return 'desktop';
+  }
+  return function(path){
+    try{
+      if(!path||path==='/admin')return;
+      var now=Date.now();
+      if(path===lastPage&&now-lastAt<3000)return;
+      lastPage=path;lastAt=now;
+      var q=new URLSearchParams(location.search);
+      avoraSupabase.from('page_views').insert({
+        page:path,
+        source:source(),
+        utm_medium:clean(q.get('utm_medium'),60),
+        utm_campaign:clean(q.get('utm_campaign'),80),
+        device:device()
+      }).then(function(){},function(){});
+    }catch(e){}
+  };
+})();
 
 
 async function updateHeaderAccount(user){const button=document.getElementById('headerProfileButton'),create=document.getElementById('createAccount'),login=document.getElementById('signInHeader'),img=document.getElementById('headerProfileImage'),fallback=document.getElementById('headerProfileFallback');const signed=!!user;button.hidden=!signed;create.hidden=signed;if(login)login.hidden=signed;if(!signed){img.hidden=true;img.removeAttribute('src');fallback.hidden=false;return}let name=user.user_metadata?.full_name||user.email?.split('@')[0]||'A';let path=null;try{const {data}=await avoraSupabase.from('profiles').select('display_name,avatar_path').eq('id',user.id).maybeSingle();if(data){name=data.display_name||name;path=data.avatar_path}}catch(e){console.warn('Não foi possível carregar o avatar do cabeçalho',e)}fallback.textContent=(name.trim()[0]||'A').toUpperCase();fallback.hidden=false;img.hidden=true;img.removeAttribute('src');if(path){const {data,error}=await avoraSupabase.storage.from('avora-avatars').createSignedUrl(path,3600);if(!error&&data?.signedUrl){img.onload=()=>{img.hidden=false;fallback.hidden=true};img.onerror=()=>{img.hidden=true;fallback.hidden=false};img.src=data.signedUrl}}}
@@ -813,8 +858,8 @@ refreshAuthUi();
 <script>
 const routeConfig={inicio:{path:'/',title:'ÁVORA — Comunidade em Movimento',description:'O movimento é melhor quando é junto. Conecte-se por meio da corrida, caminhada e ciclismo em Uberaba e região.'},eventos:{path:'/eventos',title:'Eventos | ÁVORA',description:'Encontre corridas, caminhadas e eventos de ciclismo em Uberaba e região.'},comunidade:{path:'/comunidade',title:'Comunidade | ÁVORA',description:'Conheça pessoas, grupos e histórias de quem vive o movimento com o ÁVORA.'},perfil:{path:'/perfil',title:'Perfil | ÁVORA',description:'Monte seu perfil no ÁVORA e escolha o que deseja compartilhar.'},evolucao:{path:'/evolucao',title:'Minha evolução | ÁVORA',description:'Registre suas atividades e acompanhe sua própria evolução, sem rankings.'},adm:{path:'/admin',title:'Painel administrativo | ÁVORA',description:'Área administrativa restrita.'}};
 const pageByPath=Object.fromEntries(Object.entries(routeConfig).map(([key,value])=>[value.path,key]));
-function applyRouteMeta(name){const config=routeConfig[name]||routeConfig.inicio;document.title=config.title;const desc=document.querySelector('meta[name="description"]');if(desc)desc.content=config.description;const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href='https://avora-azure-six.vercel.app'+config.path;const robots=document.querySelector('meta[name="robots"]');if(robots)robots.content=name==='adm'?'noindex,nofollow':'index,follow';const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.content=config.title;const ogDesc=document.querySelector('meta[property="og:description"]');if(ogDesc)ogDesc.content=config.description;const ogUrl=document.querySelector('meta[property="og:url"]');if(ogUrl)ogUrl.content='https://avora-azure-six.vercel.app'+config.path}
-function showPage(name,options={}){if(!routeConfig[name])name='inicio';if(name==='adm'){const admPage=document.getElementById('page-adm');if(admPage)admPage.style.visibility='hidden';avoraSupabase.auth.getUser().then(({data:{user},error})=>{if(error||user?.app_metadata?.role!=='admin'){showPage('inicio');return}if(admPage?.classList.contains('active'))admPage.style.visibility='visible'}).catch(()=>showPage('inicio'))}document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const page=document.getElementById('page-'+name);if(page)page.classList.add('active');document.querySelectorAll('.nav-item,.desktop-nav a').forEach(b=>{const active=b.dataset.page===name||b.dataset.route===name;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});applyRouteMeta(name);if(!options.fromHistory){const url=routeConfig[name].path+(name==='eventos'&&location.search?location.search:'');if(location.pathname!==routeConfig[name].path)history.pushState({page:name},'',url)}window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(name==='eventos'&&window.avoraApplyEventQuery)window.avoraApplyEventQuery()}
+function applyRouteMeta(name){const config=routeConfig[name]||routeConfig.inicio;document.title=config.title;const desc=document.querySelector('meta[name="description"]');if(desc)desc.content=config.description;const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href='https://avora-azure-six.vercel.app'+config.path;const robots=document.querySelector('meta[name="robots"]');if(robots)robots.content=name==='adm'?'noindex,nofollow':'index,follow';const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.content=config.title;const ogDesc=document.querySelector('meta[property="og:description"]');if(ogDesc)ogDesc.content=config.description;const ogUrl=document.querySelector('meta[property="og:url"]');if(ogUrl)ogUrl.content='https://avora-azure-six.vercel.app'+config.path;const twTitle=document.querySelector('meta[name="twitter:title"]');if(twTitle)twTitle.content=config.title;const twDesc=document.querySelector('meta[name="twitter:description"]');if(twDesc)twDesc.content=config.description}
+function showPage(name,options={}){if(!routeConfig[name])name='inicio';if(name==='adm'){const admPage=document.getElementById('page-adm');if(admPage)admPage.style.visibility='hidden';avoraSupabase.auth.getUser().then(({data:{user},error})=>{if(error||user?.app_metadata?.role!=='admin'){showPage('inicio');return}if(admPage?.classList.contains('active'))admPage.style.visibility='visible'}).catch(()=>showPage('inicio'))}document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const page=document.getElementById('page-'+name);if(page)page.classList.add('active');document.querySelectorAll('.nav-item,.desktop-nav a').forEach(b=>{const active=b.dataset.page===name||b.dataset.route===name;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});applyRouteMeta(name);if(window.avoraTrackPageView)window.avoraTrackPageView(routeConfig[name].path);if(!options.fromHistory){const url=routeConfig[name].path+(name==='eventos'&&location.search?location.search:'');if(location.pathname!==routeConfig[name].path)history.pushState({page:name},'',url)}window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(name==='eventos'&&window.avoraApplyEventQuery)window.avoraApplyEventQuery()}
 function routeFromLocation(){showPage(pageByPath[location.pathname]||'inicio',{fromHistory:true})}
 document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.querySelectorAll('.desktop-nav a[data-route]').forEach(a=>a.addEventListener('click',event=>{event.preventDefault();showPage(a.dataset.route)}));
@@ -850,7 +895,7 @@ const legalTexts = {
  <h3>1. Quem é o controlador</h3><p>O controlador é a pessoa ou entidade responsável pelas decisões sobre o tratamento de dados do ÁVORA. A identificação completa do controlador ainda será publicada aqui. O canal oficial de contato é o e-mail <a href="mailto:avorajuntosemelhor@gmail.com"><strong>avorajuntosemelhor@gmail.com</strong></a>; você também pode falar com o ÁVORA pelo Instagram oficial <strong>@avora_move</strong>. Não envie dados pessoais sensíveis por meio deste site.</p>
  <h3>2. Dados tratados nesta versão</h3><p>Quando você cria uma conta, tratamos nome informado no cadastro, endereço de e-mail, identificador de usuário gerado pelo Supabase Auth, declaração de idade/aceite dos Termos, dados de autenticação e registros técnicos relacionados à sessão e segurança. Se optar pelo Google, recebemos os dados básicos disponibilizados pelo provedor, como e-mail, nome e identificador. Senhas são processadas pelo Supabase Auth e não ficam disponíveis em texto aberto para o ÁVORA. Conforme o uso, também tratamos dados de perfil que você preencher (cidade, apresentação, modalidades, foto), grupos e treinos criados ou dos quais participa, histórias e imagens enviadas e o resumo das atividades salvas (modalidade, título, data, distância e duração). <strong>Localização/GPS:</strong> com a sua permissão, durante uma atividade registramos os pontos do percurso neste aparelho para calcular distância e ritmo, inclusive offline; ao salvar, o resumo da atividade é guardado na sua conta. A preferência de cookies e o progresso de atividade podem ficar guardados localmente no navegador. O provedor de hospedagem e a infraestrutura técnica podem tratar dados técnicos de conexão e registros de acesso, como endereço IP, data/hora, navegador e informações de segurança, conforme suas próprias condições e obrigações legais.</p>
  <h3>3. Finalidades e bases legais</h3><p>Os dados de conta são usados para criar e manter seu acesso, autenticar sua identidade, proteger a plataforma, prestar funcionalidades vinculadas à conta e atender solicitações. O tratamento necessário à prestação da conta pode se basear na execução de contrato ou procedimentos preliminares; segurança e prevenção a fraudes podem envolver legítimo interesse devidamente avaliado; obrigações legais são atendidas conforme a hipótese aplicável. Preferências locais são usadas para lembrar sua escolha.</p>
- <h3>4. Compartilhamento e links externos</h3><p>O ÁVORA utiliza Supabase para autenticação, banco de dados e armazenamento de arquivos e Vercel para hospedagem. Esses fornecedores podem tratar dados técnicos e dados necessários à operação, conforme seus contratos e políticas. O login Google também envolve o tratamento pelo Google, conforme as escolhas feitas pelo usuário e as políticas do provedor. Bibliotecas são carregadas das redes de distribuição unpkg e jsDelivr, o mapa usa blocos (tiles) do OpenStreetMap e imagens de eventos podem vir dos sites dos organizadores; ao carregar esses recursos, seu endereço IP e dados técnicos da requisição são recebidos por esses terceiros. Não comercializamos dados pessoais e não usamos ferramentas próprias de publicidade, analytics ou gravação de sessão. Links externos seguem políticas próprias.</p>
+ <h3>4. Compartilhamento e links externos</h3><p>O ÁVORA utiliza Supabase para autenticação, banco de dados e armazenamento de arquivos e Vercel para hospedagem. Esses fornecedores podem tratar dados técnicos e dados necessários à operação, conforme seus contratos e políticas. O login Google também envolve o tratamento pelo Google, conforme as escolhas feitas pelo usuário e as políticas do provedor. Bibliotecas são carregadas das redes de distribuição unpkg e jsDelivr, o mapa usa blocos (tiles) do OpenStreetMap e imagens de eventos podem vir dos sites dos organizadores; ao carregar esses recursos, seu endereço IP e dados técnicos da requisição são recebidos por esses terceiros. Não comercializamos dados pessoais e não usamos ferramentas de publicidade ou gravação de sessão. A medição de visitas do ÁVORA é anônima: guarda apenas página acessada, origem do acesso (domínio ou campanha), tipo de dispositivo e data, sem IP, cookie ou identificador de pessoa, e só a administração vê os totais. Links externos seguem políticas próprias.</p>
  <h3>5. Retenção, exclusão e segurança</h3><p>Os dados da conta são mantidos enquanto ela estiver ativa e pelo período adicional necessário para cumprir obrigações legais, resolver disputas e proteger direitos. Você pode solicitar a exclusão da conta e dos seus dados pelo e-mail oficial <a href="mailto:avorajuntosemelhor@gmail.com"><strong>avorajuntosemelhor@gmail.com</strong></a> ou pelo Instagram oficial <strong>@avora_move</strong>; a exclusão poderá preservar dados cuja retenção seja legalmente exigida. Adotamos medidas técnicas razoáveis, mas nenhum serviço conectado à internet é totalmente livre de riscos.</p>
  <h3>6. Seus direitos</h3><p>Nos termos da LGPD, você pode solicitar confirmação de tratamento, acesso, correção, anonimização, bloqueio, eliminação quando cabível, informação sobre compartilhamento, revogação de consentimento e demais direitos previstos em lei. Para exercer esses direitos, fale com o ÁVORA pelo e-mail oficial <a href="mailto:avorajuntosemelhor@gmail.com"><strong>avorajuntosemelhor@gmail.com</strong></a> ou pelo Instagram oficial <strong>@avora_move</strong>. A identificação completa do controlador ainda será publicada aqui.</p>
  <h3>7. Crianças e adolescentes</h3><p>O ÁVORA não solicita dados de crianças nesta versão. Qualquer funcionalidade futura destinada a crianças ou adolescentes deverá observar as exigências legais específicas e o melhor interesse da criança e do adolescente.</p>
@@ -858,7 +903,7 @@ const legalTexts = {
  cookies: `<h2 id="legalTitle">Política de Cookies</h2>
  <p><strong>Última atualização: 8 de dezembro de 2026.</strong></p>
  <p>Cookies são pequenos arquivos armazenados pelo navegador. Tecnologias semelhantes, como localStorage, também podem guardar preferências no dispositivo.</p>
- <h3>1. O que usamos agora</h3><p>Nesta versão do ÁVORA, não ativamos ferramentas próprias de publicidade ou analytics. Utilizamos armazenamento local (localStorage) para registrar a preferência informada no aviso e manter funções básicas do site. A infraestrutura de hospedagem e os serviços integrados podem utilizar recursos técnicos próprios, sujeitos às políticas dos respectivos fornecedores.</p>
+ <h3>1. O que usamos agora</h3><p>O ÁVORA não ativa ferramentas de publicidade. A medição de visitas é anônima, sem cookies: página, origem, dispositivo e data, sem identificar a pessoa. Utilizamos armazenamento local (localStorage) para registrar a preferência informada no aviso e manter funções básicas do site. A infraestrutura de hospedagem e os serviços integrados podem utilizar recursos técnicos próprios, sujeitos às políticas dos respectivos fornecedores.</p>
  <h3>2. Como funciona sua escolha</h3><p>Ao selecionar “Aceitar”, sua escolha fica salva neste navegador e o aviso não será exibido novamente. Ao selecionar “Rejeitar não essenciais”, o aviso é fechado somente naquela visita e será apresentado novamente em uma próxima entrada no site. Os recursos estritamente necessários ao funcionamento continuam ativos mesmo quando você rejeita os itens não essenciais. Você pode rever as informações e preferências pelo link “Configurar cookies” no rodapé.</p>
  <h3>3. Categorias</h3><ul><li><strong>Necessários:</strong> lembram a preferência de consentimento e apoiam funções básicas.</li><li><strong>Estatística:</strong> não ativada nesta versão.</li><li><strong>Publicidade/personalização:</strong> não ativada nesta versão.</li></ul>
  <h3>4. Controle</h3><p>Você pode rejeitar usos não essenciais e reabrir as configurações pelo link “Configurar cookies” no rodapé. Também pode apagar dados do site nas configurações do navegador. Bloquear armazenamento necessário pode impedir que a sua escolha seja lembrada.</p>
@@ -1208,7 +1253,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     count(avoraSupabase.from('community_posts').select('id',{count:'exact',head:true}).eq('status','pending')),
     count(avoraSupabase.from('activity_groups').select('id',{count:'exact',head:true}))
    ]);
-   document.getElementById('admUsersCount').textContent=users;document.getElementById('admPostsCount').textContent=posts;document.getElementById('admPendingCount').textContent=pending;document.getElementById('admGroupsCount').textContent=groups;
+   document.getElementById('admUsersCount').textContent=users;document.getElementById('admPostsCount').textContent=posts;document.getElementById('admPendingCount').textContent=pending;document.getElementById('admGroupsCount').textContent=groups;loadVisitsCount();
    const [p,u,g]=await Promise.all([
     avoraSupabase.from('community_posts').select('title,author_name,status,created_at').order('created_at',{ascending:false}).limit(30),
     avoraSupabase.from('profiles').select('display_name,city,modalities,created_at').order('created_at',{ascending:false}).limit(100),
@@ -1219,7 +1264,33 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
    document.getElementById('admGroupsList').innerHTML=g.error?'Não foi possível carregar grupos.':table(['Grupo','Modalidade','Cidade','Visibilidade'],(g.data||[]).map(x=>[x.name,x.modality,x.city||'—',x.is_public?'Público':'Privado']));
   }catch(e){console.error('Falha ao carregar ADM',e);nav.hidden=true;nav.classList.remove('admin-visible');nav.style.removeProperty('display');}
  }
- document.querySelectorAll('[data-admin-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-admin-tab]').forEach(b=>b.classList.toggle('active',b===btn));['overview','users','stories','groups'].forEach(k=>document.getElementById('admPanel'+k[0].toUpperCase()+k.slice(1)).hidden=k!==btn.dataset.adminTab)}));
+ document.querySelectorAll('[data-admin-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-admin-tab]').forEach(b=>b.classList.toggle('active',b===btn));['overview','users','stories','groups','visits'].forEach(k=>document.getElementById('admPanel'+k[0].toUpperCase()+k.slice(1)).hidden=k!==btn.dataset.adminTab);if(btn.dataset.adminTab==='visits')loadVisits(visitsDays)}));
+ let visitsDays=30;
+ const pageNames={'/':'Início','/eventos':'Eventos','/comunidade':'Comunidade','/perfil':'Perfil','/evolucao':'Evolução'};
+ function tally(rows,key,label){const m=new Map();rows.forEach(r=>{const k=label(r[key])||'—';m.set(k,(m.get(k)||0)+1)});return [...m.entries()].sort((a,b)=>b[1]-a[1])}
+ async function loadVisits(days){
+  visitsDays=days;
+  document.querySelectorAll('[data-visits-days]').forEach(b=>b.classList.toggle('active',Number(b.dataset.visitsDays)===days));
+  const since=new Date(Date.now()-days*864e5).toISOString();
+  const {data,error}=await avoraSupabase.from('page_views').select('page,source,device,created_at').gte('created_at',since).order('created_at',{ascending:false}).limit(5000);
+  const ids=['admVisitsPages','admVisitsSources','admVisitsDevices','admVisitsDays'];
+  if(error){document.getElementById('admVisitsSummary').innerHTML='';ids.forEach(id=>document.getElementById(id).innerHTML='Medição ainda não ativada: rode o SQL de <code>supabase/page-views-setup.sql</code> no Supabase.');return}
+  const rows=data||[];
+  const today=new Date().toDateString();
+  const todayCount=rows.filter(r=>new Date(r.created_at).toDateString()===today).length;
+  document.getElementById('admVisitsSummary').innerHTML='<article class="admin-stat"><strong>'+rows.length+'</strong><span>Visitas em '+days+' dias</span></article><article class="admin-stat"><strong>'+todayCount+'</strong><span>Visitas hoje</span></article>';
+  document.getElementById('admVisitsPages').innerHTML=table(['Página','Visitas'],tally(rows,'page',v=>pageNames[v]||v));
+  document.getElementById('admVisitsSources').innerHTML=table(['Origem','Visitas'],tally(rows,'source',v=>v==='direto'?'Direto (link da bio, digitado ou app)':v));
+  document.getElementById('admVisitsDevices').innerHTML=table(['Dispositivo','Visitas'],tally(rows,'device',v=>v));
+  const byDay=tally(rows,'created_at',v=>new Date(v).toLocaleDateString('pt-BR'));
+  document.getElementById('admVisitsDays').innerHTML=table(['Dia','Visitas'],byDay.slice(0,31));
+ }
+ document.querySelectorAll('[data-visits-days]').forEach(btn=>btn.addEventListener('click',()=>loadVisits(Number(btn.dataset.visitsDays))));
+ async function loadVisitsCount(){
+  const since=new Date(Date.now()-30*864e5).toISOString();
+  const {count,error}=await avoraSupabase.from('page_views').select('id',{count:'exact',head:true}).gte('created_at',since);
+  document.getElementById('admVisitsCount').textContent=error?'—':(count??0);
+ }
  nav.addEventListener('click',()=>loadAdmin());
  avoraSupabase.auth.onAuthStateChange(()=>setTimeout(loadAdmin,0));
  loadAdmin();
