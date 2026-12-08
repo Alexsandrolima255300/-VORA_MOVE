@@ -276,6 +276,19 @@ html.anim .rv.in{opacity:1;transform:none}
 .meetup-card h3{margin:12px 0 8px;font-size:1.15rem}
 .meetup-card p{color:var(--muted);line-height:1.55;margin:0 0 12px;font-size:.94rem;white-space:pre-line}
 .meetup-when{color:var(--green);font-weight:850}
+
+/* Skeleton de carregamento (grupos, encontros, eventos, histórico) */
+.avora-skeleton-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:42px}
+.avora-skeleton-card{background:var(--graphite);border:1px solid var(--line);border-radius:18px;padding:24px;min-height:150px}
+.avora-skeleton-row{background:#080a09;border:1px solid var(--line);border-radius:12px;padding:14px;min-height:64px}
+.avora-skeleton-line{height:14px;border-radius:999px;margin:0 0 14px;background:linear-gradient(110deg,#141a15 8%,#26301f 18%,#141a15 33%);background-size:200% 100%;animation:avora-skeleton-shimmer 1.5s linear infinite}
+.avora-skeleton-line.short{width:42%}.avora-skeleton-line.mid{width:68%}.avora-skeleton-line.tall{height:22px;width:82%}
+.avora-skeleton-line.accent{background:linear-gradient(110deg,#1c2a10 8%,#3d5a16 18%,#1c2a10 33%);background-size:200% 100%}
+@keyframes avora-skeleton-shimmer{to{background-position-x:-200%}}
+.avora-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:900px){.avora-skeleton-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.avora-skeleton-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.avora-skeleton-line{animation:none!important}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://avora-azure-six.vercel.app/#organizacao","name":"ÁVORA","slogan":"Faça parte desse movimento!","url":"https://avora-azure-six.vercel.app/","logo":"https://avora-azure-six.vercel.app/icon.svg","description":"Comunidade de corrida, caminhada e ciclismo começando em Uberaba-MG.","areaServed":{"@type":"City","name":"Uberaba"},"sameAs":["https://www.instagram.com/avora_move/"]},{"@type":"WebSite","@id":"https://avora-azure-six.vercel.app/#site","name":"ÁVORA — Comunidade em Movimento","url":"https://avora-azure-six.vercel.app/","inLanguage":"pt-BR","publisher":{"@id":"https://avora-azure-six.vercel.app/#organizacao"},"description":"Grupos, eventos e registro de atividade com GPS para corrida, caminhada e ciclismo em Uberaba-MG."}]}</script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -434,7 +447,7 @@ html.anim .rv.in{opacity:1;transform:none}
 <button class="group-filter" type="button" data-group-filter="corrida">Corrida</button>
 <button class="group-filter" type="button" data-group-filter="caminhada">Caminhada</button>
 <button class="group-filter" type="button" data-group-filter="ciclismo">Ciclismo</button></div>
-<div id="groupsList"><p class="groups-empty">Carregando grupos...</p></div>
+<div id="groupsList"><div class="avora-skeleton-grid" role="status" aria-busy="true" data-avora-skeleton><span class="avora-sr-only">Carregando grupos...</span><div class="avora-skeleton-card" aria-hidden="true"><div class="avora-skeleton-line short accent"></div><div class="avora-skeleton-line tall"></div><div class="avora-skeleton-line mid"></div><div class="avora-skeleton-line"></div></div><div class="avora-skeleton-card" aria-hidden="true"><div class="avora-skeleton-line short accent"></div><div class="avora-skeleton-line tall"></div><div class="avora-skeleton-line mid"></div><div class="avora-skeleton-line"></div></div><div class="avora-skeleton-card" aria-hidden="true"><div class="avora-skeleton-line short accent"></div><div class="avora-skeleton-line tall"></div><div class="avora-skeleton-line mid"></div><div class="avora-skeleton-line"></div></div></div></div>
 <section class="group-form-panel" id="groupFormPanel" hidden>
 <div class="story-panel-head"><div><div class="eyebrow">Novo grupo</div><h2>Criar grupo</h2></div><button type="button" class="story-close" id="closeGroupForm" aria-label="Fechar formulário">×</button></div>
 <p class="story-help">Grupos públicos aparecem aqui na Comunidade para outras pessoas encontrarem. Você precisa estar na sua conta para criar.</p>
@@ -454,7 +467,7 @@ html.anim .rv.in{opacity:1;transform:none}
 <section id="meetupsSection" aria-label="Treinos e encontros">
 <div class="groups-head"><div><div class="eyebrow">Treinos e encontros</div><h2>Próximos encontros</h2></div>
 <button class="pill" type="button" id="openMeetupForm">Criar treino</button></div>
-<div id="meetupsList"><p class="groups-empty">Carregando encontros...</p></div>
+<div id="meetupsList"><div class="avora-skeleton-grid" role="status" aria-busy="true" data-avora-skeleton><span class="avora-sr-only">Carregando encontros...</span><div class="avora-skeleton-card" aria-hidden="true"><div class="avora-skeleton-line short accent"></div><div class="avora-skeleton-line tall"></div><div class="avora-skeleton-line mid"></div><div class="avora-skeleton-line"></div></div><div class="avora-skeleton-card" aria-hidden="true"><div class="avora-skeleton-line short accent"></div><div class="avora-skeleton-line tall"></div><div class="avora-skeleton-line mid"></div><div class="avora-skeleton-line"></div></div><div class="avora-skeleton-card" aria-hidden="true"><div class="avora-skeleton-line short accent"></div><div class="avora-skeleton-line tall"></div><div class="avora-skeleton-line mid"></div><div class="avora-skeleton-line"></div></div></div></div>
 <section class="group-form-panel" id="meetupFormPanel" hidden>
 <div class="story-panel-head"><div><div class="eyebrow">Novo encontro</div><h2>Criar treino</h2></div><button type="button" class="story-close" id="closeMeetupForm" aria-label="Fechar formulário">×</button></div>
 <p class="story-help">Marque um treino ou encontro e outras pessoas podem confirmar presença.</p>
@@ -629,7 +642,7 @@ html.anim .rv.in{opacity:1;transform:none}
         <div class="profile-stat"><strong id="profileDistanceTotal">0 km</strong><span>Distância registrada</span></div>
         <div class="profile-stat"><strong id="profileDurationTotal">0 h</strong><span>Tempo registrado</span></div>
       </div>
-      <div class="profile-activity-list" id="profileActivityList"><p class="profile-help">Suas atividades aparecerão aqui.</p></div>
+      <div class="profile-activity-list" id="profileActivityList"><div role="status" aria-busy="true" data-avora-skeleton><span class="avora-sr-only">Carregando suas atividades...</span><div class="avora-skeleton-row" aria-hidden="true"><div class="avora-skeleton-line mid"></div><div class="avora-skeleton-line short" style="margin-bottom:0"></div></div><div class="avora-skeleton-row" aria-hidden="true"><div class="avora-skeleton-line mid"></div><div class="avora-skeleton-line short" style="margin-bottom:0"></div></div><div class="avora-skeleton-row" aria-hidden="true"><div class="avora-skeleton-line mid"></div><div class="avora-skeleton-line short" style="margin-bottom:0"></div></div></div></div>
     </section>
   </div>
 </section>
@@ -684,11 +697,48 @@ html.anim .rv.in{opacity:1;transform:none}
  <div class="cookie-actions"><button class="accept" id="acceptCookies">Aceitar</button><button id="rejectBannerCookies">Rejeitar não essenciais</button><button id="customizeCookies">Configurar</button></div>
 </div>
 
+<script>
+/* Skeleton + monitoramento leve de erros. Fica antes do CDN do Supabase
+   para funcionar mesmo se ele falhar. Erros vão para a tabela
+   client_errors (SQL em supabase/error-log-setup.sql), só com tipo,
+   mensagem curta sem e-mail, página, navegador resumido e data.
+   Sem dados pessoais; se a tabela não existir, falha em silêncio. */
+window.avoraSkeletonHtml=function(label){
+  var card='<div class="avora-skeleton-card" aria-hidden="true">'
+    +'<div class="avora-skeleton-line short accent"></div>'
+    +'<div class="avora-skeleton-line tall"></div>'
+    +'<div class="avora-skeleton-line mid"></div>'
+    +'<div class="avora-skeleton-line"></div></div>';
+  return '<div class="avora-skeleton-grid" role="status" aria-busy="true" data-avora-skeleton>'
+    +'<span class="avora-sr-only">'+label+'</span>'+card+card+card+'</div>';
+};
+window.avoraReportError=function(kind,err){
+  try{
+    if(typeof avoraSupabase==='undefined')return;
+    var msg=String((err&&err.message)||err||'erro desconhecido')
+      .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'[email]').slice(0,300);
+    avoraSupabase.from('client_errors').insert({
+      kind:String(kind||'erro').slice(0,40),
+      message:msg,
+      page:String(location.pathname||'/').slice(0,120),
+      user_agent:String(navigator.userAgent||'').slice(0,160)
+    }).then(function(){},function(){});
+  }catch(e){}
+};
+window.addEventListener('error',function(ev){
+  if(ev&&ev.message)window.avoraReportError('js',ev.message);
+});
+window.addEventListener('unhandledrejection',function(ev){
+  window.avoraReportError('promise',ev&&ev.reason);
+});
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const AVORA_SUPABASE_URL='https://hpkbftyqqagqifcndtcl.supabase.co';
 const AVORA_SUPABASE_KEY='sb_publishable_xJRhEyTCyBOrPNjDm18pEQ_ZVmS2Nnv';
 const avoraSupabase=window.supabase.createClient(AVORA_SUPABASE_URL,AVORA_SUPABASE_KEY);
+
+
 async function updateHeaderAccount(user){const button=document.getElementById('headerProfileButton'),create=document.getElementById('createAccount'),login=document.getElementById('signInHeader'),img=document.getElementById('headerProfileImage'),fallback=document.getElementById('headerProfileFallback');const signed=!!user;button.hidden=!signed;create.hidden=signed;if(login)login.hidden=signed;if(!signed){img.hidden=true;img.removeAttribute('src');fallback.hidden=false;return}let name=user.user_metadata?.full_name||user.email?.split('@')[0]||'A';let path=null;try{const {data}=await avoraSupabase.from('profiles').select('display_name,avatar_path').eq('id',user.id).maybeSingle();if(data){name=data.display_name||name;path=data.avatar_path}}catch(e){console.warn('Não foi possível carregar o avatar do cabeçalho',e)}fallback.textContent=(name.trim()[0]||'A').toUpperCase();fallback.hidden=false;img.hidden=true;img.removeAttribute('src');if(path){const {data,error}=await avoraSupabase.storage.from('avora-avatars').createSignedUrl(path,3600);if(!error&&data?.signedUrl){img.onload=()=>{img.hidden=false;fallback.hidden=true};img.onerror=()=>{img.hidden=true;fallback.hidden=false};img.src=data.signedUrl}}}
 async function refreshAuthUi(){
  const {data:{session}}=await avoraSupabase.auth.getSession();
@@ -713,7 +763,7 @@ document.getElementById('signupForm').addEventListener('submit',async e=>{
  const btn=e.submitter;btn.disabled=true;btn.textContent='Criando conta...';
  const {data,error}=await avoraSupabase.auth.signUp({email,password,options:{data:{full_name:name,age_declaration:'18+_or_guardian_consent',terms_accepted_at:new Date().toISOString()},emailRedirectTo:window.location.origin}});
  btn.disabled=false;btn.textContent='Criar minha conta';
- if(error)return setAuthMessage(error.message,true);
+ if(error){window.avoraReportError('cadastro',error);return setAuthMessage(error.message,true)}
  if(data.session){setAuthMessage('Conta criada e acesso realizado.');await refreshAuthUi()}
  else setAuthMessage('Cadastro iniciado! Confira seu e-mail para confirmar a conta antes de entrar.');
 });
@@ -721,7 +771,7 @@ document.getElementById('signinForm').addEventListener('submit',async e=>{
  e.preventDefault();const btn=e.submitter;btn.disabled=true;btn.textContent='Entrando...';
  const {error}=await avoraSupabase.auth.signInWithPassword({email:document.getElementById('signinEmail').value.trim(),password:document.getElementById('signinPassword').value});
  btn.disabled=false;btn.textContent='Entrar';
- if(error)return setAuthMessage(error.message,true);
+ if(error){window.avoraReportError('login',error);return setAuthMessage(error.message,true)}
  setAuthMessage('Login realizado com sucesso.');await refreshAuthUi();closeModal();
 });
 document.getElementById('googleSignIn').addEventListener('click',async()=>{
@@ -729,7 +779,7 @@ document.getElementById('googleSignIn').addEventListener('click',async()=>{
  try{localStorage.setItem('avora_age_declaration_v1',JSON.stringify({declared:'18+_or_guardian_consent',at:new Date().toISOString()}))}catch(e){}
  setAuthMessage('Conectando ao Google...');
  const {error}=await avoraSupabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin}});
- if(error)setAuthMessage(error.message,true);
+ if(error){window.avoraReportError('login-google',error);setAuthMessage(error.message,true)}
 });
 document.getElementById('showForgot').addEventListener('click',async()=>{
  const email=document.getElementById('signinEmail').value.trim();
@@ -1182,7 +1232,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
  function renderActivities(rows){activityRows=rows;const list=$('profileActivityList');if(!rows.length){list.innerHTML='<p class="profile-help">Você ainda não registrou atividades. Seu primeiro passo também merece ser lembrado.</p>'}else{list.innerHTML=rows.map(row=>{const date=new Date(row.activity_date+'T12:00:00').toLocaleDateString('pt-BR');const detail=[date,row.distance_km!=null?Number(row.distance_km).toLocaleString('pt-BR')+' km':null,row.duration_minutes?row.duration_minutes+' min':null].filter(Boolean).join(' · ');return '<div class="profile-activity-item"><div><strong>'+escapeHtml(row.title)+'</strong><small>'+escapeHtml(labels[row.activity_type]||row.activity_type)+' · '+escapeHtml(detail)+'</small>'+(row.notes?'<small>'+escapeHtml(row.notes)+'</small>':'')+'</div><button class="profile-delete-activity" type="button" data-delete-activity="'+escapeHtml(row.id)+'">Excluir</button></div>'}).join('')}$('profileActivitiesCount').textContent=activitySummary.activities_count||0;$('profileDistanceTotal').textContent=Number(activitySummary.total_distance_km||0).toLocaleString('pt-BR',{maximumFractionDigits:2})+' km';$('profileDurationTotal').textContent=((activitySummary.total_duration_minutes||0)/60).toLocaleString('pt-BR',{maximumFractionDigits:1})+' h';list.querySelectorAll('[data-delete-activity]').forEach(button=>button.addEventListener('click',()=>deleteActivity(button.dataset.deleteActivity)))}
  async function loadActivities(){const [list,summary]=await Promise.all([avoraSupabase.from('profile_activities').select('id,activity_type,title,activity_date,distance_km,duration_minutes,notes').eq('user_id',member.id).order('activity_date',{ascending:false}).order('created_at',{ascending:false}).limit(100),avoraSupabase.from('profile_activity_summary').select('activities_count,total_distance_km,total_duration_minutes').eq('user_id',member.id).maybeSingle()]);if(list.error)throw list.error;if(summary.error)throw summary.error;activitySummary=summary.data||{activities_count:0,total_distance_km:0,total_duration_minutes:0};renderActivities(list.data||[])}
  async function syncPublicProfile(){const v=profile.visibility||{};const isPublic=visibilityKeys.some(key=>v[key]==='public');if(!isPublic){const {error}=await avoraSupabase.from('public_profiles').delete().eq('id',member.id);if(error)throw error;return}const row={id:member.id,display_name:v.display_name==='public'?profile.display_name:null,bio:v.bio==='public'?profile.bio:null,city:v.city==='public'?profile.city:null,modalities:v.modalities==='public'?profile.modalities:null,interests:v.interests==='public'?profile.interests:null,avatar_path:v.avatar==='public'?profile.avatar_path:null,public_posts_count:v.participation==='public'?participation.posts:null,public_groups_count:v.participation==='public'?participation.groups:null,activities_count:v.journey==='public'?activitySummary.activities_count:null,total_distance_km:v.journey==='public'?Number(Number(activitySummary.total_distance_km||0).toFixed(2)):null,updated_at:new Date().toISOString()};const {error}=await avoraSupabase.from('public_profiles').upsert(row,{onConflict:'id'});if(error)throw error}
- async function loadProfile(){if(loading)return;loading=true;try{member=await currentUser();if(!member){$('profileGuest').hidden=false;$('profileApp').hidden=true;$('evolutionGuest').hidden=false;$('evolutionApp').hidden=true;return}profile=await ensureProfile(member);$('profileGuest').hidden=true;$('profileApp').hidden=false;$('evolutionGuest').hidden=true;$('evolutionApp').hidden=false;renderProfile();await Promise.all([loadParticipation(),loadActivities()]);await syncPublicProfile();message('')}catch(error){console.error('Erro ao carregar perfil do ÁVORA',error);message('Não foi possível carregar ou sincronizar seu perfil agora. Tente novamente.',true)}finally{loading=false}}
+ async function loadProfile(){if(loading)return;loading=true;try{member=await currentUser();if(!member){$('profileGuest').hidden=false;$('profileApp').hidden=true;$('evolutionGuest').hidden=false;$('evolutionApp').hidden=true;return}profile=await ensureProfile(member);$('profileGuest').hidden=true;$('profileApp').hidden=false;$('evolutionGuest').hidden=true;$('evolutionApp').hidden=false;renderProfile();await Promise.all([loadParticipation(),loadActivities()]);await syncPublicProfile();message('')}catch(error){console.error('Erro ao carregar perfil do ÁVORA',error);window.avoraReportError('perfil',error);const actList=$('profileActivityList');if(actList&&actList.querySelector('[data-avora-skeleton]'))actList.innerHTML='<p class="profile-help">Não foi possível carregar suas atividades agora. Confira sua conexão e tente de novo em instantes.</p>';message('Não foi possível carregar ou sincronizar seu perfil agora. Tente novamente.',true)}finally{loading=false}}
  async function saveProfile(){if(!member||!profile)return;const button=$('profileSaveButton');button.disabled=true;button.textContent='Salvando...';message('');const visibility={};visibilityKeys.forEach(key=>{visibility[key]=document.querySelector('[data-visibility="'+key+'"]')?.value==='public'?'public':'private'});const payload={id:member.id,display_name:$('profileName').value.trim(),city:$('profileCity').value.trim(),bio:$('profileBio').value.trim(),modalities:selected('profileModalities'),interests:selected('profileInterests'),visibility,avatar_path:profile.avatar_path||null,updated_at:new Date().toISOString()};if(!payload.display_name){button.disabled=false;button.textContent='Salvar meu perfil';return message('Informe um nome para o perfil.',true)}const {data,error}=await avoraSupabase.from('profiles').upsert(payload,{onConflict:'id'}).select('*').single();button.disabled=false;button.textContent='Salvar meu perfil';if(error){console.error(error);return message('Não foi possível salvar. Confira sua conexão e tente novamente.',true)}profile=data;renderProfile();try{await syncPublicProfile()}catch(syncError){console.error(syncError);return message('Seu perfil foi salvo, mas não conseguimos atualizar a prévia pública. Tente salvar novamente.',true)}$('profileSaveHint').textContent='Perfil salvo com sucesso.';renderProfile();$('profileForm').hidden=true;$('profileSavedSummary').hidden=false;message('Seu perfil foi atualizado.')}
  async function uploadAvatar(){if(!member||!profile)return;const file=$('profileAvatarFile').files?.[0];if(!file)return message('Escolha uma imagem antes de enviar.',true);if(!['image/jpeg','image/png','image/webp'].includes(file.type))return message('Use uma imagem JPG, PNG ou WEBP.',true);if(file.size>3*1024*1024)return message('A imagem deve ter no máximo 3 MB.',true);const button=$('profileUploadButton');button.disabled=true;button.textContent='Enviando...';const path=member.id+'/avatar';const {error:uploadError}=await avoraSupabase.storage.from('avora-avatars').upload(path,file,{upsert:true,contentType:file.type,cacheControl:'3600'});if(uploadError){button.disabled=false;button.textContent='Enviar foto';console.error(uploadError);return message('Não foi possível enviar a foto. Tente novamente.',true)}const {data,error}=await avoraSupabase.from('profiles').update({avatar_path:path,updated_at:new Date().toISOString()}).eq('id',member.id).select('*').single();button.disabled=false;button.textContent='Enviar foto';if(error)return message('A foto foi enviada, mas não conseguimos atualizar o perfil.',true);profile=data;await showAvatar(path);try{await syncPublicProfile()}catch(e){console.error(e);return message('Foto salva, mas não foi possível atualizar a visibilidade pública.',true)}$('profileAvatarFile').value='';message('Foto do perfil atualizada.')}
  async function removeAvatar(){if(!member||!profile?.avatar_path)return;const path=profile.avatar_path;const {error:removeError}=await avoraSupabase.storage.from('avora-avatars').remove([path]);if(removeError)return message('Não foi possível remover a foto.',true);const {data,error}=await avoraSupabase.from('profiles').update({avatar_path:null,updated_at:new Date().toISOString()}).eq('id',member.id).select('*').single();if(error)return message('A foto foi removida do armazenamento, mas o perfil não foi atualizado.',true);profile=data;await showAvatar(null);try{await syncPublicProfile()}catch(e){console.error(e);return message('Foto removida, mas não foi possível atualizar a prévia pública.',true)}message('Foto removida.')}
@@ -1264,12 +1314,14 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     refreshMembers();
   }
   async function load(){
+    const listEl=$g('groupsList');
+    if(listEl&&!groups.length)listEl.innerHTML=window.avoraSkeletonHtml('Carregando grupos...');
     try{
       const {data,error}=await avoraSupabase.from('activity_groups')
         .select('id,name,modality,city,description,is_public,created_at')
         .eq('is_public',true).order('created_at',{ascending:false}).limit(60);
       if(error)throw error; groups=data||[];
-    }catch(e){console.warn('Não foi possível carregar grupos',e);groups=[];}
+    }catch(e){console.warn('Não foi possível carregar grupos',e);window.avoraReportError('grupos',e);if(listEl)listEl.innerHTML='<p class="groups-empty">Não foi possível carregar os grupos agora. Confira sua conexão e tente de novo em instantes.</p>';return;}
     render();
   }
   document.querySelectorAll('[data-group-filter]').forEach(b=>b.addEventListener('click',()=>{
@@ -1493,6 +1545,8 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     list.querySelectorAll('[data-rsvp]').forEach(b=>b.addEventListener('click',()=>toggleRsvp(b)));
   }
   async function load(){
+    const listEl=$m('meetupsList');
+    if(listEl&&!meetups.length)listEl.innerHTML=window.avoraSkeletonHtml('Carregando encontros...');
     try{
       const {data,error}=await avoraSupabase.from('meetups')
         .select('id,title,modality,city,place,starts_at,description,group_id')
@@ -1504,7 +1558,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
       myRsvps=new Set(session?(r.data||[]).filter(x=>x.user_id===session.user.id).map(x=>x.meetup_id):[]);
       const g=await avoraSupabase.from('activity_groups').select('id,name').eq('is_public',true).order('name');
       if(!g.error)$m('meetupGroup').innerHTML='<option value="">Sem grupo</option>'+(g.data||[]).map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join('');
-    }catch(e){meetups=[];}
+    }catch(e){meetups=[];window.avoraReportError('encontros',e);if(listEl)listEl.innerHTML='<p class="groups-empty">Não foi possível carregar os encontros agora. Confira sua conexão e tente de novo em instantes.</p>';return;}
     render();
   }
   async function toggleRsvp(btn){
@@ -1810,7 +1864,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     const {data:{user}}=await avoraSupabase.auth.getUser();
     if(!user)return 'nouser';
     const {data,error}=await avoraSupabase.from('profile_activities').insert({user_id:user.id,...pending}).select('id').single();
-    if(error)throw error;
+    if(error){window.avoraReportError('salvar-atividade',error);throw error}
     pending=null;clearProgress();
     return data?'saved':'none';
   }
