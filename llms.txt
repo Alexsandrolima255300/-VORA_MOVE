@@ -1,0 +1,29 @@
+# ÁVORA
+
+> Comunidade em movimento que conecta pessoas por corrida, caminhada e ciclismo, começando em Uberaba-MG. Faça parte desse movimento!
+
+Site oficial: https://avora-azure-six.vercel.app/
+Instagram: @avora_move (https://www.instagram.com/avora_move/)
+Idioma: português brasileiro (pt-BR)
+
+## O que é
+
+O ÁVORA é uma comunidade/plataforma para pessoas que correm, caminham ou pedalam encontrarem grupos, eventos, encontros e histórias. Não importa de onde você começa.
+
+## Funcionalidades
+
+- Grupos de corrida, caminhada e ciclismo: encontrar grupos públicos, entrar no grupo e criar um grupo.
+- Treinos e encontros criados pela comunidade, com confirmação de presença ("Vou participar").
+- Eventos: provas e eventos de corrida, caminhada e ciclismo em Uberaba e região.
+- Registro de atividade com GPS (corrida, caminhada ou ciclismo): distância, tempo, ritmo atual e médio (velocidade no ciclismo), percurso no mapa e imagem de compartilhamento da atividade.
+- Modo offline: o app abre sem internet depois da primeira abertura com internet, guarda o progresso da atividade no aparelho e envia quando a conexão volta.
+- App instalável (PWA): pode ser adicionado à tela inicial do celular pelo navegador, sem loja de aplicativos.
+- Perfil e evolução: histórico e estatísticas das atividades salvas.
+
+## Páginas
+
+- Início: https://avora-azure-six.vercel.app/
+- Eventos: https://avora-azure-six.vercel.app/eventos
+- Comunidade: https://avora-azure-six.vercel.app/comunidade
+- Perfil: https://avora-azure-six.vercel.app/perfil
+- Evolução: https://avora-azure-six.vercel.app/evolucao
