@@ -1995,7 +1995,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     }catch(e){st.textContent='Não deu para conectar o relógio agora. Confira se ele está transmitindo frequência cardíaca por Bluetooth.'}
   });
   // ---- Vídeo da rota --------------------------------------------------
-  let routeVideo=null,routeVideoBusy=false;
+  let routeVideo=null,routeVideoPromise=null;
   function mercator(lat,lon,z){const n=2**z*256;
     return{x:(lon+180)/360*n,y:(1-Math.log(Math.tan(lat*Math.PI/180)+1/Math.cos(lat*Math.PI/180))/Math.PI)/2*n}}
   async function loadSatelliteTiles(box){
@@ -2194,17 +2194,37 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
       if(t<1)requestAnimationFrame(frame);else res()};
       requestAnimationFrame(frame)});
     rec.stop();await done;
-    const type=mime||'video/webm';
+    // Tipo limpo, sem ";codecs=...": com o parâmetro, o canShare do
+    // Android recusa o arquivo e o compartilhamento não abre.
+    const type=(mime||'video/webm').split(';')[0];
     return{blob:new Blob(chunks,{type}),ext:type.includes('mp4')?'mp4':'webm'};
   }
-  async function ensureRouteVideo(){
-    if(routeVideo)return routeVideo;
-    if(routeVideoBusy)throw new Error('gerando');
-    routeVideoBusy=true;
+  // O vídeo é pré-gerado assim que a aba de conclusão abre. Motivo:
+  // navigator.share só abre logo após o toque (ativação transitória);
+  // gerar os ~8s depois do clique fazia o share falhar em silêncio.
+  // Com o arquivo pronto, o toque compartilha na hora.
+  function setVideoButtons(state){
+    const share=$('gpsShareVideo'),dl=$('gpsDownloadVideo');
+    if(state==='gerando'){share.disabled=true;dl.disabled=true;
+      share.textContent='Gerando vídeo...';dl.textContent='Gerando...'}
+    else{share.disabled=false;dl.disabled=false;
+      share.textContent='Compartilhar vídeo da rota';dl.textContent='Salvar vídeo'}
+  }
+  function ensureRouteVideo(){
+    if(routeVideo)return Promise.resolve(routeVideo);
+    if(routeVideoPromise)return routeVideoPromise;
+    setVideoButtons('gerando');
     $('sumStatus').textContent='Gerando vídeo da rota (uns 8 segundos)...';
-    try{routeVideo=await makeRouteVideo();
-      $('sumStatus').textContent='Vídeo da rota pronto! 💚';return routeVideo}
-    finally{routeVideoBusy=false}
+    routeVideoPromise=makeRouteVideo().then(v=>{routeVideo=v;
+      $('sumStatus').textContent='Vídeo da rota pronto! 💚';return v})
+      .catch(e=>{routeVideoPromise=null;throw e})
+      .finally(()=>setVideoButtons('pronto'));
+    return routeVideoPromise;
+  }
+  function preGenerateRouteVideo(){
+    if(points.length<2||!window.MediaRecorder)return;
+    ensureRouteVideo().catch(()=>{$('sumStatus').textContent=
+      'Não deu para gerar o vídeo neste aparelho. A imagem PNG continua disponível.'});
   }
   $('gpsDownloadVideo').addEventListener('click',async()=>{
     try{const v=await ensureRouteVideo();
@@ -2217,7 +2237,9 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     try{const v=await ensureRouteVideo();
       const file=new File([v.blob],'avora-rota.'+v.ext,{type:v.blob.type});
       if(navigator.canShare&&navigator.canShare({files:[file]})){
-        try{await navigator.share({files:[file],title:'Minha rota no ÁVORA',text:'Faça parte desse movimento! @avora_move'})}catch(e){}
+        try{await navigator.share({files:[file],title:'Minha rota no ÁVORA',text:'Faça parte desse movimento! @avora_move'})}
+        catch(e){if(e&&e.name!=='AbortError')
+          $('sumStatus').textContent='Vídeo pronto! Toque de novo em Compartilhar vídeo da rota.'}
       }else{const a=document.createElement('a');a.href=URL.createObjectURL(v.blob);
         a.download='avora-rota.'+v.ext;a.click();
         $('sumStatus').textContent='Vídeo baixado: poste nos stories.'}
@@ -2246,7 +2268,8 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
   // Aba de conclusão desce cobrindo a tela: prévia em cima, botões
   // embaixo e nenhum mapa normal atrás.
   function showSummary(){const s=$('gpsSummary');s.classList.remove('gps-sheet-open');
-    s.hidden=false;s.scrollTop=0;void s.offsetWidth;s.classList.add('gps-sheet-open')}
+    s.hidden=false;s.scrollTop=0;void s.offsetWidth;s.classList.add('gps-sheet-open');
+    preGenerateRouteVideo()}
   $('gpsFinish').addEventListener('click',()=>{
     if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;clearInterval(timer);wakeLock?.release().catch(()=>{});closeActivityNotification();
     const km=distanceM/1000,names={corrida:'Corrida',caminhada:'Caminhada',ciclismo:'Pedal'};
@@ -2254,7 +2277,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     pending={activity_type:mode,title:names[mode]+' com GPS',activity_date:new Date().toISOString().slice(0,10),distance_km:Number(km.toFixed(2)),duration_minutes:Math.max(1,Math.round(elapsed/60)),notes:'Registrado com GPS · ritmo '+paceText(km)+(mode==='ciclismo'?'':' /km')
       +(splitsNow.length?' · splits: '+splitsNow.map(sp=>sp.label+' '+splitValue(sp)).join(', '):'')
       +(hrNow?' · bpm médio '+hrNow.avg+' · máx '+hrNow.max:'')};
-    routeVideo=null;renderSplits();renderBpmSummary();
+    routeVideo=null;routeVideoPromise=null;renderSplits();renderBpmSummary();
     $('gpsTitle').value=pending.title;
     $('sumDistance').textContent=km.toFixed(2).replace('.',',')+' km';
     $('sumTime').textContent=fmtTime(elapsed);
@@ -2331,7 +2354,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
       $('sumTime').textContent=fmtTime(elapsed);
       $('sumPace').textContent=paceText(distanceM/1000);
       $('sumPaceLabel').textContent=mode==='ciclismo'?'Velocidade média':'Ritmo /km';
-      $('sumStatus').textContent='Atividade recuperada neste aparelho.';routeVideo=null;renderSplits();renderBpmSummary();
+      $('sumStatus').textContent='Atividade recuperada neste aparelho.';routeVideo=null;routeVideoPromise=null;renderSplits();renderBpmSummary();
       showSummary();refreshShare();
         return;
     }
