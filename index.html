@@ -1999,11 +1999,13 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     let z=17,proj=null;
     for(;z>=12;z--){const a=mercator(Math.max(...lats),Math.min(...lons),z),
       b=mercator(Math.min(...lats),Math.max(...lons),z);
-      if(b.x-a.x<=box.w-70&&b.y-a.y<=box.h-70){proj={a,b};break}}
+      // Rota cabe na faixa central livre: logo no topo e métricas embaixo
+      // ficam sobrepostos ao mapa em tela cheia.
+      if(b.x-a.x<=box.w-110&&b.y-a.y<=box.h-600){proj={a,b};break}}
     if(!proj){z=12;proj={a:mercator(Math.max(...lats),Math.min(...lons),z),
       b:mercator(Math.min(...lats),Math.max(...lons),z)}}
     const cx=(proj.a.x+proj.b.x)/2,cy=(proj.a.y+proj.b.y)/2;
-    const originX=cx-box.w/2,originY=cy-box.h/2;
+    const originX=cx-box.w/2,originY=cy-(box.y+box.h/2-90);
     const tiles=[];
     const tx0=Math.floor(originX/256),tx1=Math.floor((originX+box.w)/256);
     const ty0=Math.floor(originY/256),ty1=Math.floor((originY+box.h)/256);
@@ -2026,7 +2028,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     const W=720,H=1280,c=document.createElement('canvas');c.width=W;c.height=H;
     const x=c.getContext('2d');
     const rr=(a,b,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h)};
-    const box={x:40,y:270,w:640,h:540};
+    const box={x:0,y:0,w:W,h:H};
     let sat=null;try{sat=await loadSatelliteTiles(box)}catch(e){}
     let px;
     if(sat)px=sat.px;
@@ -2034,8 +2036,8 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
       const minLat=Math.min(...lats),maxLat=Math.max(...lats),minLon=Math.min(...lons),maxLon=Math.max(...lons);
       const kx=Math.cos((minLat+maxLat)/2*Math.PI/180);
       const spanX=Math.max((maxLon-minLon)*kx,0.0001),spanY=Math.max(maxLat-minLat,0.0001);
-      const scale=Math.min((box.w-80)/spanX,(box.h-80)/spanY);
-      const ox=box.x+(box.w-spanX*scale)/2,oy=box.y+(box.h-spanY*scale)/2;
+      const scale=Math.min((box.w-110)/spanX,(box.h-600)/spanY);
+      const ox=box.x+(box.w-spanX*scale)/2,oy=box.y+box.h/2-90-spanY*scale/2;
       px=p=>[ox+(p.lon-minLon)*kx*scale,oy+(maxLat-p.lat)*scale];}
     const cum=[0];for(let i=1;i<points.length;i++)
       cum.push(cum[i-1]+Math.min(haversine(points[i-1],points[i]),200));
@@ -2048,20 +2050,11 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
         return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}}
       return px(points[points.length-1])}
     function draw(prog){
-      x.fillStyle='#080A09';x.fillRect(0,0,W,H);
-      x.fillStyle='#CBFC40';x.save();x.translate(48,44);x.scale(1.05,1.05);
-      x.fill(new Path2D('M0 65.6 L20.5 0 L37.2 0 L59 65.6 L44 65.6 L28.8 18 L15 65.6 Z M41.6 2.4 L56.6 2.4 L71.2 47 L86 2.4 L101 2.4 L79 65.6 L63.5 65.6 Z'));x.restore();
-      x.textBaseline='middle';x.textAlign='left';
-      x.fillStyle='#fff';x.font='950 52px system-ui,Arial';x.fillText('ÁVORA',172,72);
-      x.fillStyle='#CBFC40';x.font='700 27px system-ui,Arial';
-      x.fillText(names[mode]+' · '+new Date().toLocaleDateString('pt-BR'),174,118);
-      if(hr){x.fillStyle='#fff';x.font='800 27px system-ui,Arial';
-        x.fillText('❤️ '+hr.avg+' bpm',174,158)}
-      x.save();rr(box.x,box.y,box.w,box.h,24);x.clip();
-      x.fillStyle='#10150f';x.fillRect(box.x,box.y,box.w,box.h);
+      // Mapa de satélite em tela cheia; logo, métricas e splits sobrepostos.
+      x.fillStyle='#10150f';x.fillRect(0,0,W,H);
       if(sat)sat.tiles.forEach(t=>{if(t.img.complete&&t.img.naturalWidth)
         x.drawImage(t.img,t.dx,t.dy,256,256)});
-      x.fillStyle='rgba(8,10,9,.35)';x.fillRect(box.x,box.y,box.w,box.h);
+      x.fillStyle='rgba(8,10,9,.22)';x.fillRect(0,0,W,H);
       const pathUpTo=d=>{x.beginPath();let started=false;
         for(let i=0;i<points.length;i++){if(cum[i]>d)break;
           const[a,b]=px(points[i]);started?x.lineTo(a,b):x.moveTo(a,b);started=true}
@@ -2081,37 +2074,59 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
         const label='KM '+kmDone+' · '+splitValue(splits[kmDone-1]);
         x.font='900 26px system-ui,Arial';
         const w=x.measureText(label).width+34;
-        const bx=Math.min(Math.max(mx-w/2,box.x+10),box.x+box.w-w-10);
-        const by=Math.max(my-64,box.y+10);
+        const bx=Math.min(Math.max(mx-w/2,12),W-w-12);
+        const by=Math.min(Math.max(my-64,196),H-470);
         x.fillStyle='rgba(8,10,9,.88)';rr(bx,by,w,44,22);x.fill();
-        x.fillStyle='#CBFC40';x.textAlign='center';x.fillText(label,bx+w/2,by+23);x.textAlign='left';
+        x.fillStyle='#CBFC40';x.textAlign='center';x.textBaseline='middle';
+        x.fillText(label,bx+w/2,by+23);x.textAlign='left';
       }
-      x.restore();
-      if(sat){x.fillStyle='rgba(255,255,255,.65)';x.font='600 16px system-ui,Arial';
-        x.textAlign='right';x.fillText('Esri World Imagery',box.x+box.w-8,box.y+box.h-14);x.textAlign='left'}
+      // Gradientes p/ leitura do que vai sobreposto ao mapa.
+      let grad=x.createLinearGradient(0,0,0,280);
+      grad.addColorStop(0,'rgba(5,7,6,.82)');grad.addColorStop(1,'rgba(5,7,6,0)');
+      x.fillStyle=grad;x.fillRect(0,0,W,280);
+      grad=x.createLinearGradient(0,H-520,0,H);
+      grad.addColorStop(0,'rgba(5,7,6,0)');grad.addColorStop(.45,'rgba(5,7,6,.72)');
+      grad.addColorStop(1,'rgba(5,7,6,.94)');
+      x.fillStyle=grad;x.fillRect(0,H-520,W,520);
+      x.textBaseline='middle';x.textAlign='left';
+      x.shadowColor='rgba(0,0,0,.65)';x.shadowBlur=10;
+      x.fillStyle='#CBFC40';x.save();x.translate(44,40);x.scale(1.05,1.05);
+      x.fill(new Path2D('M0 65.6 L20.5 0 L37.2 0 L59 65.6 L44 65.6 L28.8 18 L15 65.6 Z M41.6 2.4 L56.6 2.4 L71.2 47 L86 2.4 L101 2.4 L79 65.6 L63.5 65.6 Z'));x.restore();
+      x.fillStyle='#fff';x.font='950 52px system-ui,Arial';x.fillText('ÁVORA',168,68);
+      x.fillStyle='#CBFC40';x.font='700 27px system-ui,Arial';
+      x.fillText(names[mode]+' · '+new Date().toLocaleDateString('pt-BR'),170,114);
+      if(hr){x.fillStyle='#fff';x.font='800 27px system-ui,Arial';
+        x.fillText('❤️ '+hr.avg+' bpm',170,154)}
+      x.shadowBlur=0;
+      if(sat){x.fillStyle='rgba(255,255,255,.55)';x.font='600 14px system-ui,Arial';
+        x.textAlign='right';x.fillText('Esri World Imagery',W-12,H-12);x.textAlign='left'}
       const kmNow=(distanceM*prog)/1000,tNow=elapsed*prog;
       const paceNow=kmNow>0.02&&tNow>3?(mode==='ciclismo'
         ?(kmNow/(tNow/3600)).toFixed(1).replace('.',',')+' km/h'
         :fmtPaceSec(tNow/kmNow)+' /km'):'--';
       const stats=[[kmNow.toFixed(2).replace('.',',')+' km','Distância'],
         [fmtTime(tNow),'Tempo'],[paceNow,mode==='ciclismo'?'Velocidade':'Ritmo médio']];
-      x.textAlign='center';
+      x.textAlign='center';x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=12;
       stats.forEach(([v,l],i)=>{const cx=130+i*230;
-        x.fillStyle=i===0?'#CBFC40':'#fff';x.font='950 46px system-ui,Arial';x.fillText(v,cx,885);
-        x.fillStyle='rgba(255,255,255,.85)';x.font='700 23px system-ui,Arial';x.fillText(l,cx,928)});
+        x.fillStyle=i===0?'#CBFC40':'#fff';x.font='950 46px system-ui,Arial';x.fillText(v,cx,958);
+        x.fillStyle='rgba(255,255,255,.88)';x.font='700 23px system-ui,Arial';x.fillText(l,cx,1000)});
+      x.shadowBlur=0;
       const shown=splits.slice(0,8);
       shown.forEach((sp,i)=>{const col=i%4,row=Math.floor(i/4);
-        const cx=48+col*162,cy=965+row*92;
+        const cx=48+col*162,cy=1028+row*86;
         const active=dNow>=(i+1)*1000||prog>=1;
-        x.fillStyle=active?'rgba(203,252,64,.16)':'rgba(255,255,255,.06)';
-        rr(cx,cy,150,80,16);x.fill();
-        x.fillStyle='#b7beb6';x.font='800 19px system-ui,Arial';x.fillText(sp.label,cx+75,cy+24);
+        x.fillStyle=active?'rgba(203,252,64,.20)':'rgba(8,10,9,.55)';
+        rr(cx,cy,150,74,16);x.fill();
+        x.strokeStyle=active?'rgba(203,252,64,.55)':'rgba(255,255,255,.22)';
+        x.lineWidth=1.5;x.stroke();
+        x.fillStyle='#cfd6ce';x.font='800 19px system-ui,Arial';x.fillText(sp.label,cx+75,cy+23);
         x.fillStyle=active?'#CBFC40':'#fff';x.font='950 25px system-ui,Arial';
-        x.fillText(splitValue(sp),cx+75,cy+56)});
-      x.fillStyle='#CBFC40';x.font='900 29px system-ui,Arial';
-      x.fillText('Faça parte desse movimento!',W/2,1185);
-      x.fillStyle='rgba(255,255,255,.9)';x.font='700 25px system-ui,Arial';
-      x.fillText('@avora_move',W/2,1228);x.textAlign='left';
+        x.fillText(splitValue(sp),cx+75,cy+52)});
+      x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=10;
+      x.fillStyle='#CBFC40';x.font='900 28px system-ui,Arial';
+      x.fillText('Faça parte desse movimento!',W/2,1212);
+      x.fillStyle='rgba(255,255,255,.92)';x.font='700 24px system-ui,Arial';
+      x.fillText('@avora_move',W/2,1248);x.shadowBlur=0;x.textAlign='left';
     }
     const mimes=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm'];
     const mime=mimes.find(m=>MediaRecorder.isTypeSupported(m))||'';
