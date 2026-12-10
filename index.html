@@ -1732,9 +1732,20 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     <button type="button" class="pill" id="gpsDiscard" style="min-width:110px;padding:16px 22px;font-size:1rem;background:rgba(8,10,9,.85);color:#fff;border:1px solid #64705f">Descartar</button>
   </div>
 </div>
-  <div id="gpsSummary" hidden style="position:absolute;left:0;right:0;bottom:0;z-index:700;background:#0d100e;border-top:2px solid #CBFC40;border-radius:24px 24px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -18px 50px rgba(0,0,0,.6)">
+  <style>
+    @keyframes gpsSheetDown{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+    #gpsSummary{position:fixed!important;top:0;left:0;right:0;bottom:0;width:100%;height:100dvh;max-height:100dvh;z-index:900;background:#080A09;overflow-y:auto;overscroll-behavior:contain}
+    #gpsSummary[hidden]{display:none!important}
+    #gpsSummary.gps-sheet-open{animation:gpsSheetDown .55s cubic-bezier(.22,1,.36,1) both}
+  </style>
+  <div id="gpsSummary" hidden style="position:fixed;inset:0;z-index:900;background:#080A09;overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom))">
+    <div style="max-width:560px;margin:0 auto">
     <div style="display:flex;align-items:center;gap:10px"><svg class="summary-logo" viewBox="0 0 101 66" role="img" aria-label="ÁVORA" style="height:26px;width:auto;display:block"><path d="M0 65.6 L20.5 0 L37.2 0 L59 65.6 L44 65.6 L28.8 18 L15 65.6 Z M41.6 2.4 L56.6 2.4 L71.2 47 L86 2.4 L101 2.4 L79 65.6 L63.5 65.6 Z" fill="#CBFC40"/></svg><strong style="color:#fff;font-size:1.15rem">Atividade concluída</strong></div>
-    <input id="gpsTitle" type="text" maxlength="80" style="width:100%;margin:14px 0;padding:13px 14px;border-radius:12px;border:1px solid #3a423a;background:#151a16;color:#fff;font:inherit;font-weight:750">
+    <div style="background:radial-gradient(120% 90% at 50% 0%,#1c2a16 0%,#0d100e 70%);border:1px solid #3a423a;border-radius:20px;padding:14px;margin:14px 0 12px;text-align:center">
+      <img id="sharePreview" alt="Prévia da atividade com percurso, distância, tempo e ritmo" style="max-width:100%;max-height:46dvh;border-radius:12px">
+      <div style="color:#b7beb6;font-size:.78rem;margin-top:8px">Prévia da imagem PNG com fundo transparente, pronta para postar sobre sua foto</div>
+    </div>
+    <input id="gpsTitle" type="text" maxlength="80" style="width:100%;margin:0 0 14px;padding:13px 14px;border-radius:12px;border:1px solid #3a423a;background:#151a16;color:#fff;font:inherit;font-weight:750">
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-bottom:14px">
       <div><strong id="sumDistance" style="display:block;font-size:1.6rem;color:#CBFC40">0,00 km</strong><span style="color:#b7beb6;font-size:.78rem">Distância</span></div>
       <div><strong id="sumTime" style="display:block;font-size:1.6rem;color:#fff">00:00</strong><span style="color:#b7beb6;font-size:.78rem">Tempo</span></div>
@@ -1743,20 +1754,17 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     <p id="sumBpm" hidden style="color:#fff;font-size:.9rem;font-weight:800;text-align:center;margin:0 0 10px"></p>
     <div id="sumSplits" hidden style="margin:0 0 12px"></div>
     <p id="sumStatus" role="status" aria-live="polite" style="color:#b7beb6;font-size:.85rem;text-align:center;margin:0 0 12px"></p>
-    <div style="background:repeating-conic-gradient(#1a201b 0% 25%,#121612 0% 50%) 0 0/22px 22px;border:1px solid #3a423a;border-radius:16px;padding:10px;margin-bottom:12px;text-align:center">
-      <img id="sharePreview" alt="Imagem da atividade com percurso, distância, tempo e ritmo, fundo transparente" style="max-width:100%;max-height:300px;border-radius:8px">
-      <div style="color:#b7beb6;font-size:.78rem;margin-top:6px">Imagem PNG com fundo transparente, pronta para postar sobre sua foto</div>
+    <button type="button" class="pill" id="gpsSave" style="width:100%;padding:16px;font-size:1.05rem;margin-bottom:10px">Salvar atividade</button>
+    <div style="display:flex;gap:10px;margin-bottom:10px">
+      <button type="button" class="pill" id="gpsShareVideo" style="flex:1;padding:14px">Compartilhar vídeo da rota</button>
+      <button type="button" id="gpsDownloadVideo" style="flex:1;padding:14px;border-radius:999px;background:transparent;color:#fff;border:1px solid #64705f;font-weight:800;cursor:pointer">Salvar vídeo</button>
     </div>
     <div style="display:flex;gap:10px;margin-bottom:10px">
       <button type="button" class="pill" id="gpsShare" style="flex:1;padding:14px">Compartilhar imagem</button>
-      <button type="button" id="gpsDownload" style="flex:1;padding:14px;border-radius:999px;background:transparent;color:#fff;border:1px solid #64705f;font-weight:800;cursor:pointer">Baixar PNG</button>
+      <button type="button" id="gpsDownload" style="flex:1;padding:14px;border-radius:999px;background:transparent;color:#fff;border:1px solid #64705f;font-weight:800;cursor:pointer">Salvar imagem</button>
     </div>
-    <div style="display:flex;gap:10px;margin-bottom:10px">
-      <button type="button" class="pill" id="gpsShareVideo" style="flex:1;padding:14px">Compartilhar vídeo da rota</button>
-      <button type="button" id="gpsDownloadVideo" style="flex:1;padding:14px;border-radius:999px;background:transparent;color:#fff;border:1px solid #64705f;font-weight:800;cursor:pointer">Baixar vídeo</button>
+    <button type="button" id="gpsSummaryDiscard" style="width:100%;padding:13px;border-radius:999px;background:transparent;color:#fff;border:1px solid #64705f;font-weight:800;cursor:pointer">Descartar</button>
     </div>
-    <button type="button" class="pill" id="gpsSave" style="width:100%;padding:16px;font-size:1.05rem">Salvar atividade</button>
-    <button type="button" id="gpsSummaryDiscard" style="width:100%;margin-top:10px;padding:13px;border-radius:999px;background:transparent;color:#fff;border:1px solid #64705f;font-weight:800;cursor:pointer">Descartar</button>
   </div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -1872,11 +1880,11 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
   function makeShareImage(){
     const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;
     const x=c.getContext('2d');x.clearRect(0,0,W,H);
-    x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=18;x.shadowOffsetY=4;
+    x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=cfg.light?0:18;x.shadowOffsetY=4;
     // logo AV + nome
     x.fillStyle='#CBFC40';x.save();x.translate(70,72);x.scale(1.55,1.55);x.fill(new Path2D('M0 65.6 L20.5 0 L37.2 0 L59 65.6 L44 65.6 L28.8 18 L15 65.6 Z M41.6 2.4 L56.6 2.4 L71.2 47 L86 2.4 L101 2.4 L79 65.6 L63.5 65.6 Z'));x.restore();
-    x.shadowBlur=0;x.shadowOffsetY=0;x.textBaseline='middle';
-    x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=18;x.shadowOffsetY=4;
+    x.shadowBlur=cfg.light?0:0;x.shadowOffsetY=0;x.textBaseline='middle';
+    x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=cfg.light?0:18;x.shadowOffsetY=4;
     x.fillStyle='#fff';x.textAlign='left';x.font='950 76px system-ui,Arial';x.fillText('ÁVORA',252,112);
     x.font='700 34px system-ui,Arial';x.fillStyle='#CBFC40';
     const names={corrida:'Corrida',caminhada:'Caminhada',ciclismo:'Pedal'};
@@ -1989,7 +1997,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     }catch(e){st.textContent='Não deu para conectar o relógio agora. Confira se ele está transmitindo frequência cardíaca por Bluetooth.'}
   });
   // ---- Vídeo da rota --------------------------------------------------
-  let routeVideo=null,routeVideoBusy=false;
+  let routeVideo=null,routeVideoPromise=null,routeVideoFile=null;
   function mercator(lat,lon,z){const n=2**z*256;
     return{x:(lon+180)/360*n,y:(1-Math.log(Math.tan(lat*Math.PI/180)+1/Math.cos(lat*Math.PI/180))/Math.PI)/2*n}}
   async function loadSatelliteTiles(box){
@@ -2006,30 +2014,77 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
       b:mercator(Math.min(...lats),Math.max(...lons),z)}}
     const cx=(proj.a.x+proj.b.x)/2,cy=(proj.a.y+proj.b.y)/2;
     const originX=cx-box.w/2,originY=cy-(box.y+box.h/2-90);
+    // Tiles um nível acima do enquadramento: a câmera desce e dá zoom
+    // seguindo a rota sem o satélite virar borrão. Margem extra cobre a
+    // rotação da câmera rente ao chão sem revelar fundo vazio nas bordas.
+    const tz=Math.min(18,z+1),ts=2**(tz-z);
+    const ox2=originX*ts,oy2=originY*ts,margin=1;
     const tiles=[];
-    const tx0=Math.floor(originX/256),tx1=Math.floor((originX+box.w)/256);
-    const ty0=Math.floor(originY/256),ty1=Math.floor((originY+box.h)/256);
+    const tx0=Math.floor(ox2/256)-margin,tx1=Math.floor((ox2+box.w*ts)/256)+margin;
+    const ty0=Math.floor(oy2/256)-margin,ty1=Math.floor((oy2+box.h*ts)/256)+margin;
     const jobs=[];
     for(let tx=tx0;tx<=tx1;tx++)for(let ty=ty0;ty<=ty1;ty++){
       const img=new Image();img.crossOrigin='anonymous';
       const job=new Promise(res=>{img.onload=()=>res(true);img.onerror=()=>res(false);
         setTimeout(()=>res(false),4500)});
-      img.src='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/'+z+'/'+ty+'/'+tx;
-      tiles.push({img,dx:box.x+tx*256-originX,dy:box.y+ty*256-originY});jobs.push(job);
+      img.src='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/'+tz+'/'+ty+'/'+tx;
+      tiles.push({img,dx:box.x+(tx*256-ox2)/ts,dy:box.y+(ty*256-oy2)/ts,size:256/ts});jobs.push(job);
     }
     await Promise.all(jobs);
     const px=p=>{const m=mercator(p.lat,p.lon,z);
       return[box.x+m.x-originX,box.y+m.y-originY]};
     return{tiles,px};
   }
+  // Geração do vídeo em escada de tentativas: aparelho que recusa o
+  // formato cheio (encoder MP4, memória, tiles) cai para versões leves
+  // em vez de falhar de vez. Cada tentativa valida o arquivo gerado.
   async function makeRouteVideo(){
     if(points.length<2)throw new Error('sem-rota');
-    if(!window.MediaRecorder)throw new Error('sem-recorder');
-    const W=720,H=1280,c=document.createElement('canvas');c.width=W;c.height=H;
+    if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)
+      throw new Error('sem-gravador');
+    const attempts=[
+      {W:720,H:1280,fps:30,bits:4000000,dur:8000,sat:true,light:false,
+       mimes:['video/mp4;codecs=avc1.640028','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','']},
+      {W:540,H:960,fps:24,bits:2200000,dur:7000,sat:true,light:true,
+       mimes:['video/webm;codecs=vp8','video/webm','video/mp4','']},
+      {W:540,H:960,fps:20,bits:1400000,dur:6000,sat:false,light:true,
+       mimes:['','video/webm','video/mp4']},
+      {W:360,H:640,fps:15,bits:700000,dur:5000,sat:false,light:true,mimes:['']}
+    ];
+    let lastErr=null;
+    for(let i=0;i<attempts.length;i++){
+      try{
+        if(i>0)$('sumStatus').textContent='Gerando versão leve do vídeo da rota...';
+        return await recordRouteVideo(attempts[i]);
+      }catch(e){lastErr=e;console.warn('vídeo da rota, tentativa '+(i+1)+' falhou',e)}
+    }
+    throw lastErr||new Error('sem-video');
+  }
+  async function recordRouteVideo(cfg){
+    // Cena sempre desenhada em 720x1280; o canvas real pode ser menor
+    // nas tentativas leves (escala aplicada no início de cada draw).
+    const W=720,H=1280,c=document.createElement('canvas');c.width=cfg.W;c.height=cfg.H;
+    c.setAttribute('aria-hidden','true');
+    c.style.cssText='position:fixed;left:-10000px;top:0;pointer-events:none';
+    document.body.appendChild(c);
     const x=c.getContext('2d');
     const rr=(a,b,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h)};
     const box={x:0,y:0,w:W,h:H};
-    let sat=null;try{sat=await loadSatelliteTiles(box)}catch(e){}
+    let sat=null;if(cfg.sat){try{sat=await loadSatelliteTiles(box)}catch(e){}}
+    // Tiles pré-compostos num canvas único: desenhar ~100 imagens por
+    // quadro travava/derrubava a gravação em Android modesto. Se algum
+    // tile vier sem CORS e manchar o canvas, cai para o fundo escuro.
+    let satCanvas=null;const SAT_X=-360,SAT_Y=-320;
+    if(sat){try{
+      const sc=document.createElement('canvas');sc.width=1440;sc.height=1920;
+      const sx=sc.getContext('2d');sx.translate(-SAT_X,-SAT_Y);
+      let drawn=0;
+      sat.tiles.forEach(t=>{if(t.img.complete&&t.img.naturalWidth){
+        sx.drawImage(t.img,t.dx,t.dy,t.size,t.size);drawn++}});
+      if(!drawn)throw new Error('sem-tiles');
+      sx.getImageData(0,0,1,1);
+      satCanvas=sc;
+    }catch(e){sat=null;satCanvas=null}}
     let px;
     if(sat)px=sat.px;
     else{const lats=points.map(p=>p.lat),lons=points.map(p=>p.lon);
@@ -2043,39 +2098,84 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
       cum.push(cum[i-1]+Math.min(haversine(points[i-1],points[i]),200));
     const total=cum[cum.length-1]||distanceM||1;
     const splits=computeSplits(),hr=hrStats();
+    const stride=Math.max(1,Math.ceil(points.length/700));
+    const pathPts=[],pathCum=[];
+    for(let i=0;i<points.length;i+=stride){pathPts.push(points[i]);pathCum.push(cum[i])}
+    if(pathPts[pathPts.length-1]!==points[points.length-1]){
+      pathPts.push(points[points.length-1]);pathCum.push(cum[cum.length-1])}
     const names={corrida:'Corrida',caminhada:'Caminhada',ciclismo:'Pedal'};
     function pointAt(d){if(d<=0)return px(points[0]);
       for(let i=1;i<cum.length;i++){if(cum[i]>=d){const a=px(points[i-1]),b=px(points[i]);
         const f=cum[i]===cum[i-1]?0:(d-cum[i-1])/(cum[i]-cum[i-1]);
         return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}}
       return px(points[points.length-1])}
+    // Câmera: abre na rota inteira, desce dando zoom, segue rente ao chão
+    // com a direção do percurso para cima e abre de novo no final.
+    let camX=null,camY=null,camAng=0;
+    const clamp01=v=>Math.max(0,Math.min(1,v));
+    const smooth=v=>{v=clamp01(v);return v*v*(3-2*v)};
     function draw(prog){
+      x.setTransform(cfg.W/W,0,0,cfg.H/H,0,0);
+      const dNow=total*prog;
+      const[mx,my]=pointAt(dNow);
+      const descend=smooth(prog/0.16);            // descida inicial
+      const pullBack=smooth((prog-0.9)/0.1);      // abertura final
+      const low=descend*(1-pullBack);             // 1 = rente ao chão
+      const zoom=1+(2.7-1)*low+0.25*pullBack;
+      // Olha um pouco à frente do marcador, como quem voa atrás dele.
+      const[ax,ay]=pointAt(Math.min(total,dNow+Math.max(40,total*0.04)));
+      const targetX=W/2+(ax-W/2)*low,targetY=(H/2-90)+(ay-(H/2-90))*low;
+      if(camX===null||prog===0){camX=targetX;camY=targetY;camAng=0}
+      camX+=(targetX-camX)*0.14;camY+=(targetY-camY)*0.14;
+      let heading=camAng;
+      if(Math.hypot(ax-mx,ay-my)>2)heading=-Math.atan2(ay-my,ax-mx)-Math.PI/2;
+      while(heading>Math.PI)heading-=2*Math.PI;
+      while(heading<-Math.PI)heading+=2*Math.PI;
+      let dAng=heading-camAng;
+      while(dAng>Math.PI)dAng-=2*Math.PI;
+      while(dAng<-Math.PI)dAng+=2*Math.PI;
+      camAng+=dAng*0.08;
+      while(camAng>Math.PI)camAng-=2*Math.PI;
+      while(camAng<-Math.PI)camAng+=2*Math.PI;
+      const ang=camAng*low;
+      const anchorX=W/2,anchorY=H/2-90+(H*0.54-(H/2-90))*low;
       // Mapa de satélite em tela cheia; logo, métricas e splits sobrepostos.
       x.fillStyle='#10150f';x.fillRect(0,0,W,H);
-      if(sat)sat.tiles.forEach(t=>{if(t.img.complete&&t.img.naturalWidth)
-        x.drawImage(t.img,t.dx,t.dy,256,256)});
-      x.fillStyle='rgba(8,10,9,.22)';x.fillRect(0,0,W,H);
+      x.save();
+      x.translate(anchorX,anchorY);x.rotate(ang);x.scale(zoom,zoom);
+      x.translate(-camX,-camY);
+      if(satCanvas)x.drawImage(satCanvas,SAT_X,SAT_Y);
+      x.fillStyle='rgba(8,10,9,.22)';
+      x.fillRect(camX-W,camY-H,W*2,H*2);
       const pathUpTo=d=>{x.beginPath();let started=false;
-        for(let i=0;i<points.length;i++){if(cum[i]>d)break;
-          const[a,b]=px(points[i]);started?x.lineTo(a,b):x.moveTo(a,b);started=true}
+        for(let i=0;i<pathPts.length;i++){if(pathCum[i]>d)break;
+          const[a,b]=px(pathPts[i]);started?x.lineTo(a,b):x.moveTo(a,b);started=true}
         const[a,b]=pointAt(d);started?x.lineTo(a,b):x.moveTo(a,b)};
       x.lineJoin='round';x.lineCap='round';
-      x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=9;pathUpTo(total);x.stroke();
-      const dNow=total*prog;
-      x.strokeStyle='rgba(8,10,9,.85)';x.lineWidth=15;pathUpTo(dNow);x.stroke();
-      x.strokeStyle='#CBFC40';x.lineWidth=9;pathUpTo(dNow);x.stroke();
+      x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=9/zoom;pathUpTo(total);x.stroke();
+      x.strokeStyle='rgba(8,10,9,.85)';x.lineWidth=15/zoom;pathUpTo(dNow);x.stroke();
+      x.strokeStyle='#CBFC40';x.lineWidth=9/zoom;pathUpTo(dNow);x.stroke();
       const[sx,sy]=px(points[0]);
-      x.beginPath();x.arc(sx,sy,10,0,7);x.fillStyle='#fff';x.fill();
-      const[mx,my]=pointAt(dNow);
-      x.beginPath();x.arc(mx,my,13,0,7);x.fillStyle='#CBFC40';x.fill();
-      x.lineWidth=4;x.strokeStyle='#fff';x.stroke();
+      x.beginPath();x.arc(sx,sy,10/zoom,0,7);x.fillStyle='#fff';x.fill();
+      // Sombra e pulso no marcador reforçam a sensação de voo baixo.
+      x.beginPath();x.ellipse(mx,my+16/zoom,20/zoom,7/zoom,0,0,7);
+      x.fillStyle='rgba(0,0,0,.35)';x.fill();
+      x.beginPath();x.arc(mx,my,(13+5*Math.sin(prog*40))/zoom,0,7);
+      x.fillStyle='rgba(203,252,64,.28)';x.fill();
+      x.beginPath();x.arc(mx,my,13/zoom,0,7);x.fillStyle='#CBFC40';x.fill();
+      x.lineWidth=4/zoom;x.strokeStyle='#fff';x.stroke();
+      x.restore();
+      // Posição do marcador na tela, já com a câmera aplicada.
+      const cos=Math.cos(ang),sin=Math.sin(ang);
+      const smx=anchorX+((mx-camX)*cos-(my-camY)*sin)*zoom;
+      const smy=anchorY+((mx-camX)*sin+(my-camY)*cos)*zoom;
       const kmDone=Math.floor(dNow/1000);
       if(kmDone>=1&&splits[kmDone-1]){
         const label='KM '+kmDone+' · '+splitValue(splits[kmDone-1]);
         x.font='900 26px system-ui,Arial';
         const w=x.measureText(label).width+34;
-        const bx=Math.min(Math.max(mx-w/2,12),W-w-12);
-        const by=Math.min(Math.max(my-64,196),H-470);
+        const bx=Math.min(Math.max(smx-w/2,12),W-w-12);
+        const by=Math.min(Math.max(smy-64,196),H-470);
         x.fillStyle='rgba(8,10,9,.88)';rr(bx,by,w,44,22);x.fill();
         x.fillStyle='#CBFC40';x.textAlign='center';x.textBaseline='middle';
         x.fillText(label,bx+w/2,by+23);x.textAlign='left';
@@ -2089,7 +2189,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
       grad.addColorStop(1,'rgba(5,7,6,.94)');
       x.fillStyle=grad;x.fillRect(0,H-520,W,520);
       x.textBaseline='middle';x.textAlign='left';
-      x.shadowColor='rgba(0,0,0,.65)';x.shadowBlur=10;
+      x.shadowColor='rgba(0,0,0,.65)';x.shadowBlur=cfg.light?0:10;
       x.fillStyle='#CBFC40';x.save();x.translate(44,40);x.scale(1.05,1.05);
       x.fill(new Path2D('M0 65.6 L20.5 0 L37.2 0 L59 65.6 L44 65.6 L28.8 18 L15 65.6 Z M41.6 2.4 L56.6 2.4 L71.2 47 L86 2.4 L101 2.4 L79 65.6 L63.5 65.6 Z'));x.restore();
       x.fillStyle='#fff';x.font='950 52px system-ui,Arial';x.fillText('ÁVORA',168,68);
@@ -2097,7 +2197,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
       x.fillText(names[mode]+' · '+new Date().toLocaleDateString('pt-BR'),170,114);
       if(hr){x.fillStyle='#fff';x.font='800 27px system-ui,Arial';
         x.fillText('❤️ '+hr.avg+' bpm',170,154)}
-      x.shadowBlur=0;
+      x.shadowBlur=cfg.light?0:0;
       if(sat){x.fillStyle='rgba(255,255,255,.55)';x.font='600 14px system-ui,Arial';
         x.textAlign='right';x.fillText('Esri World Imagery',W-12,H-12);x.textAlign='left'}
       const kmNow=(distanceM*prog)/1000,tNow=elapsed*prog;
@@ -2106,11 +2206,11 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
         :fmtPaceSec(tNow/kmNow)+' /km'):'--';
       const stats=[[kmNow.toFixed(2).replace('.',',')+' km','Distância'],
         [fmtTime(tNow),'Tempo'],[paceNow,mode==='ciclismo'?'Velocidade':'Ritmo médio']];
-      x.textAlign='center';x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=12;
+      x.textAlign='center';x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=cfg.light?0:12;
       stats.forEach(([v,l],i)=>{const cx=130+i*230;
         x.fillStyle=i===0?'#CBFC40':'#fff';x.font='950 46px system-ui,Arial';x.fillText(v,cx,958);
         x.fillStyle='rgba(255,255,255,.88)';x.font='700 23px system-ui,Arial';x.fillText(l,cx,1000)});
-      x.shadowBlur=0;
+      x.shadowBlur=cfg.light?0:0;
       const shown=splits.slice(0,8);
       shown.forEach((sp,i)=>{const col=i%4,row=Math.floor(i/4);
         const cx=48+col*162,cy=1028+row*86;
@@ -2122,55 +2222,118 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
         x.fillStyle='#cfd6ce';x.font='800 19px system-ui,Arial';x.fillText(sp.label,cx+75,cy+23);
         x.fillStyle=active?'#CBFC40':'#fff';x.font='950 25px system-ui,Arial';
         x.fillText(splitValue(sp),cx+75,cy+52)});
-      x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=10;
+      x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=cfg.light?0:10;
       x.fillStyle='#CBFC40';x.font='900 28px system-ui,Arial';
       x.fillText('Faça parte desse movimento!',W/2,1212);
       x.fillStyle='rgba(255,255,255,.92)';x.font='700 24px system-ui,Arial';
-      x.fillText('@avora_move',W/2,1248);x.shadowBlur=0;x.textAlign='left';
+      x.fillText('@avora_move',W/2,1248);x.shadowBlur=cfg.light?0:0;x.textAlign='left';
     }
-    const mimes=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm'];
-    const mime=mimes.find(m=>MediaRecorder.isTypeSupported(m))||'';
-    const stream=c.captureStream(30);
-    const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000}:undefined);
-    const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-    const done=new Promise(res=>{rec.onstop=res});
-    draw(0);rec.start(200);
-    const DURATION=8000,t0=performance.now();
-    await new Promise(res=>{const frame=now=>{
-      const t=Math.min(1,(now-t0)/DURATION);
-      const prog=t<0.9?(t/0.9):1;
-      draw(prog*prog*(3-2*prog));
-      if(t<1)requestAnimationFrame(frame);else res()};
-      requestAnimationFrame(frame)});
-    rec.stop();await done;
-    const type=mime||'video/webm';
-    return{blob:new Blob(chunks,{type}),ext:type.includes('mp4')?'mp4':'webm'};
+    let lastErr=null;
+    for(const mime of cfg.mimes){
+      if(mime){try{if(!MediaRecorder.isTypeSupported(mime))continue}catch(e){continue}}
+      let rec=null,stream=null;
+      try{
+        stream=c.captureStream(cfg.fps);
+        const opts={videoBitsPerSecond:cfg.bits};if(mime)opts.mimeType=mime;
+        rec=new MediaRecorder(stream,opts);
+      }catch(e){lastErr=e;
+        if(stream)stream.getTracks().forEach(t=>t.stop());continue}
+      const chunks=[];let recErr=null;
+      rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+      rec.onerror=e=>{recErr=(e&&e.error)||new Error('gravador')};
+      const stopped=new Promise(res=>{rec.onstop=res});
+      camX=null;camY=null;camAng=0;
+      const t0=performance.now();
+      try{
+        draw(0);
+        rec.start(250);
+        await new Promise(res=>{const frame=()=>{
+          const t=Math.min(1,(performance.now()-t0)/cfg.dur);
+          const prog=t<0.9?(t/0.9):1;
+          draw(prog*prog*(3-2*prog));
+          if(t<1){if(document.hidden)setTimeout(frame,120);
+            else requestAnimationFrame(frame)}else res()};
+          requestAnimationFrame(frame)});
+        if(rec.state!=='inactive')rec.stop();
+        await Promise.race([stopped,new Promise((_,rej)=>
+          setTimeout(()=>rej(new Error('gravador-travou')),4000))]);
+      }catch(e){lastErr=e;
+        try{if(rec.state!=='inactive')rec.stop()}catch(_){}
+        if(stream)stream.getTracks().forEach(t=>t.stop());
+        // Falha rápida (formato recusado): tenta o próximo formato.
+        // Falha depois de gravar: sobe p/ próxima tentativa leve.
+        if(performance.now()-t0>1500)break;
+        continue}
+      if(stream)stream.getTracks().forEach(t=>t.stop());
+      if(recErr){lastErr=recErr;break}
+      // Tipo limpo, sem ";codecs=...": com o parâmetro, o canShare do
+      // Android recusa o arquivo e o compartilhamento não abre.
+      const type=(rec.mimeType||mime||'video/webm').split(';')[0];
+      const blob=new Blob(chunks,{type});
+      if(blob.size<10000){lastErr=new Error('video-vazio');break}
+      c.remove();
+      return{blob,ext:type.includes('mp4')?'mp4':'webm'};
+    }
+    c.remove();
+    throw lastErr||new Error('sem-formato');
   }
-  async function ensureRouteVideo(){
-    if(routeVideo)return routeVideo;
-    if(routeVideoBusy)throw new Error('gerando');
-    routeVideoBusy=true;
+  // O vídeo é pré-gerado assim que a aba de conclusão abre. Motivo:
+  // navigator.share só abre logo após o toque (ativação transitória);
+  // gerar os ~8s depois do clique fazia o share falhar em silêncio.
+  // Com o arquivo pronto, o toque compartilha na hora.
+  function setVideoButtons(state){
+    const share=$('gpsShareVideo'),dl=$('gpsDownloadVideo');
+    if(state==='gerando'){share.disabled=true;dl.disabled=true;
+      share.textContent='Gerando vídeo...';dl.textContent='Gerando...'}
+    else{share.disabled=false;dl.disabled=false;
+      share.textContent='Compartilhar vídeo da rota';dl.textContent='Salvar vídeo'}
+  }
+  function ensureRouteVideo(){
+    if(routeVideo)return Promise.resolve(routeVideo);
+    if(routeVideoPromise)return routeVideoPromise;
+    setVideoButtons('gerando');
     $('sumStatus').textContent='Gerando vídeo da rota (uns 8 segundos)...';
-    try{routeVideo=await makeRouteVideo();
-      $('sumStatus').textContent='Vídeo da rota pronto! 💚';return routeVideo}
-    finally{routeVideoBusy=false}
+    routeVideoPromise=makeRouteVideo().then(v=>{routeVideo=v;
+      routeVideoFile=new File([v.blob],'avora-rota.'+v.ext,{type:v.blob.type});
+      $('sumStatus').textContent='Vídeo da rota pronto! 💚';return v})
+      .catch(e=>{routeVideoPromise=null;throw e})
+      .finally(()=>setVideoButtons('pronto'));
+    return routeVideoPromise;
+  }
+  function videoErrorMessage(e){
+    const code=String((e&&e.name)||(e&&e.message)||'erro').slice(0,40);
+    return 'Não deu para gerar o vídeo neste aparelho ('+code+'). '+
+      'A imagem PNG continua disponível. Se puder, tente pelo Chrome atualizado.';
+  }
+  function preGenerateRouteVideo(){
+    if(points.length<2)return;
+    if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){
+      $('sumStatus').textContent=videoErrorMessage(new Error('sem-gravador'));return}
+    ensureRouteVideo().catch(e=>{$('sumStatus').textContent=videoErrorMessage(e)});
   }
   $('gpsDownloadVideo').addEventListener('click',async()=>{
     try{const v=await ensureRouteVideo();
       const a=document.createElement('a');a.href=URL.createObjectURL(v.blob);
       a.download='avora-rota.'+v.ext;a.click();
       setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-    }catch(e){$('sumStatus').textContent='Não deu para gerar o vídeo neste aparelho. A imagem PNG continua disponível.'}
+    }catch(e){$('sumStatus').textContent=videoErrorMessage(e)}
   });
-  $('gpsShareVideo').addEventListener('click',async()=>{
-    try{const v=await ensureRouteVideo();
-      const file=new File([v.blob],'avora-rota.'+v.ext,{type:v.blob.type});
-      if(navigator.canShare&&navigator.canShare({files:[file]})){
-        try{await navigator.share({files:[file],title:'Minha rota no ÁVORA',text:'Faça parte desse movimento! @avora_move'})}catch(e){}
-      }else{const a=document.createElement('a');a.href=URL.createObjectURL(v.blob);
-        a.download='avora-rota.'+v.ext;a.click();
-        $('sumStatus').textContent='Vídeo baixado: poste nos stories.'}
-    }catch(e){$('sumStatus').textContent='Não deu para gerar o vídeo neste aparelho. A imagem PNG continua disponível.'}
+  // Share SÍNCRONO no toque: nenhum await antes do navigator.share,
+  // senão a ativação do toque expira e a folha não abre no Android.
+  // Só {files}: title/text junto com arquivo faz o Android recusar.
+  $('gpsShareVideo').addEventListener('click',()=>{
+    const file=routeVideoFile;
+    if(!file){ensureRouteVideo().then(()=>{$('sumStatus').textContent='Vídeo pronto! Toque de novo em Compartilhar vídeo da rota.'})
+      .catch(e=>{$('sumStatus').textContent=videoErrorMessage(e)});return}
+    if(navigator.share){
+      navigator.share({files:[file]}).catch(e=>{
+        if(e&&e.name==='AbortError')return;
+        const a=document.createElement('a');a.href=URL.createObjectURL(routeVideo.blob);
+        a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+        $('sumStatus').textContent='Compartilhar não abriu neste aparelho: vídeo baixado, poste nos stories.'});
+    }else{const a=document.createElement('a');a.href=URL.createObjectURL(routeVideo.blob);
+      a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+      $('sumStatus').textContent='Vídeo baixado: poste nos stories.'}
   });
   async function refreshShare(){
     shareBlob=await makeShareImage();
@@ -2192,6 +2355,13 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
       $('sumStatus').textContent='Imagem baixada: poste sobre sua foto nos stories.';
     }
   });
+  // Aba de conclusão desce cobrindo a tela: prévia em cima, botões
+  // embaixo e nenhum mapa normal atrás.
+  function showSummary(){const s=$('gpsSummary');s.classList.remove('gps-sheet-open');
+    s.hidden=false;s.scrollTop=0;void s.offsetWidth;s.classList.add('gps-sheet-open');
+    // Terminou de descer: mapa sai de trás da aba de vez.
+    setTimeout(()=>{if(!s.hidden)$('gpsOverlay').hidden=true},600);
+    preGenerateRouteVideo()}
   $('gpsFinish').addEventListener('click',()=>{
     if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;clearInterval(timer);wakeLock?.release().catch(()=>{});closeActivityNotification();
     const km=distanceM/1000,names={corrida:'Corrida',caminhada:'Caminhada',ciclismo:'Pedal'};
@@ -2199,17 +2369,16 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     pending={activity_type:mode,title:names[mode]+' com GPS',activity_date:new Date().toISOString().slice(0,10),distance_km:Number(km.toFixed(2)),duration_minutes:Math.max(1,Math.round(elapsed/60)),notes:'Registrado com GPS · ritmo '+paceText(km)+(mode==='ciclismo'?'':' /km')
       +(splitsNow.length?' · splits: '+splitsNow.map(sp=>sp.label+' '+splitValue(sp)).join(', '):'')
       +(hrNow?' · bpm médio '+hrNow.avg+' · máx '+hrNow.max:'')};
-    routeVideo=null;renderSplits();renderBpmSummary();
+    routeVideo=null;routeVideoPromise=null;routeVideoFile=null;renderSplits();renderBpmSummary();
     $('gpsTitle').value=pending.title;
     $('sumDistance').textContent=km.toFixed(2).replace('.',',')+' km';
     $('sumTime').textContent=fmtTime(elapsed);
     $('sumPace').textContent=paceText(km);
     $('sumPaceLabel').textContent=mode==='ciclismo'?'Velocidade média':'Ritmo /km';
     $('sumStatus').textContent='';
-    $('gpsSummary').hidden=false;
+    showSummary();
     saveProgress(true);
     refreshShare();
-    if(points.length>1&&map)map.fitBounds(line.getBounds(),{padding:[40,40]});
   });
   // Salva direto quando há internet e login. Sem internet (ou se o
   // envio falhar), a atividade entra na fila guardada no aparelho e
@@ -2277,10 +2446,9 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
       $('sumTime').textContent=fmtTime(elapsed);
       $('sumPace').textContent=paceText(distanceM/1000);
       $('sumPaceLabel').textContent=mode==='ciclismo'?'Velocidade média':'Ritmo /km';
-      $('sumStatus').textContent='Atividade recuperada neste aparelho.';routeVideo=null;renderSplits();renderBpmSummary();
-      $('gpsSummary').hidden=false;refreshShare();
-      if(points.length>1&&map)map.fitBounds(line.getBounds(),{padding:[40,40]});
-      return;
+      $('sumStatus').textContent='Atividade recuperada neste aparelho.';routeVideo=null;routeVideoPromise=null;routeVideoFile=null;renderSplits();renderBpmSummary();
+      showSummary();refreshShare();
+        return;
     }
     pending=null;
     $('gpsSummary').hidden=true;
