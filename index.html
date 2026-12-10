@@ -778,19 +778,48 @@ window.avoraTrackPageView=(function(){
     if(/mobi|android|iphone/i.test(ua)||Math.min(screen.width,screen.height)<600)return 'celular';
     return 'desktop';
   }
+  /* Não contar: preview/localhost (só domínio oficial), bots,
+     admin logado e dispositivo próprio marcado (localStorage
+     avora_no_track=1, gravado ao logar como admin ou via
+     ?notrack=1; ?track=1 remove). Sem dado pessoal: a marca
+     fica só no aparelho. Uma contagem por página por sessão. */
+  function excluded(){
+    try{
+      if(location.hostname!=='avora-azure-six.vercel.app')return true;
+      if(navigator.webdriver)return true;
+      if(/bot|crawl|spider|headless|lighthouse|preview/i.test(navigator.userAgent||''))return true;
+      var q=new URLSearchParams(location.search);
+      if(q.get('notrack')==='1')localStorage.setItem('avora_no_track','1');
+      if(q.get('track')==='1')localStorage.removeItem('avora_no_track');
+      if(localStorage.getItem('avora_no_track')==='1')return true;
+    }catch(e){}
+    return false;
+  }
   return function(path){
     try{
-      if(!path||path==='/admin')return;
+      if(!path||path==='/admin'||excluded())return;
       var now=Date.now();
       if(path===lastPage&&now-lastAt<3000)return;
+      try{
+        var seen=JSON.parse(sessionStorage.getItem('avora_seen_pages')||'[]');
+        if(seen.indexOf(path)>=0)return;
+        seen.push(path);sessionStorage.setItem('avora_seen_pages',JSON.stringify(seen));
+      }catch(e){}
       lastPage=path;lastAt=now;
       var q=new URLSearchParams(location.search);
-      avoraSupabase.from('page_views').insert({
-        page:path,
-        source:source(),
-        utm_medium:clean(q.get('utm_medium'),60),
-        utm_campaign:clean(q.get('utm_campaign'),80),
-        device:device()
+      avoraSupabase.auth.getSession().then(function(r){
+        var user=r&&r.data&&r.data.session&&r.data.session.user;
+        if(user&&user.app_metadata&&user.app_metadata.role==='admin'){
+          try{localStorage.setItem('avora_no_track','1')}catch(e){}
+          return;
+        }
+        return avoraSupabase.from('page_views').insert({
+          page:path,
+          source:source(),
+          utm_medium:clean(q.get('utm_medium'),60),
+          utm_campaign:clean(q.get('utm_campaign'),80),
+          device:device()
+        });
       }).then(function(){},function(){});
     }catch(e){}
   };
