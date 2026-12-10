@@ -1734,7 +1734,9 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
 </div>
   <style>
     @keyframes gpsSheetDown{from{transform:translateY(-100%)}to{transform:translateY(0)}}
-    #gpsSummary.gps-sheet-open{animation:gpsSheetDown .55s cubic-bezier(.22,1,.36,1)}
+    #gpsSummary{position:fixed!important;top:0;left:0;right:0;bottom:0;width:100%;height:100dvh;max-height:100dvh;z-index:900;background:#080A09;overflow-y:auto;overscroll-behavior:contain}
+    #gpsSummary[hidden]{display:none!important}
+    #gpsSummary.gps-sheet-open{animation:gpsSheetDown .55s cubic-bezier(.22,1,.36,1) both}
   </style>
   <div id="gpsSummary" hidden style="position:fixed;inset:0;z-index:900;background:#080A09;overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom))">
     <div style="max-width:560px;margin:0 auto">
@@ -1995,7 +1997,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     }catch(e){st.textContent='Não deu para conectar o relógio agora. Confira se ele está transmitindo frequência cardíaca por Bluetooth.'}
   });
   // ---- Vídeo da rota --------------------------------------------------
-  let routeVideo=null,routeVideoPromise=null;
+  let routeVideo=null,routeVideoPromise=null,routeVideoFile=null;
   function mercator(lat,lon,z){const n=2**z*256;
     return{x:(lon+180)/360*n,y:(1-Math.log(Math.tan(lat*Math.PI/180)+1/Math.cos(lat*Math.PI/180))/Math.PI)/2*n}}
   async function loadSatelliteTiles(box){
@@ -2216,6 +2218,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     setVideoButtons('gerando');
     $('sumStatus').textContent='Gerando vídeo da rota (uns 8 segundos)...';
     routeVideoPromise=makeRouteVideo().then(v=>{routeVideo=v;
+      routeVideoFile=new File([v.blob],'avora-rota.'+v.ext,{type:v.blob.type});
       $('sumStatus').textContent='Vídeo da rota pronto! 💚';return v})
       .catch(e=>{routeVideoPromise=null;throw e})
       .finally(()=>setVideoButtons('pronto'));
@@ -2233,17 +2236,22 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
       setTimeout(()=>URL.revokeObjectURL(a.href),4000);
     }catch(e){$('sumStatus').textContent='Não deu para gerar o vídeo neste aparelho. A imagem PNG continua disponível.'}
   });
-  $('gpsShareVideo').addEventListener('click',async()=>{
-    try{const v=await ensureRouteVideo();
-      const file=new File([v.blob],'avora-rota.'+v.ext,{type:v.blob.type});
-      if(navigator.canShare&&navigator.canShare({files:[file]})){
-        try{await navigator.share({files:[file],title:'Minha rota no ÁVORA',text:'Faça parte desse movimento! @avora_move'})}
-        catch(e){if(e&&e.name!=='AbortError')
-          $('sumStatus').textContent='Vídeo pronto! Toque de novo em Compartilhar vídeo da rota.'}
-      }else{const a=document.createElement('a');a.href=URL.createObjectURL(v.blob);
-        a.download='avora-rota.'+v.ext;a.click();
-        $('sumStatus').textContent='Vídeo baixado: poste nos stories.'}
-    }catch(e){$('sumStatus').textContent='Não deu para gerar o vídeo neste aparelho. A imagem PNG continua disponível.'}
+  // Share SÍNCRONO no toque: nenhum await antes do navigator.share,
+  // senão a ativação do toque expira e a folha não abre no Android.
+  // Só {files}: title/text junto com arquivo faz o Android recusar.
+  $('gpsShareVideo').addEventListener('click',()=>{
+    const file=routeVideoFile;
+    if(!file){ensureRouteVideo().then(()=>{$('sumStatus').textContent='Vídeo pronto! Toque de novo em Compartilhar vídeo da rota.'})
+      .catch(()=>{$('sumStatus').textContent='Não deu para gerar o vídeo neste aparelho. A imagem PNG continua disponível.'});return}
+    if(navigator.share){
+      navigator.share({files:[file]}).catch(e=>{
+        if(e&&e.name==='AbortError')return;
+        const a=document.createElement('a');a.href=URL.createObjectURL(routeVideo.blob);
+        a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+        $('sumStatus').textContent='Compartilhar não abriu neste aparelho: vídeo baixado, poste nos stories.'});
+    }else{const a=document.createElement('a');a.href=URL.createObjectURL(routeVideo.blob);
+      a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+      $('sumStatus').textContent='Vídeo baixado: poste nos stories.'}
   });
   async function refreshShare(){
     shareBlob=await makeShareImage();
@@ -2269,6 +2277,8 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
   // embaixo e nenhum mapa normal atrás.
   function showSummary(){const s=$('gpsSummary');s.classList.remove('gps-sheet-open');
     s.hidden=false;s.scrollTop=0;void s.offsetWidth;s.classList.add('gps-sheet-open');
+    // Terminou de descer: mapa sai de trás da aba de vez.
+    setTimeout(()=>{if(!s.hidden)$('gpsOverlay').hidden=true},600);
     preGenerateRouteVideo()}
   $('gpsFinish').addEventListener('click',()=>{
     if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;clearInterval(timer);wakeLock?.release().catch(()=>{});closeActivityNotification();
@@ -2277,7 +2287,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     pending={activity_type:mode,title:names[mode]+' com GPS',activity_date:new Date().toISOString().slice(0,10),distance_km:Number(km.toFixed(2)),duration_minutes:Math.max(1,Math.round(elapsed/60)),notes:'Registrado com GPS · ritmo '+paceText(km)+(mode==='ciclismo'?'':' /km')
       +(splitsNow.length?' · splits: '+splitsNow.map(sp=>sp.label+' '+splitValue(sp)).join(', '):'')
       +(hrNow?' · bpm médio '+hrNow.avg+' · máx '+hrNow.max:'')};
-    routeVideo=null;routeVideoPromise=null;renderSplits();renderBpmSummary();
+    routeVideo=null;routeVideoPromise=null;routeVideoFile=null;renderSplits();renderBpmSummary();
     $('gpsTitle').value=pending.title;
     $('sumDistance').textContent=km.toFixed(2).replace('.',',')+' km';
     $('sumTime').textContent=fmtTime(elapsed);
@@ -2354,7 +2364,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
       $('sumTime').textContent=fmtTime(elapsed);
       $('sumPace').textContent=paceText(distanceM/1000);
       $('sumPaceLabel').textContent=mode==='ciclismo'?'Velocidade média':'Ritmo /km';
-      $('sumStatus').textContent='Atividade recuperada neste aparelho.';routeVideo=null;routeVideoPromise=null;renderSplits();renderBpmSummary();
+      $('sumStatus').textContent='Atividade recuperada neste aparelho.';routeVideo=null;routeVideoPromise=null;routeVideoFile=null;renderSplits();renderBpmSummary();
       showSummary();refreshShare();
         return;
     }
