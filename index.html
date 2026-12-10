@@ -634,7 +634,9 @@ html.anim .rv.in{opacity:1;transform:none}
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
         <button type="button" class="pill" id="gpsStart">Iniciar atividade</button>
+        <button type="button" id="gpsWatch" style="padding:12px 18px;border-radius:999px;background:transparent;color:#fff;border:1px solid #64705f;font-weight:800;cursor:pointer">Conectar relógio (bpm)</button>
       </div>
+      <p id="gpsWatchStatus" role="status" aria-live="polite" style="margin:10px 0 0;color:#b7beb6;font-size:.85rem">Relógio/cinta com Bluetooth (frequência cardíaca) conecta aqui no Chrome Android. Health Connect só entra pelo app nativo Android.</p>
       <p id="gpsPendingNotice" role="status" aria-live="polite" hidden style="margin:14px 0 0;padding:12px 14px;border:1px solid rgba(203,252,64,.45);border-radius:14px;background:rgba(203,252,64,.08);color:#e8f5d8;font-size:.9rem"></p>
       <div id="gpsRecover" hidden style="margin-top:14px;padding:14px;border:1px solid rgba(203,252,64,.45);border-radius:14px;background:rgba(203,252,64,.08)">
         <p id="gpsRecoverText" style="margin:0 0 12px;color:#e8f5d8;font-size:.92rem"></p>
@@ -1721,6 +1723,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
       <div><strong id="gpsPace" style="display:block;font-size:1.5rem;color:#fff">--:--</strong><span id="gpsPaceLabel" style="color:#b7beb6;font-size:.78rem">Ritmo /km</span></div>
     </div>
     <p id="gpsAvg" style="margin:8px 0 0;color:#CBFC40;font-size:.85rem;font-weight:800;text-align:center">Ritmo médio: --</p>
+    <p id="gpsBpm" hidden style="margin:4px 0 0;color:#fff;font-size:.85rem;font-weight:800;text-align:center">❤️ -- bpm</p>
     <p id="gpsStatus" role="status" aria-live="polite" style="margin:10px 0 0;color:#b7beb6;font-size:.82rem;text-align:center">Buscando sinal de GPS...</p>
   </div>
   <div style="position:absolute;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:500;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
@@ -1737,6 +1740,8 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
       <div><strong id="sumTime" style="display:block;font-size:1.6rem;color:#fff">00:00</strong><span style="color:#b7beb6;font-size:.78rem">Tempo</span></div>
       <div><strong id="sumPace" style="display:block;font-size:1.6rem;color:#fff">--:--</strong><span id="sumPaceLabel" style="color:#b7beb6;font-size:.78rem">Ritmo /km</span></div>
     </div>
+    <p id="sumBpm" hidden style="color:#fff;font-size:.9rem;font-weight:800;text-align:center;margin:0 0 10px"></p>
+    <div id="sumSplits" hidden style="margin:0 0 12px"></div>
     <p id="sumStatus" role="status" aria-live="polite" style="color:#b7beb6;font-size:.85rem;text-align:center;margin:0 0 12px"></p>
     <div style="background:repeating-conic-gradient(#1a201b 0% 25%,#121612 0% 50%) 0 0/22px 22px;border:1px solid #3a423a;border-radius:16px;padding:10px;margin-bottom:12px;text-align:center">
       <img id="sharePreview" alt="Imagem da atividade com percurso, distância, tempo e ritmo, fundo transparente" style="max-width:100%;max-height:300px;border-radius:8px">
@@ -1745,6 +1750,10 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     <div style="display:flex;gap:10px;margin-bottom:10px">
       <button type="button" class="pill" id="gpsShare" style="flex:1;padding:14px">Compartilhar imagem</button>
       <button type="button" id="gpsDownload" style="flex:1;padding:14px;border-radius:999px;background:transparent;color:#fff;border:1px solid #64705f;font-weight:800;cursor:pointer">Baixar PNG</button>
+    </div>
+    <div style="display:flex;gap:10px;margin-bottom:10px">
+      <button type="button" class="pill" id="gpsShareVideo" style="flex:1;padding:14px">Compartilhar vídeo da rota</button>
+      <button type="button" id="gpsDownloadVideo" style="flex:1;padding:14px;border-radius:999px;background:transparent;color:#fff;border:1px solid #64705f;font-weight:800;cursor:pointer">Baixar vídeo</button>
     </div>
     <button type="button" class="pill" id="gpsSave" style="width:100%;padding:16px;font-size:1.05rem">Salvar atividade</button>
     <button type="button" id="gpsSummaryDiscard" style="width:100%;margin-top:10px;padding:13px;border-radius:999px;background:transparent;color:#fff;border:1px solid #64705f;font-weight:800;cursor:pointer">Descartar</button>
@@ -1756,6 +1765,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
   const $=id=>document.getElementById(id);
   if(!$('gpsPanel'))return;
   let mode='corrida',watchId=null,points=[],samples=[],distanceM=0,elapsed=0,startedAt=null,timer=null,paused=false,wakeLock=null;
+  let hrSamples=[],hrCurrent=null,hrDevice=null;
   // ---- Modo offline -------------------------------------------------
   // Progresso da atividade em andamento e fila de envio ficam no
   // aparelho (localStorage). Limite do PWA: GPS e notificação só
@@ -1774,7 +1784,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
   function queuePending(item){const q=loadQueue();const entry={...item,_id:item._id||(Date.now()+'-'+Math.random().toString(36).slice(2,9)),_queuedAt:new Date().toISOString()};
     if(!q.some(x=>x._id===entry._id))q.push(entry);saveQueue(q);return entry}
   function saveProgress(force){const now=Date.now();if(!force&&now-lastProgressSave<3000)return;lastProgressSave=now;
-    try{localStorage.setItem(ACTIVE_KEY,JSON.stringify({mode,startedWall:activityStartedWall,elapsed,distanceM,points,samples:samples.slice(-240),paused,finished:!!pending,pending,savedAt:now}))}catch(e){}}
+    try{localStorage.setItem(ACTIVE_KEY,JSON.stringify({mode,startedWall:activityStartedWall,elapsed,distanceM,points,samples:samples.slice(-1200),hrSamples:hrSamples.slice(-600),paused,finished:!!pending,pending,savedAt:now}))}catch(e){}}
   function clearProgress(){try{localStorage.removeItem(ACTIVE_KEY)}catch(e){}}
   function paceLabelText(){const km=distanceM/1000;
     if(mode==='ciclismo')return elapsed>5&&km>0.02?(km/(elapsed/3600)).toFixed(1).replace('.',',')+' km/h':'-- km/h';
@@ -1833,7 +1843,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
   async function lock(){try{wakeLock=await navigator.wakeLock?.request('screen')}catch(e){}}
   $('gpsStart').addEventListener('click',()=>{
     if(!navigator.geolocation){$('gpsStatus').textContent='Este aparelho não oferece GPS ao navegador.';return}
-    points=[];samples=[];distanceM=0;elapsed=0;paused=false;startedAt=Date.now();activityStartedWall=Date.now();pending=null;lock();requestNotifyPermission();saveProgress(true);
+    points=[];samples=[];hrSamples=[];distanceM=0;elapsed=0;paused=false;startedAt=Date.now();activityStartedWall=Date.now();pending=null;lock();requestNotifyPermission();saveProgress(true);
     $('gpsSummary').hidden=true;$('gpsOverlay').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>{draw();map&&map.invalidateSize()},80);
     $('gpsStatus').textContent='Buscando sinal de GPS...';
     timer=setInterval(()=>{if(!paused){elapsed=(Date.now()-startedAt)/1000;render();saveProgress();
@@ -1904,6 +1914,264 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     x.fillText('@avora_move',W/2,1270);
     return new Promise(res=>c.toBlob(res,'image/png'));
   }
+
+  // ---- Splits por km -------------------------------------------------
+  function fmtPaceSec(sec){sec=Math.max(0,Math.round(sec));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
+  function computeSplits(){
+    if(samples.length<2||distanceM<100)return[];
+    const ss=[...samples].sort((a,b)=>a.d-b.d);
+    const timeAt=d=>{if(d<=ss[0].d)return ss[0].t;
+      for(let i=1;i<ss.length;i++){if(ss[i].d>=d){const a=ss[i-1],b=ss[i];
+        return b.d===a.d?b.t:a.t+(b.t-a.t)*(d-a.d)/(b.d-a.d)}}
+      return elapsed};
+    const out=[];let prevT=timeAt(0);
+    const full=Math.floor(distanceM/1000);
+    for(let k=1;k<=full;k++){const t=timeAt(k*1000),dur=Math.max(0,t-prevT);
+      out.push({label:'KM '+k,km:1,dur,pace:dur});prevT=t}
+    const rem=distanceM-full*1000;
+    if(rem>=50){const dur=Math.max(0,elapsed-prevT);
+      out.push({label:(rem/1000).toFixed(2).replace('.',',')+' km',km:rem/1000,dur,pace:dur/(rem/1000)})}
+    return out;
+  }
+  function splitValue(sp){return mode==='ciclismo'
+    ? (sp.dur>0?(sp.km/(sp.dur/3600)).toFixed(1).replace('.',',')+' km/h':'--')
+    : fmtPaceSec(sp.pace)+' /km'}
+  function renderSplits(){
+    const box=$('sumSplits'),splits=computeSplits();
+    if(!splits.length){box.hidden=true;box.innerHTML='';return splits}
+    box.innerHTML='<div style="color:#CBFC40;font-weight:900;font-size:.85rem;margin-bottom:8px">Ritmo por km</div>'
+      +'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px">'
+      +splits.map(sp=>'<div style="background:#151a16;border:1px solid #3a423a;border-radius:12px;padding:10px;text-align:center">'
+        +'<div style="color:#b7beb6;font-size:.72rem;font-weight:800">'+sp.label+'</div>'
+        +'<div style="color:#fff;font-weight:950">'+splitValue(sp)+'</div></div>').join('')
+      +'</div>';
+    box.hidden=false;return splits;
+  }
+  // ---- Relógio / frequência cardíaca --------------------------------
+  // Web: Bluetooth LE (serviço heart_rate) no Chrome Android — relógio
+  // ou cinta que transmita bpm. Health Connect não é acessível pelo
+  // navegador/PWA: no app nativo, a ponte window.AvoraHealth (plugin
+  // Capacitor) pode expor connectHeartRate() e chamar
+  // window.avoraOnHeartRate(bpm); este código já escuta essa ponte.
+  function hrStats(){if(!hrSamples.length)return null;
+    const vals=hrSamples.map(x=>x.bpm);
+    return{avg:Math.round(vals.reduce((a,b)=>a+b,0)/vals.length),max:Math.max(...vals)}}
+  function onHeartRate(bpm){
+    bpm=Math.round(Number(bpm));if(!bpm||bpm<30||bpm>230)return;
+    hrCurrent=bpm;hrSamples.push({t:elapsed,bpm});
+    const el=$('gpsBpm');el.hidden=false;el.textContent='❤️ '+bpm+' bpm';
+    const st=$('gpsWatchStatus');if(st)st.textContent='Relógio conectado · ❤️ '+bpm+' bpm';
+  }
+  window.avoraOnHeartRate=onHeartRate;
+  function renderBpmSummary(){const st=hrStats(),el=$('sumBpm');
+    if(!st){el.hidden=true;return}
+    el.textContent='❤️ '+st.avg+' bpm médio · '+st.max+' bpm máx';el.hidden=false}
+  $('gpsWatch').addEventListener('click',async()=>{
+    const st=$('gpsWatchStatus');
+    try{
+      if(window.AvoraHealth&&typeof window.AvoraHealth.connectHeartRate==='function'){
+        st.textContent='Conectando pelo Health Connect...';
+        await window.AvoraHealth.connectHeartRate();return;
+      }
+      if(!navigator.bluetooth){st.textContent='Este navegador não conecta relógio por Bluetooth. Use o Chrome no Android, ou o app nativo com Health Connect.';return}
+      st.textContent='Procurando relógio/cinta com frequência cardíaca...';
+      hrDevice=await navigator.bluetooth.requestDevice({filters:[{services:['heart_rate']}]});
+      const server=await hrDevice.gatt.connect();
+      const service=await server.getPrimaryService('heart_rate');
+      const ch=await service.getCharacteristic('heart_rate_measurement');
+      await ch.startNotifications();
+      ch.addEventListener('characteristicvaluechanged',e=>{
+        const v=e.target.value,flags=v.getUint8(0);
+        onHeartRate(flags&1?v.getUint16(1,true):v.getUint8(1));
+      });
+      hrDevice.addEventListener('gattserverdisconnected',()=>{st.textContent='Relógio desconectado.'});
+      st.textContent='Relógio conectado. Inicie a atividade para gravar o bpm.';
+    }catch(e){st.textContent='Não deu para conectar o relógio agora. Confira se ele está transmitindo frequência cardíaca por Bluetooth.'}
+  });
+  // ---- Vídeo da rota --------------------------------------------------
+  let routeVideo=null,routeVideoBusy=false;
+  function mercator(lat,lon,z){const n=2**z*256;
+    return{x:(lon+180)/360*n,y:(1-Math.log(Math.tan(lat*Math.PI/180)+1/Math.cos(lat*Math.PI/180))/Math.PI)/2*n}}
+  async function loadSatelliteTiles(box){
+    // Tiles de satélite Esri World Imagery (CORS liberado); sem rede ou
+    // sem CORS, o vídeo cai para o fundo escuro da marca.
+    const lats=points.map(p=>p.lat),lons=points.map(p=>p.lon);
+    let z=17,proj=null;
+    for(;z>=12;z--){const a=mercator(Math.max(...lats),Math.min(...lons),z),
+      b=mercator(Math.min(...lats),Math.max(...lons),z);
+      // Rota cabe na faixa central livre: logo no topo e métricas embaixo
+      // ficam sobrepostos ao mapa em tela cheia.
+      if(b.x-a.x<=box.w-110&&b.y-a.y<=box.h-600){proj={a,b};break}}
+    if(!proj){z=12;proj={a:mercator(Math.max(...lats),Math.min(...lons),z),
+      b:mercator(Math.min(...lats),Math.max(...lons),z)}}
+    const cx=(proj.a.x+proj.b.x)/2,cy=(proj.a.y+proj.b.y)/2;
+    const originX=cx-box.w/2,originY=cy-(box.y+box.h/2-90);
+    const tiles=[];
+    const tx0=Math.floor(originX/256),tx1=Math.floor((originX+box.w)/256);
+    const ty0=Math.floor(originY/256),ty1=Math.floor((originY+box.h)/256);
+    const jobs=[];
+    for(let tx=tx0;tx<=tx1;tx++)for(let ty=ty0;ty<=ty1;ty++){
+      const img=new Image();img.crossOrigin='anonymous';
+      const job=new Promise(res=>{img.onload=()=>res(true);img.onerror=()=>res(false);
+        setTimeout(()=>res(false),4500)});
+      img.src='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/'+z+'/'+ty+'/'+tx;
+      tiles.push({img,dx:box.x+tx*256-originX,dy:box.y+ty*256-originY});jobs.push(job);
+    }
+    await Promise.all(jobs);
+    const px=p=>{const m=mercator(p.lat,p.lon,z);
+      return[box.x+m.x-originX,box.y+m.y-originY]};
+    return{tiles,px};
+  }
+  async function makeRouteVideo(){
+    if(points.length<2)throw new Error('sem-rota');
+    if(!window.MediaRecorder)throw new Error('sem-recorder');
+    const W=720,H=1280,c=document.createElement('canvas');c.width=W;c.height=H;
+    const x=c.getContext('2d');
+    const rr=(a,b,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h)};
+    const box={x:0,y:0,w:W,h:H};
+    let sat=null;try{sat=await loadSatelliteTiles(box)}catch(e){}
+    let px;
+    if(sat)px=sat.px;
+    else{const lats=points.map(p=>p.lat),lons=points.map(p=>p.lon);
+      const minLat=Math.min(...lats),maxLat=Math.max(...lats),minLon=Math.min(...lons),maxLon=Math.max(...lons);
+      const kx=Math.cos((minLat+maxLat)/2*Math.PI/180);
+      const spanX=Math.max((maxLon-minLon)*kx,0.0001),spanY=Math.max(maxLat-minLat,0.0001);
+      const scale=Math.min((box.w-110)/spanX,(box.h-600)/spanY);
+      const ox=box.x+(box.w-spanX*scale)/2,oy=box.y+box.h/2-90-spanY*scale/2;
+      px=p=>[ox+(p.lon-minLon)*kx*scale,oy+(maxLat-p.lat)*scale];}
+    const cum=[0];for(let i=1;i<points.length;i++)
+      cum.push(cum[i-1]+Math.min(haversine(points[i-1],points[i]),200));
+    const total=cum[cum.length-1]||distanceM||1;
+    const splits=computeSplits(),hr=hrStats();
+    const names={corrida:'Corrida',caminhada:'Caminhada',ciclismo:'Pedal'};
+    function pointAt(d){if(d<=0)return px(points[0]);
+      for(let i=1;i<cum.length;i++){if(cum[i]>=d){const a=px(points[i-1]),b=px(points[i]);
+        const f=cum[i]===cum[i-1]?0:(d-cum[i-1])/(cum[i]-cum[i-1]);
+        return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}}
+      return px(points[points.length-1])}
+    function draw(prog){
+      // Mapa de satélite em tela cheia; logo, métricas e splits sobrepostos.
+      x.fillStyle='#10150f';x.fillRect(0,0,W,H);
+      if(sat)sat.tiles.forEach(t=>{if(t.img.complete&&t.img.naturalWidth)
+        x.drawImage(t.img,t.dx,t.dy,256,256)});
+      x.fillStyle='rgba(8,10,9,.22)';x.fillRect(0,0,W,H);
+      const pathUpTo=d=>{x.beginPath();let started=false;
+        for(let i=0;i<points.length;i++){if(cum[i]>d)break;
+          const[a,b]=px(points[i]);started?x.lineTo(a,b):x.moveTo(a,b);started=true}
+        const[a,b]=pointAt(d);started?x.lineTo(a,b):x.moveTo(a,b)};
+      x.lineJoin='round';x.lineCap='round';
+      x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=9;pathUpTo(total);x.stroke();
+      const dNow=total*prog;
+      x.strokeStyle='rgba(8,10,9,.85)';x.lineWidth=15;pathUpTo(dNow);x.stroke();
+      x.strokeStyle='#CBFC40';x.lineWidth=9;pathUpTo(dNow);x.stroke();
+      const[sx,sy]=px(points[0]);
+      x.beginPath();x.arc(sx,sy,10,0,7);x.fillStyle='#fff';x.fill();
+      const[mx,my]=pointAt(dNow);
+      x.beginPath();x.arc(mx,my,13,0,7);x.fillStyle='#CBFC40';x.fill();
+      x.lineWidth=4;x.strokeStyle='#fff';x.stroke();
+      const kmDone=Math.floor(dNow/1000);
+      if(kmDone>=1&&splits[kmDone-1]){
+        const label='KM '+kmDone+' · '+splitValue(splits[kmDone-1]);
+        x.font='900 26px system-ui,Arial';
+        const w=x.measureText(label).width+34;
+        const bx=Math.min(Math.max(mx-w/2,12),W-w-12);
+        const by=Math.min(Math.max(my-64,196),H-470);
+        x.fillStyle='rgba(8,10,9,.88)';rr(bx,by,w,44,22);x.fill();
+        x.fillStyle='#CBFC40';x.textAlign='center';x.textBaseline='middle';
+        x.fillText(label,bx+w/2,by+23);x.textAlign='left';
+      }
+      // Gradientes p/ leitura do que vai sobreposto ao mapa.
+      let grad=x.createLinearGradient(0,0,0,280);
+      grad.addColorStop(0,'rgba(5,7,6,.82)');grad.addColorStop(1,'rgba(5,7,6,0)');
+      x.fillStyle=grad;x.fillRect(0,0,W,280);
+      grad=x.createLinearGradient(0,H-520,0,H);
+      grad.addColorStop(0,'rgba(5,7,6,0)');grad.addColorStop(.45,'rgba(5,7,6,.72)');
+      grad.addColorStop(1,'rgba(5,7,6,.94)');
+      x.fillStyle=grad;x.fillRect(0,H-520,W,520);
+      x.textBaseline='middle';x.textAlign='left';
+      x.shadowColor='rgba(0,0,0,.65)';x.shadowBlur=10;
+      x.fillStyle='#CBFC40';x.save();x.translate(44,40);x.scale(1.05,1.05);
+      x.fill(new Path2D('M0 65.6 L20.5 0 L37.2 0 L59 65.6 L44 65.6 L28.8 18 L15 65.6 Z M41.6 2.4 L56.6 2.4 L71.2 47 L86 2.4 L101 2.4 L79 65.6 L63.5 65.6 Z'));x.restore();
+      x.fillStyle='#fff';x.font='950 52px system-ui,Arial';x.fillText('ÁVORA',168,68);
+      x.fillStyle='#CBFC40';x.font='700 27px system-ui,Arial';
+      x.fillText(names[mode]+' · '+new Date().toLocaleDateString('pt-BR'),170,114);
+      if(hr){x.fillStyle='#fff';x.font='800 27px system-ui,Arial';
+        x.fillText('❤️ '+hr.avg+' bpm',170,154)}
+      x.shadowBlur=0;
+      if(sat){x.fillStyle='rgba(255,255,255,.55)';x.font='600 14px system-ui,Arial';
+        x.textAlign='right';x.fillText('Esri World Imagery',W-12,H-12);x.textAlign='left'}
+      const kmNow=(distanceM*prog)/1000,tNow=elapsed*prog;
+      const paceNow=kmNow>0.02&&tNow>3?(mode==='ciclismo'
+        ?(kmNow/(tNow/3600)).toFixed(1).replace('.',',')+' km/h'
+        :fmtPaceSec(tNow/kmNow)+' /km'):'--';
+      const stats=[[kmNow.toFixed(2).replace('.',',')+' km','Distância'],
+        [fmtTime(tNow),'Tempo'],[paceNow,mode==='ciclismo'?'Velocidade':'Ritmo médio']];
+      x.textAlign='center';x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=12;
+      stats.forEach(([v,l],i)=>{const cx=130+i*230;
+        x.fillStyle=i===0?'#CBFC40':'#fff';x.font='950 46px system-ui,Arial';x.fillText(v,cx,958);
+        x.fillStyle='rgba(255,255,255,.88)';x.font='700 23px system-ui,Arial';x.fillText(l,cx,1000)});
+      x.shadowBlur=0;
+      const shown=splits.slice(0,8);
+      shown.forEach((sp,i)=>{const col=i%4,row=Math.floor(i/4);
+        const cx=48+col*162,cy=1028+row*86;
+        const active=dNow>=(i+1)*1000||prog>=1;
+        x.fillStyle=active?'rgba(203,252,64,.20)':'rgba(8,10,9,.55)';
+        rr(cx,cy,150,74,16);x.fill();
+        x.strokeStyle=active?'rgba(203,252,64,.55)':'rgba(255,255,255,.22)';
+        x.lineWidth=1.5;x.stroke();
+        x.fillStyle='#cfd6ce';x.font='800 19px system-ui,Arial';x.fillText(sp.label,cx+75,cy+23);
+        x.fillStyle=active?'#CBFC40':'#fff';x.font='950 25px system-ui,Arial';
+        x.fillText(splitValue(sp),cx+75,cy+52)});
+      x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=10;
+      x.fillStyle='#CBFC40';x.font='900 28px system-ui,Arial';
+      x.fillText('Faça parte desse movimento!',W/2,1212);
+      x.fillStyle='rgba(255,255,255,.92)';x.font='700 24px system-ui,Arial';
+      x.fillText('@avora_move',W/2,1248);x.shadowBlur=0;x.textAlign='left';
+    }
+    const mimes=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm'];
+    const mime=mimes.find(m=>MediaRecorder.isTypeSupported(m))||'';
+    const stream=c.captureStream(30);
+    const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000}:undefined);
+    const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    const done=new Promise(res=>{rec.onstop=res});
+    draw(0);rec.start(200);
+    const DURATION=8000,t0=performance.now();
+    await new Promise(res=>{const frame=now=>{
+      const t=Math.min(1,(now-t0)/DURATION);
+      const prog=t<0.9?(t/0.9):1;
+      draw(prog*prog*(3-2*prog));
+      if(t<1)requestAnimationFrame(frame);else res()};
+      requestAnimationFrame(frame)});
+    rec.stop();await done;
+    const type=mime||'video/webm';
+    return{blob:new Blob(chunks,{type}),ext:type.includes('mp4')?'mp4':'webm'};
+  }
+  async function ensureRouteVideo(){
+    if(routeVideo)return routeVideo;
+    if(routeVideoBusy)throw new Error('gerando');
+    routeVideoBusy=true;
+    $('sumStatus').textContent='Gerando vídeo da rota (uns 8 segundos)...';
+    try{routeVideo=await makeRouteVideo();
+      $('sumStatus').textContent='Vídeo da rota pronto! 💚';return routeVideo}
+    finally{routeVideoBusy=false}
+  }
+  $('gpsDownloadVideo').addEventListener('click',async()=>{
+    try{const v=await ensureRouteVideo();
+      const a=document.createElement('a');a.href=URL.createObjectURL(v.blob);
+      a.download='avora-rota.'+v.ext;a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    }catch(e){$('sumStatus').textContent='Não deu para gerar o vídeo neste aparelho. A imagem PNG continua disponível.'}
+  });
+  $('gpsShareVideo').addEventListener('click',async()=>{
+    try{const v=await ensureRouteVideo();
+      const file=new File([v.blob],'avora-rota.'+v.ext,{type:v.blob.type});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){
+        try{await navigator.share({files:[file],title:'Minha rota no ÁVORA',text:'Faça parte desse movimento! @avora_move'})}catch(e){}
+      }else{const a=document.createElement('a');a.href=URL.createObjectURL(v.blob);
+        a.download='avora-rota.'+v.ext;a.click();
+        $('sumStatus').textContent='Vídeo baixado: poste nos stories.'}
+    }catch(e){$('sumStatus').textContent='Não deu para gerar o vídeo neste aparelho. A imagem PNG continua disponível.'}
+  });
   async function refreshShare(){
     shareBlob=await makeShareImage();
     if(shareUrl)URL.revokeObjectURL(shareUrl);
@@ -1927,7 +2195,11 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
   $('gpsFinish').addEventListener('click',()=>{
     if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;clearInterval(timer);wakeLock?.release().catch(()=>{});closeActivityNotification();
     const km=distanceM/1000,names={corrida:'Corrida',caminhada:'Caminhada',ciclismo:'Pedal'};
-    pending={activity_type:mode,title:names[mode]+' com GPS',activity_date:new Date().toISOString().slice(0,10),distance_km:Number(km.toFixed(2)),duration_minutes:Math.max(1,Math.round(elapsed/60)),notes:'Registrado com GPS · ritmo '+paceText(km)+(mode==='ciclismo'?'':' /km')};
+    const splitsNow=computeSplits(),hrNow=hrStats();
+    pending={activity_type:mode,title:names[mode]+' com GPS',activity_date:new Date().toISOString().slice(0,10),distance_km:Number(km.toFixed(2)),duration_minutes:Math.max(1,Math.round(elapsed/60)),notes:'Registrado com GPS · ritmo '+paceText(km)+(mode==='ciclismo'?'':' /km')
+      +(splitsNow.length?' · splits: '+splitsNow.map(sp=>sp.label+' '+splitValue(sp)).join(', '):'')
+      +(hrNow?' · bpm médio '+hrNow.avg+' · máx '+hrNow.max:'')};
+    routeVideo=null;renderSplits();renderBpmSummary();
     $('gpsTitle').value=pending.title;
     $('sumDistance').textContent=km.toFixed(2).replace('.',',')+' km';
     $('sumTime').textContent=fmtTime(elapsed);
@@ -1989,7 +2261,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
   $('gpsRecoverDiscard').addEventListener('click',()=>{recovered=null;clearProgress();$('gpsRecover').hidden=true});
   $('gpsRecoverContinue').addEventListener('click',()=>{
     if(!recovered)return;
-    mode=recovered.mode||'corrida';points=recovered.points||[];samples=recovered.samples||[];
+    mode=recovered.mode||'corrida';points=recovered.points||[];samples=recovered.samples||[];hrSamples=recovered.hrSamples||[];
     distanceM=recovered.distanceM||0;elapsed=recovered.elapsed||0;paused=!!recovered.paused&&!recovered.finished;
     activityStartedWall=recovered.startedWall||Date.now();
     document.querySelectorAll('[data-gps-mode]').forEach(x=>{const on=x.dataset.gpsMode===mode;
@@ -2005,7 +2277,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
       $('sumTime').textContent=fmtTime(elapsed);
       $('sumPace').textContent=paceText(distanceM/1000);
       $('sumPaceLabel').textContent=mode==='ciclismo'?'Velocidade média':'Ritmo /km';
-      $('sumStatus').textContent='Atividade recuperada neste aparelho.';
+      $('sumStatus').textContent='Atividade recuperada neste aparelho.';routeVideo=null;renderSplits();renderBpmSummary();
       $('gpsSummary').hidden=false;refreshShare();
       if(points.length>1&&map)map.fitBounds(line.getBounds(),{padding:[40,40]});
       return;
