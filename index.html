@@ -302,8 +302,8 @@ html.anim .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.avora-skeleton-line{animation:none!important}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://avora-azure-six.vercel.app/#organizacao","name":"ÁVORA","slogan":"Faça parte desse movimento!","url":"https://avora-azure-six.vercel.app/","logo":"https://avora-azure-six.vercel.app/icon.svg","description":"Comunidade de corrida, caminhada e ciclismo começando em Uberaba-MG.","areaServed":{"@type":"City","name":"Uberaba"},"sameAs":["https://www.instagram.com/avora_move/"]},{"@type":"WebSite","@id":"https://avora-azure-six.vercel.app/#site","name":"ÁVORA — Comunidade em Movimento","url":"https://avora-azure-six.vercel.app/","inLanguage":"pt-BR","publisher":{"@id":"https://avora-azure-six.vercel.app/#organizacao"},"description":"Grupos, eventos e registro de atividade com GPS para corrida, caminhada e ciclismo em Uberaba-MG."}]}</script>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<style>#gpsMap .leaflet-tile-pane{filter:invert(92%) hue-rotate(185deg) brightness(.92) contrast(.92) saturate(.55)}</style>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css">
+<style>#gpsMap .maplibregl-ctrl-attrib{font-size:9px;background:rgba(8,10,9,.55);color:#a3aaa2}#gpsMap .maplibregl-ctrl-attrib a{color:#c4cbc3}.avora-gps-dot{width:20px;height:20px;border-radius:50%;background:#CBFC40;border:4px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.55)}</style>
 </head>
 <body>
 <div class="splash" id="splash" aria-label="Carregando ÁVORA"><svg class="splash-name" viewBox="0 0 101 66" role="img" aria-label="ÁVORA" style="width:min(46vw,220px);height:auto"><path d="M0 65.6 L20.5 0 L37.2 0 L59 65.6 L44 65.6 L28.8 18 L15 65.6 Z M41.6 2.4 L56.6 2.4 L71.2 47 L86 2.4 L101 2.4 L79 65.6 L63.5 65.6 Z" fill="#CBFC40"/></svg></div>
@@ -897,7 +897,7 @@ const legalTexts = {
  <h3>1. Quem é o controlador</h3><p>O controlador é a pessoa ou entidade responsável pelas decisões sobre o tratamento de dados do ÁVORA. A identificação completa do controlador ainda será publicada aqui. O canal oficial de contato é o e-mail <a href="mailto:avorajuntosemelhor@gmail.com"><strong>avorajuntosemelhor@gmail.com</strong></a>; você também pode falar com o ÁVORA pelo Instagram oficial <strong>@avora_move</strong>. Não envie dados pessoais sensíveis por meio deste site.</p>
  <h3>2. Dados tratados nesta versão</h3><p>Quando você cria uma conta, tratamos nome informado no cadastro, endereço de e-mail, identificador de usuário gerado pelo Supabase Auth, declaração de idade/aceite dos Termos, dados de autenticação e registros técnicos relacionados à sessão e segurança. Se optar pelo Google, recebemos os dados básicos disponibilizados pelo provedor, como e-mail, nome e identificador. Senhas são processadas pelo Supabase Auth e não ficam disponíveis em texto aberto para o ÁVORA. Conforme o uso, também tratamos dados de perfil que você preencher (cidade, apresentação, modalidades, foto), grupos e treinos criados ou dos quais participa, histórias e imagens enviadas e o resumo das atividades salvas (modalidade, título, data, distância e duração). <strong>Localização/GPS:</strong> com a sua permissão, durante uma atividade registramos os pontos do percurso neste aparelho para calcular distância e ritmo, inclusive offline; ao salvar, o resumo da atividade é guardado na sua conta. A preferência de cookies e o progresso de atividade podem ficar guardados localmente no navegador. O provedor de hospedagem e a infraestrutura técnica podem tratar dados técnicos de conexão e registros de acesso, como endereço IP, data/hora, navegador e informações de segurança, conforme suas próprias condições e obrigações legais.</p>
  <h3>3. Finalidades e bases legais</h3><p>Os dados de conta são usados para criar e manter seu acesso, autenticar sua identidade, proteger a plataforma, prestar funcionalidades vinculadas à conta e atender solicitações. O tratamento necessário à prestação da conta pode se basear na execução de contrato ou procedimentos preliminares; segurança e prevenção a fraudes podem envolver legítimo interesse devidamente avaliado; obrigações legais são atendidas conforme a hipótese aplicável. Preferências locais são usadas para lembrar sua escolha.</p>
- <h3>4. Compartilhamento e links externos</h3><p>O ÁVORA utiliza Supabase para autenticação, banco de dados e armazenamento de arquivos e Vercel para hospedagem. Esses fornecedores podem tratar dados técnicos e dados necessários à operação, conforme seus contratos e políticas. O login Google também envolve o tratamento pelo Google, conforme as escolhas feitas pelo usuário e as políticas do provedor. Bibliotecas são carregadas das redes de distribuição unpkg e jsDelivr, o mapa usa blocos (tiles) do OpenStreetMap e imagens de eventos podem vir dos sites dos organizadores; ao carregar esses recursos, seu endereço IP e dados técnicos da requisição são recebidos por esses terceiros. Não comercializamos dados pessoais e não usamos ferramentas de publicidade ou gravação de sessão. A medição de visitas do ÁVORA é anônima: guarda apenas página acessada, origem do acesso (domínio ou campanha), tipo de dispositivo e data, sem IP, cookie ou identificador de pessoa, e só a administração vê os totais. Links externos seguem políticas próprias.</p>
+ <h3>4. Compartilhamento e links externos</h3><p>O ÁVORA utiliza Supabase para autenticação, banco de dados e armazenamento de arquivos e Vercel para hospedagem. Esses fornecedores podem tratar dados técnicos e dados necessários à operação, conforme seus contratos e políticas. O login Google também envolve o tratamento pelo Google, conforme as escolhas feitas pelo usuário e as políticas do provedor. Bibliotecas são carregadas das redes de distribuição unpkg e jsDelivr, o mapa vetorial usa o OpenFreeMap, com dados do OpenStreetMap e do OpenMapTiles e imagens de eventos podem vir dos sites dos organizadores; ao carregar esses recursos, seu endereço IP e dados técnicos da requisição são recebidos por esses terceiros. Não comercializamos dados pessoais e não usamos ferramentas de publicidade ou gravação de sessão. A medição de visitas do ÁVORA é anônima: guarda apenas página acessada, origem do acesso (domínio ou campanha), tipo de dispositivo e data, sem IP, cookie ou identificador de pessoa, e só a administração vê os totais. Links externos seguem políticas próprias.</p>
  <h3>5. Retenção, exclusão e segurança</h3><p>Os dados da conta são mantidos enquanto ela estiver ativa e pelo período adicional necessário para cumprir obrigações legais, resolver disputas e proteger direitos. Você pode solicitar a exclusão da conta e dos seus dados pelo e-mail oficial <a href="mailto:avorajuntosemelhor@gmail.com"><strong>avorajuntosemelhor@gmail.com</strong></a> ou pelo Instagram oficial <strong>@avora_move</strong>; a exclusão poderá preservar dados cuja retenção seja legalmente exigida. Adotamos medidas técnicas razoáveis, mas nenhum serviço conectado à internet é totalmente livre de riscos.</p>
  <h3>6. Seus direitos</h3><p>Nos termos da LGPD, você pode solicitar confirmação de tratamento, acesso, correção, anonimização, bloqueio, eliminação quando cabível, informação sobre compartilhamento, revogação de consentimento e demais direitos previstos em lei. Para exercer esses direitos, fale com o ÁVORA pelo e-mail oficial <a href="mailto:avorajuntosemelhor@gmail.com"><strong>avorajuntosemelhor@gmail.com</strong></a> ou pelo Instagram oficial <strong>@avora_move</strong>. A identificação completa do controlador ainda será publicada aqui.</p>
  <h3>7. Crianças e adolescentes</h3><p>O ÁVORA não solicita dados de crianças nesta versão. Qualquer funcionalidade futura destinada a crianças ou adolescentes deverá observar as exigências legais específicas e o melhor interesse da criança e do adolescente.</p>
@@ -1759,7 +1759,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     <button type="button" id="gpsSummaryDiscard" style="width:100%;margin-top:10px;padding:13px;border-radius:999px;background:transparent;color:#fff;border:1px solid #64705f;font-weight:800;cursor:pointer">Descartar</button>
   </div>
 </div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
 <script>
 (() => {
   const $=id=>document.getElementById(id);
@@ -1816,18 +1816,46 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
   addEventListener('pagehide',()=>{if(watchId!==null||pending)saveProgress(true)});
   const fmtTime=sec=>{sec=Math.floor(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return (h?String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')};
   function haversine(a,b){const R=6371000,dLat=(b.lat-a.lat)*Math.PI/180,dLon=(b.lon-a.lon)*Math.PI/180;const x=Math.sin(dLat/2)**2+Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
-  let map=null,line=null,marker=null;
+  let map=null,marker=null,mapReady=false;
+  function routeGeoJSON(){return{type:'Feature',geometry:{type:'LineString',coordinates:points.map(p=>[p.lon,p.lat])}}}
+  function fitRoute(){if(!map||points.length<2)return;const b=new maplibregl.LngLatBounds();points.forEach(p=>b.extend([p.lon,p.lat]));map.fitBounds(b,{padding:40,duration:600})}
   function draw(){
-    if(!window.L)return;
-    if(!map){map=L.map('gpsMap',{zoomControl:false,attributionControl:false}).setView([-19.747,-47.938],14);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,detectRetina:true}).addTo(map);
-      line=L.polyline([],{color:'#CBFC40',weight:7,opacity:.95}).addTo(map);}
-    setTimeout(()=>map.invalidateSize(),50);
-    if(points.length){const ll=points.map(p=>[p.lat,p.lon]);line.setLatLngs(ll);
-      const last=ll[ll.length-1];
-      if(!marker)marker=L.circleMarker(last,{radius:9,color:'#fff',weight:3,fillColor:'#CBFC40',fillOpacity:1}).addTo(map);
-      else marker.setLatLng(last);
-      map.setView(last,Math.max(map.getZoom(),16));}
+    if(!window.maplibregl)return;
+    if(!map){map=new maplibregl.Map({container:'gpsMap',style:'https://tiles.openfreemap.org/styles/dark',center:[-47.938,-19.747],zoom:14,attributionControl:{compact:true},maxZoom:19});
+      map.on('load',()=>{mapReady=true;
+        map.addSource('avora-route',{type:'geojson',data:routeGeoJSON()});
+        map.addLayer({id:'avora-route-casing',type:'line',source:'avora-route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#080A09','line-width':11,'line-opacity':.85}});
+        map.addLayer({id:'avora-route-line',type:'line',source:'avora-route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#CBFC40','line-width':6,'line-opacity':.98}});
+        draw();});}
+    setTimeout(()=>map&&map.resize(),50);
+    if(mapReady&&map.getSource('avora-route'))map.getSource('avora-route').setData(routeGeoJSON());
+    if(points.length){const last=points[points.length-1];
+      if(!marker){const el=document.createElement('div');el.className='avora-gps-dot';marker=new maplibregl.Marker({element:el}).setLngLat([last.lon,last.lat]).addTo(map)}
+      else marker.setLngLat([last.lon,last.lat]);
+      if(!paused)map.easeTo({center:[last.lon,last.lat],zoom:Math.max(map.getZoom(),16.5),duration:450});}
+  }
+  // Filtro de GPS estilo Strava: porta de precisão, salto impossível e suavização.
+  let lastFixAt=0,smoothed=null;
+  function processFix(pos){
+    const acc=pos.coords.accuracy||999;
+    const raw={lat:pos.coords.latitude,lon:pos.coords.longitude,acc};
+    const now=Date.now();
+    if(acc>80){$('gpsStatus').textContent='Sinal fraco, aguardando precisão...';return false}
+    const last=points[points.length-1];
+    if(last&&lastFixAt){
+      const dt=(now-lastFixAt)/1000,d=haversine(last,raw);
+      const maxSpeed=mode==='ciclismo'?28:mode==='caminhada'?5:13;
+      if(dt>0&&dt<30&&d/dt>maxSpeed&&acc>15)return false; // salto de GPS
+      if(d<Math.max(2.5,Math.min(acc,20)*.35))return false; // tremida parado
+    }
+    // Suavização ponderada pela precisão (quanto pior o sinal, menos o ponto puxa a rota)
+    let p=raw;
+    if(smoothed&&last){const k=Math.max(.25,Math.min(.85,12/(acc+8)));p={lat:smoothed.lat+(raw.lat-smoothed.lat)*k,lon:smoothed.lon+(raw.lon-smoothed.lon)*k,acc}}
+    smoothed=p;lastFixAt=now;
+    if(last){const d=haversine(last,p);if(d>250){points.push(p);saveProgress();render();return true}distanceM+=d}
+    points.push(p);samples.push({t:elapsed,d:distanceM});
+    $('gpsStatus').textContent='Registrando... precisão de '+Math.round(acc)+' m'+(navigator.onLine?'':' · sem internet, salvando neste aparelho');
+    saveProgress();render();return true;
   }
   function render(){const km=distanceM/1000;$('gpsDistance').textContent=km.toFixed(2).replace('.',',')+' km';$('gpsTime').textContent=fmtTime(elapsed);
     const recent=samples.filter(x=>elapsed-x.t<=45);
@@ -1844,18 +1872,13 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
   $('gpsStart').addEventListener('click',()=>{
     if(!navigator.geolocation){$('gpsStatus').textContent='Este aparelho não oferece GPS ao navegador.';return}
     points=[];samples=[];hrSamples=[];distanceM=0;elapsed=0;paused=false;startedAt=Date.now();activityStartedWall=Date.now();pending=null;lock();requestNotifyPermission();saveProgress(true);
-    $('gpsSummary').hidden=true;$('gpsOverlay').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>{draw();map&&map.invalidateSize()},80);
+    $('gpsSummary').hidden=true;$('gpsOverlay').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>{draw();map&&map.resize()},80);
     $('gpsStatus').textContent='Buscando sinal de GPS...';
     timer=setInterval(()=>{if(!paused){elapsed=(Date.now()-startedAt)/1000;render();saveProgress();
       if(Date.now()-lastNotify>15000){lastNotify=Date.now();notifyActivity('running')}}},500);
-    watchId=navigator.geolocation.watchPosition(pos=>{
-      if(paused)return;
-      const p={lat:pos.coords.latitude,lon:pos.coords.longitude,acc:pos.coords.accuracy};
-      if(p.acc>250){$('gpsStatus').textContent='Sinal fraco, aguardando precisão...';return}
-      const last=points[points.length-1];
-      if(last){const d=haversine(last,p);if(d<3)return;if(d>200){points.push(p);return}distanceM+=d}
-      points.push(p);samples.push({t:elapsed,d:distanceM});$('gpsStatus').textContent='Registrando... precisão de '+Math.round(p.acc)+' m'+(navigator.onLine?'':' · sem internet, salvando neste aparelho');saveProgress();render();
-    },err=>{$('gpsStatus').textContent=err.code===1?'Permita o acesso à localização para registrar com GPS.':'Não foi possível obter o GPS agora.'},{enableHighAccuracy:true,maximumAge:1000,timeout:20000});
+    smoothed=null;lastFixAt=0;
+    watchId=navigator.geolocation.watchPosition(pos=>{if(!paused)processFix(pos)
+    },err=>{$('gpsStatus').textContent=err.code===1?'Permita o acesso à localização para registrar com GPS.':'Não foi possível obter o GPS agora.'},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
   });
   $('gpsPause').addEventListener('click',()=>{paused=!paused;$('gpsPause').textContent=paused?'Continuar':'Pausar';
     if(paused){elapsed=(Date.now()-startedAt)/1000;$('gpsStatus').textContent='Pausado.';saveProgress(true);notifyActivity('paused')}
@@ -2209,7 +2232,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     $('gpsSummary').hidden=false;
     saveProgress(true);
     refreshShare();
-    if(points.length>1&&map)map.fitBounds(line.getBounds(),{padding:[40,40]});
+    if(points.length>1)fitRoute();
   });
   // Salva direto quando há internet e login. Sem internet (ou se o
   // envio falhar), a atividade entra na fila guardada no aparelho e
@@ -2269,7 +2292,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     $('gpsRecover').hidden=true;
     const wasFinished=!!recovered.finished;pending=recovered.pending||null;recovered=null;
     $('gpsOverlay').hidden=false;document.body.style.overflow='hidden';lock();requestNotifyPermission();
-    setTimeout(()=>{draw();map&&map.invalidateSize()},80);
+    setTimeout(()=>{draw();map&&map.resize()},80);
     render();
     if(wasFinished&&pending){
       $('gpsTitle').value=pending.title;
@@ -2279,7 +2302,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
       $('sumPaceLabel').textContent=mode==='ciclismo'?'Velocidade média':'Ritmo /km';
       $('sumStatus').textContent='Atividade recuperada neste aparelho.';routeVideo=null;renderSplits();renderBpmSummary();
       $('gpsSummary').hidden=false;refreshShare();
-      if(points.length>1&&map)map.fitBounds(line.getBounds(),{padding:[40,40]});
+      if(points.length>1)fitRoute();
       return;
     }
     pending=null;
@@ -2289,16 +2312,9 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     startedAt=Date.now()-elapsed*1000;
     timer=setInterval(()=>{if(!paused){elapsed=(Date.now()-startedAt)/1000;render();saveProgress();
       if(Date.now()-lastNotify>15000){lastNotify=Date.now();notifyActivity('running')}}},500);
-    watchId=navigator.geolocation.watchPosition(pos=>{
-      if(paused)return;
-      const pt={lat:pos.coords.latitude,lon:pos.coords.longitude,acc:pos.coords.accuracy};
-      if(pt.acc>250){$('gpsStatus').textContent='Sinal fraco, aguardando precisão...';return}
-      const last=points[points.length-1];
-      if(last){const d=haversine(last,pt);if(d<3)return;if(d>200){points.push(pt);saveProgress();return}distanceM+=d}
-      points.push(pt);samples.push({t:elapsed,d:distanceM});
-      $('gpsStatus').textContent='Registrando... precisão de '+Math.round(pt.acc)+' m'+(navigator.onLine?'':' · sem internet, salvando neste aparelho');
-      saveProgress();render();
-    },err=>{$('gpsStatus').textContent=err.code===1?'Permita o acesso à localização para registrar com GPS.':'Não foi possível obter o GPS agora.'},{enableHighAccuracy:true,maximumAge:1000,timeout:20000});
+    smoothed=points[points.length-1]||null;lastFixAt=0;
+    watchId=navigator.geolocation.watchPosition(pos=>{if(!paused)processFix(pos)
+    },err=>{$('gpsStatus').textContent=err.code===1?'Permita o acesso à localização para registrar com GPS.':'Não foi possível obter o GPS agora.'},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
     notifyActivity(paused?'paused':'running');
   });
   updatePendingNotice();
