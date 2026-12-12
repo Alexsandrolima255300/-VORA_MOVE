@@ -303,9 +303,45 @@ html.anim .rv.in{opacity:1;transform:none}
 @media(max-width:900px){.avora-skeleton-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.avora-skeleton-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.avora-skeleton-line{animation:none!important}}
+
+/* Login líquido ÁVORA (preview) */
+.modal-backdrop.open .modal{animation:avoraLiquidIn .55s cubic-bezier(.22,1.4,.36,1) both}
+@keyframes avoraLiquidIn{0%{opacity:0;transform:translateY(26px) scale(.96);border-radius:46% 54% 52% 48%/38% 42% 58% 62%}55%{opacity:1;transform:translateY(-4px) scale(1.01);border-radius:30px 38px 26px 34px}100%{opacity:1;transform:none;border-radius:22px}}
+.modal .close{z-index:3}
+.auth-hero{position:relative;overflow:hidden;border:1px solid #b7ff0033;border-radius:18px;background:radial-gradient(120% 160% at 85% 0%,#b7ff0026 0%,transparent 55%),linear-gradient(145deg,#101410,#080a09);padding:18px 18px 14px;margin-bottom:6px}
+.auth-hero .auth-logo{height:34px;width:auto;display:block;position:relative;z-index:2}
+.auth-hero .auth-logo path{fill:#CBFC40}
+.auth-hero .eyebrow{position:relative;z-index:2;margin-top:12px}
+.auth-hero h2{position:relative;z-index:2}
+.auth-hero p{position:relative;z-index:2;margin:0}
+.auth-orb{position:absolute;border-radius:50%;pointer-events:none;z-index:1}
+.auth-orb-a{width:92px;height:92px;right:-24px;top:-30px;background:radial-gradient(circle at 32% 28%,#eaffb0 0%,#CBFC40 38%,#5f7a00 100%);opacity:.9;animation:avoraOrbFloat 5.5s ease-in-out infinite}
+.auth-orb-b{width:44px;height:44px;right:64px;top:44px;background:radial-gradient(circle at 32% 28%,#ffffff 0%,#CBFC40 45%,#466000 100%);opacity:.75;animation:avoraOrbFloat 4.2s ease-in-out -1.4s infinite}
+.auth-orb-c{width:20px;height:20px;right:26px;bottom:16px;background:radial-gradient(circle at 32% 28%,#eaffb0,#CBFC40 60%,#466000);opacity:.8;animation:avoraOrbFloat 3.6s ease-in-out -.7s infinite}
+@keyframes avoraOrbFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.05,.95)}}
+.auth-route{position:absolute;left:0;right:0;bottom:0;width:100%;height:44px;z-index:1;opacity:.55;pointer-events:none}
+.auth-route path{fill:none;stroke:#CBFC40;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:340;stroke-dashoffset:340;animation:avoraRouteDraw 2.6s cubic-bezier(.22,1,.36,1) .25s forwards}
+@keyframes avoraRouteDraw{to{stroke-dashoffset:0}}
+.auth-tabs{position:relative;isolation:isolate;background:#080a09;border:1px solid var(--line);border-radius:999px;padding:5px;gap:0}
+.auth-tabs::before{content:"";position:absolute;z-index:0;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:linear-gradient(120deg,#CBFC40,#B7FF00);box-shadow:0 6px 20px #b7ff0040;transition:transform .5s cubic-bezier(.34,1.45,.4,1);transform:translateX(0) scaleX(1)}
+.auth-tabs[data-mode="signin"]::before{transform:translateX(100%) scaleX(1)}
+.auth-tab{position:relative;z-index:1;border:0;background:transparent;transition:color .3s,transform .18s}
+.auth-tab.active{background:transparent;border-color:transparent;color:var(--black)}
+.auth-tab:active{transform:scale(.96)}
+.auth-panel{animation:avoraPanelFromLeft .45s cubic-bezier(.22,1,.36,1) both}
+#modal[data-auth-mode="signin"] .auth-panel{animation-name:avoraPanelFromRight}
+@keyframes avoraPanelFromLeft{from{opacity:0;transform:translateX(-26px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes avoraPanelFromRight{from{opacity:0;transform:translateX(26px) scale(.985)}to{opacity:1;transform:none}}
+.auth-form input{transition:border-color .25s,box-shadow .25s,transform .25s}
+.auth-form input:focus{transform:translateY(-1px)}
+.auth-google{transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s}
+.auth-google:hover{transform:translateY(-2px);box-shadow:0 10px 24px #00000055}
+.auth-google:active{transform:scale(.98)}
+@media(max-width:560px){.auth-hero{padding:15px 15px 12px}.auth-hero .auth-logo{height:28px}.auth-orb-a{width:70px;height:70px}.auth-tab{min-height:46px}}
+@media(prefers-reduced-motion:reduce){.modal-backdrop.open .modal,.auth-orb,.auth-route path,.auth-panel{animation:none!important}.auth-route path{stroke-dashoffset:0}.auth-tabs::before,.auth-tab,.auth-form input,.auth-google{transition:none!important}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://avora-azure-six.vercel.app/#organizacao","name":"ÁVORA","slogan":"Faça parte desse movimento!","url":"https://avora-azure-six.vercel.app/","logo":"https://avora-azure-six.vercel.app/favicon.svg","description":"Comunidade de corrida, caminhada e ciclismo começando em Uberaba-MG.","areaServed":{"@type":"City","name":"Uberaba"},"sameAs":["https://www.instagram.com/avora_move/"]},{"@type":"WebSite","@id":"https://avora-azure-six.vercel.app/#site","name":"ÁVORA — Comunidade em Movimento","url":"https://avora-azure-six.vercel.app/","inLanguage":"pt-BR","publisher":{"@id":"https://avora-azure-six.vercel.app/#organizacao"},"description":"Grupos, eventos e registro de atividade com GPS para corrida, caminhada e ciclismo em Uberaba-MG."}]}</script>
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
 <style>#gpsMap .maplibregl-ctrl-attrib{font-size:9px;background:rgba(8,10,9,.55);color:#a3aaa2}#gpsMap .maplibregl-ctrl-attrib a{color:#c4cbc3}.avora-gps-dot{width:20px;height:20px;border-radius:50%;background:#CBFC40;border:4px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.55)}</style>
 </head>
 <body>
@@ -682,8 +718,8 @@ html.anim .rv.in{opacity:1;transform:none}
 <button class="nav-item" data-page="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Perfil</span></button>
 <button class="nav-item" data-page="evolucao"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg><span>Evolução</span></button>
 <button class="nav-item admin-nav" id="adminNavItem" data-page="adm" hidden><svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg><span>ADM</span></button></div></nav>
-<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><button class="close" id="closeModal" aria-label="Fechar">×</button><div class="eyebrow">Sua jornada começa aqui</div><h2 id="modalTitle">Entre para o ÁVORA.</h2><p id="authIntro">Crie sua conta ou entre para acompanhar sua comunidade.</p>
-<div class="auth-tabs"><button type="button" class="auth-tab active" data-auth-tab="signup">Criar conta</button><button type="button" class="auth-tab" data-auth-tab="signin">Entrar</button></div>
+<div class="modal-backdrop" id="modal" data-auth-mode="signup" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><button class="close" id="closeModal" aria-label="Fechar">×</button><div class="auth-hero"><span class="auth-orb auth-orb-a" aria-hidden="true"></span><span class="auth-orb auth-orb-b" aria-hidden="true"></span><span class="auth-orb auth-orb-c" aria-hidden="true"></span><svg class="auth-route" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path d="M-6 38 C70 8 130 44 200 24 S330 4 406 26"/></svg><svg class="auth-logo" viewBox="0 0 101 66" role="img" aria-label="ÁVORA"><path d="M0 65.6 L20.5 0 L37.2 0 L59 65.6 L44 65.6 L28.8 18 L15 65.6 Z M41.6 2.4 L56.6 2.4 L71.2 47 L86 2.4 L101 2.4 L79 65.6 L63.5 65.6 Z"/></svg><div class="eyebrow">Sua jornada começa aqui</div><h2 id="modalTitle">Entre para o ÁVORA.</h2><p id="authIntro">Crie sua conta ou entre para acompanhar sua comunidade.</p></div>
+<div class="auth-tabs" data-mode="signup"><button type="button" class="auth-tab active" data-auth-tab="signup">Criar conta</button><button type="button" class="auth-tab" data-auth-tab="signin">Entrar</button></div>
 <div id="authSignup" class="auth-panel"><form class="auth-form" id="signupForm"><label>Nome<input id="signupName" type="text" autocomplete="name" maxlength="80" placeholder="Como podemos te chamar?" required></label><label>E-mail<input id="signupEmail" type="email" autocomplete="email" placeholder="seu@email.com" required></label><label>Senha<input id="signupPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo de 8 caracteres" required></label><label>Confirmar senha<input id="signupConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="Digite a senha novamente" required></label><button class="pill auth-submit" type="submit">Criar minha conta</button></form></div>
 <div id="authSignin" class="auth-panel" hidden><form class="auth-form" id="signinForm"><label>E-mail<input id="signinEmail" type="email" autocomplete="email" placeholder="seu@email.com" required></label><label>Senha<input id="signinPassword" type="password" autocomplete="current-password" placeholder="Sua senha" required></label><button class="pill auth-submit" type="submit">Entrar</button></form><div class="auth-links"><button type="button" class="auth-link" id="showForgot">Esqueci minha senha</button></div></div>
 <label class="age-consent"><input type="checkbox" id="ageConsent"><span>Declaro que tenho 18 anos ou mais, ou que uso o ÁVORA com consentimento do meu responsável legal, e aceito os <button type="button" data-legal="terms">Termos de Uso</button> e a <button type="button" data-legal="privacy">Política de Privacidade</button>.</span></label><div class="auth-divider">ou continue com</div><button type="button" class="auth-google" id="googleSignIn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.95 46.98 31.78 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.44-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 43.62 14.62 48 24 48z"/></svg>Entrar com Google</button>
@@ -750,11 +786,20 @@ window.addEventListener('unhandledrejection',function(ev){
   window.avoraReportError('promise',ev&&ev.reason);
 });
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <script>
 const AVORA_SUPABASE_URL='https://hpkbftyqqagqifcndtcl.supabase.co';
 const AVORA_SUPABASE_KEY='sb_publishable_xJRhEyTCyBOrPNjDm18pEQ_ZVmS2Nnv';
-const avoraSupabase=window.supabase.createClient(AVORA_SUPABASE_URL,AVORA_SUPABASE_KEY);
+/* Timeout: se o Supabase/rede travar, aborta em 15s em vez de ficar carregando pra sempre. */
+function avoraFetchTimeout(url,options){
+  options=options||{};
+  if(options.signal||typeof AbortController==='undefined')return fetch(url,options);
+  const ctrl=new AbortController();
+  const timer=setTimeout(()=>ctrl.abort(),15000);
+  return fetch(url,Object.assign({},options,{signal:ctrl.signal}))
+    .finally(()=>clearTimeout(timer));
+}
+const avoraSupabase=window.supabase.createClient(AVORA_SUPABASE_URL,AVORA_SUPABASE_KEY,{global:{fetch:avoraFetchTimeout}});
 
 /* Medição de visitas anônima (tabela page_views, SQL em
    supabase/page-views-setup.sql): página, origem, UTM resumida e
@@ -873,7 +918,7 @@ routeFromLocation();
 function openModal(){document.getElementById('modal').classList.add('open');showAuthPanel('signup');refreshAuthUi()}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
 document.getElementById('createAccount').addEventListener('click',openModal);document.getElementById('closeModal').addEventListener('click',closeModal);document.getElementById('closeAuth').addEventListener('click',closeModal);document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
-function showAuthPanel(mode){document.querySelectorAll('[data-auth-tab]').forEach(b=>b.classList.toggle('active',b.dataset.authTab===mode));document.getElementById('authSignup').hidden=mode!=='signup';document.getElementById('authSignin').hidden=mode!=='signin';document.getElementById('authIntro').textContent=mode==='signup'?'Crie sua conta para começar a fazer parte da comunidade.':'Acesse sua conta para continuar no ÁVORA';document.getElementById('backToSignIn').hidden=true;setAuthMessage('')}
+function showAuthPanel(mode){document.getElementById('modal').dataset.authMode=mode;const tabs=document.querySelector('.auth-tabs');if(tabs)tabs.dataset.mode=mode;document.querySelectorAll('[data-auth-tab]').forEach(b=>{const on=b.dataset.authTab===mode;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false')});document.getElementById('authSignup').hidden=mode!=='signup';document.getElementById('authSignin').hidden=mode!=='signin';document.getElementById('authIntro').textContent=mode==='signup'?'Crie sua conta para começar a fazer parte da comunidade.':'Acesse sua conta para continuar no ÁVORA';document.getElementById('backToSignIn').hidden=true;setAuthMessage('')}
 document.querySelectorAll('[data-auth-tab]').forEach(b=>b.addEventListener('click',()=>showAuthPanel(b.dataset.authTab)));
 function setAuthMessage(message,isError=false){const el=document.getElementById('authMessage');el.textContent=message;el.style.color=isError?'#ff9b8f':'var(--green)'}
 
@@ -1092,13 +1137,20 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     return card;
   }
 
-  async function loadApprovedStories() {
+  const STORIES_PAGE = 12;
+  let storiesOffset = 0, storiesLoading = false;
+  async function loadApprovedStories(more = false) {
+    if (storiesLoading) return;
+    storiesLoading = true;
     const container = byId('approvedStories');
+    if (!more) storiesOffset = 0;
     const { data, error } = await avoraSupabase.from('community_posts')
       .select('id,title,content,modality,author_name,image_path,created_at')
       .eq('status', 'approved').eq('is_published', true)
-      .order('created_at', { ascending: false }).limit(30);
-    container.replaceChildren();
+      .order('created_at', { ascending: false })
+      .range(storiesOffset, storiesOffset + STORIES_PAGE - 1);
+    storiesLoading = false;
+    if (!more) container.replaceChildren();
     if (error) {
       const msg = document.createElement('p');
       msg.className = 'story-empty';
@@ -1106,14 +1158,23 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
       container.appendChild(msg);
       return;
     }
-    if (!data?.length) {
+    if (!data?.length && !more) {
       const msg = document.createElement('p');
       msg.className = 'story-empty';
       msg.textContent = 'As primeiras histórias aprovadas aparecerão aqui.';
       container.appendChild(msg);
       return;
     }
-    data.forEach(story => container.appendChild(makeStoryCard(story)));
+    container.querySelector('[data-load-more-stories]')?.remove();
+    (data || []).forEach(story => container.appendChild(makeStoryCard(story)));
+    storiesOffset += (data || []).length;
+    if ((data || []).length === STORIES_PAGE) {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'pill'; btn.dataset.loadMoreStories = '1';
+      btn.textContent = 'Carregar mais histórias';
+      btn.addEventListener('click', () => loadApprovedStories(true));
+      container.appendChild(btn);
+    }
   }
 
   async function loadPendingStories(user) {
@@ -1323,7 +1384,11 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
  async function syncPublicProfile(){const v=profile.visibility||{};const isPublic=visibilityKeys.some(key=>v[key]==='public');if(!isPublic){const {error}=await avoraSupabase.from('public_profiles').delete().eq('id',member.id);if(error)throw error;return}const row={id:member.id,display_name:v.display_name==='public'?profile.display_name:null,bio:v.bio==='public'?profile.bio:null,city:v.city==='public'?profile.city:null,modalities:v.modalities==='public'?profile.modalities:null,interests:v.interests==='public'?profile.interests:null,avatar_path:v.avatar==='public'?profile.avatar_path:null,public_posts_count:v.participation==='public'?participation.posts:null,public_groups_count:v.participation==='public'?participation.groups:null,activities_count:v.journey==='public'?activitySummary.activities_count:null,total_distance_km:v.journey==='public'?Number(Number(activitySummary.total_distance_km||0).toFixed(2)):null,updated_at:new Date().toISOString()};const {error}=await avoraSupabase.from('public_profiles').upsert(row,{onConflict:'id'});if(error)throw error}
  async function loadProfile(){if(loading)return;loading=true;try{member=await currentUser();if(!member){$('profileGuest').hidden=false;$('profileApp').hidden=true;$('evolutionGuest').hidden=false;$('evolutionApp').hidden=true;return}profile=await ensureProfile(member);$('profileGuest').hidden=true;$('profileApp').hidden=false;$('evolutionGuest').hidden=true;$('evolutionApp').hidden=false;renderProfile();await Promise.all([loadParticipation(),loadActivities()]);await syncPublicProfile();message('')}catch(error){console.error('Erro ao carregar perfil do ÁVORA',error);window.avoraReportError('perfil',error);const actList=$('profileActivityList');if(actList&&actList.querySelector('[data-avora-skeleton]'))actList.innerHTML='<p class="profile-help">Não foi possível carregar suas atividades agora. Confira sua conexão e tente de novo em instantes.</p>';message('Não foi possível carregar ou sincronizar seu perfil agora. Tente novamente.',true)}finally{loading=false}}
  async function saveProfile(){if(!member||!profile)return;const button=$('profileSaveButton');button.disabled=true;button.textContent='Salvando...';message('');const visibility={};visibilityKeys.forEach(key=>{visibility[key]=document.querySelector('[data-visibility="'+key+'"]')?.value==='public'?'public':'private'});const payload={id:member.id,display_name:$('profileName').value.trim(),city:$('profileCity').value.trim(),bio:$('profileBio').value.trim(),modalities:selected('profileModalities'),interests:selected('profileInterests'),visibility,avatar_path:profile.avatar_path||null,updated_at:new Date().toISOString()};if(!payload.display_name){button.disabled=false;button.textContent='Salvar meu perfil';return message('Informe um nome para o perfil.',true)}const {data,error}=await avoraSupabase.from('profiles').upsert(payload,{onConflict:'id'}).select('*').single();button.disabled=false;button.textContent='Salvar meu perfil';if(error){console.error(error);return message('Não foi possível salvar. Confira sua conexão e tente novamente.',true)}profile=data;renderProfile();try{await syncPublicProfile()}catch(syncError){console.error(syncError);return message('Seu perfil foi salvo, mas não conseguimos atualizar a prévia pública. Tente salvar novamente.',true)}$('profileSaveHint').textContent='Perfil salvo com sucesso.';renderProfile();$('profileForm').hidden=true;$('profileSavedSummary').hidden=false;message('Seu perfil foi atualizado.')}
- async function uploadAvatar(){if(!member||!profile)return;const file=$('profileAvatarFile').files?.[0];if(!file)return message('Escolha uma imagem antes de enviar.',true);if(!['image/jpeg','image/png','image/webp'].includes(file.type))return message('Use uma imagem JPG, PNG ou WEBP.',true);if(file.size>3*1024*1024)return message('A imagem deve ter no máximo 3 MB.',true);const button=$('profileUploadButton');button.disabled=true;button.textContent='Enviando...';const path=member.id+'/avatar';const {error:uploadError}=await avoraSupabase.storage.from('avora-avatars').upload(path,file,{upsert:true,contentType:file.type,cacheControl:'3600'});if(uploadError){button.disabled=false;button.textContent='Enviar foto';console.error(uploadError);return message('Não foi possível enviar a foto. Tente novamente.',true)}const {data,error}=await avoraSupabase.from('profiles').update({avatar_path:path,updated_at:new Date().toISOString()}).eq('id',member.id).select('*').single();button.disabled=false;button.textContent='Enviar foto';if(error)return message('A foto foi enviada, mas não conseguimos atualizar o perfil.',true);profile=data;await showAvatar(path);try{await syncPublicProfile()}catch(e){console.error(e);return message('Foto salva, mas não foi possível atualizar a visibilidade pública.',true)}$('profileAvatarFile').value='';message('Foto do perfil atualizada.')}
+ async function uploadAvatar(){if(!member||!profile)return;const file=$('profileAvatarFile').files?.[0];if(!file)return message('Escolha uma imagem antes de enviar.',true);if(!['image/jpeg','image/png','image/webp'].includes(file.type))return message('Use uma imagem JPG, PNG ou WEBP.',true);if(file.size>3*1024*1024)return message('A imagem deve ter no máximo 3 MB.',true);const button=$('profileUploadButton');button.disabled=true;button.textContent='Enviando...';const path=member.id+'/avatar';
+/* Sem EXIF/GPS: redesenha a foto num canvas (max 512px) e sobe JPEG novo, sem metadados da camera. */
+let cleanFile=file;
+try{const bmp=await createImageBitmap(file);const scale=Math.min(1,512/Math.max(bmp.width,bmp.height));const cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(bmp.width*scale));cv.height=Math.max(1,Math.round(bmp.height*scale));cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.85));if(blob)cleanFile=new File([blob],'avatar.jpg',{type:'image/jpeg'});}catch(e){console.warn('Nao foi possivel limpar a foto',e)}
+const {error:uploadError}=await avoraSupabase.storage.from('avora-avatars').upload(path,cleanFile,{upsert:true,contentType:cleanFile.type,cacheControl:'3600'});if(uploadError){button.disabled=false;button.textContent='Enviar foto';console.error(uploadError);return message('Não foi possível enviar a foto. Tente novamente.',true)}const {data,error}=await avoraSupabase.from('profiles').update({avatar_path:path,updated_at:new Date().toISOString()}).eq('id',member.id).select('*').single();button.disabled=false;button.textContent='Enviar foto';if(error)return message('A foto foi enviada, mas não conseguimos atualizar o perfil.',true);profile=data;await showAvatar(path);try{await syncPublicProfile()}catch(e){console.error(e);return message('Foto salva, mas não foi possível atualizar a visibilidade pública.',true)}$('profileAvatarFile').value='';message('Foto do perfil atualizada.')}
  async function removeAvatar(){if(!member||!profile?.avatar_path)return;const path=profile.avatar_path;const {error:removeError}=await avoraSupabase.storage.from('avora-avatars').remove([path]);if(removeError)return message('Não foi possível remover a foto.',true);const {data,error}=await avoraSupabase.from('profiles').update({avatar_path:null,updated_at:new Date().toISOString()}).eq('id',member.id).select('*').single();if(error)return message('A foto foi removida do armazenamento, mas o perfil não foi atualizado.',true);profile=data;await showAvatar(null);try{await syncPublicProfile()}catch(e){console.error(e);return message('Foto removida, mas não foi possível atualizar a prévia pública.',true)}message('Foto removida.')}
 
  async function deleteActivity(id){if(!member)return;const {error}=await avoraSupabase.from('profile_activities').delete().eq('id',id).eq('user_id',member.id);if(error)return message('Não foi possível excluir a atividade.',true);await loadActivities();try{await syncPublicProfile()}catch(e){console.error(e);return message('Atividade removida, mas não conseguimos atualizar o resumo público.',true)}message('Atividade removida do seu histórico.')}
@@ -1402,16 +1467,29 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     document.querySelectorAll('[data-join]').forEach(b=>b.addEventListener('click',()=>toggleJoin(b)));
     refreshMembers();
   }
-  async function load(){
+  const GROUPS_PAGE=24; let groupsOffset=0,groupsHasMore=false;
+  async function load(more){
     const listEl=$g('groupsList');
     if(listEl&&!groups.length)listEl.innerHTML=window.avoraSkeletonHtml('Carregando grupos...');
+    if(!more){groupsOffset=0;groups=[];}
     try{
       const {data,error}=await avoraSupabase.from('activity_groups')
         .select('id,name,modality,city,description,is_public,created_at')
-        .eq('is_public',true).order('created_at',{ascending:false}).limit(60);
-      if(error)throw error; groups=data||[];
-    }catch(e){console.warn('Não foi possível carregar grupos',e);window.avoraReportError('grupos',e);if(listEl)listEl.innerHTML='<p class="groups-empty">Não foi possível carregar os grupos agora. Confira sua conexão e tente de novo em instantes.</p>';return;}
+        .eq('is_public',true).order('created_at',{ascending:false})
+        .range(groupsOffset,groupsOffset+GROUPS_PAGE-1);
+      if(error)throw error;
+      groups=groups.concat(data||[]);
+      groupsOffset+= (data||[]).length;
+      groupsHasMore=(data||[]).length===GROUPS_PAGE;
+    }catch(e){console.warn('Não foi possível carregar grupos',e);window.avoraReportError('grupos',e);if(listEl&&!groups.length)listEl.innerHTML='<p class="groups-empty">Não foi possível carregar os grupos agora. Confira sua conexão e tente de novo em instantes.</p>';return;}
     render();
+    if(groupsHasMore&&listEl){
+      const btn=document.createElement('button');
+      btn.type='button';btn.className='pill';btn.textContent='Carregar mais grupos';
+      btn.style.marginTop='16px';
+      btn.addEventListener('click',()=>load(true));
+      listEl.appendChild(btn);
+    }
   }
   document.querySelectorAll('[data-group-filter]').forEach(b=>b.addEventListener('click',()=>{
     document.querySelectorAll('[data-group-filter]').forEach(x=>x.classList.toggle('active',x===b));
@@ -1762,7 +1840,7 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
     <button type="button" id="gpsSummaryDiscard" style="width:100%;margin-top:10px;padding:13px;border-radius:999px;background:transparent;color:#fff;border:1px solid #64705f;font-weight:800;cursor:pointer">Descartar</button>
   </div>
 </div>
-<script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous"></script>
 <script>
 (() => {
   const $=id=>document.getElementById(id);

@@ -5,5 +5,20 @@
     { "source": "/perfil", "destination": "/index.html" },
     { "source": "/evolucao", "destination": "/index.html" },
     { "source": "/admin", "destination": "/index.html" }
+  ],
+  "redirects": [
+    { "source": "/supabase/:path*", "destination": "/", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Permissions-Policy", "value": "geolocation=(self), bluetooth=(self), camera=(), microphone=(), payment=()" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https:; connect-src 'self' https://hpkbftyqqagqifcndtcl.supabase.co wss://hpkbftyqqagqifcndtcl.supabase.co https://tiles.openfreemap.org https://server.arcgisonline.com; worker-src 'self' blob:; media-src 'self' blob:; font-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'" }
+      ]
+    }
   ]
 }
