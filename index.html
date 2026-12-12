@@ -303,6 +303,42 @@ html.anim .rv.in{opacity:1;transform:none}
 @media(max-width:900px){.avora-skeleton-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.avora-skeleton-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.avora-skeleton-line{animation:none!important}}
+
+/* Login líquido ÁVORA (preview) */
+.modal-backdrop.open .modal{animation:avoraLiquidIn .55s cubic-bezier(.22,1.4,.36,1) both}
+@keyframes avoraLiquidIn{0%{opacity:0;transform:translateY(26px) scale(.96);border-radius:46% 54% 52% 48%/38% 42% 58% 62%}55%{opacity:1;transform:translateY(-4px) scale(1.01);border-radius:30px 38px 26px 34px}100%{opacity:1;transform:none;border-radius:22px}}
+.modal .close{z-index:3}
+.auth-hero{position:relative;overflow:hidden;border:1px solid #b7ff0033;border-radius:18px;background:radial-gradient(120% 160% at 85% 0%,#b7ff0026 0%,transparent 55%),linear-gradient(145deg,#101410,#080a09);padding:18px 18px 14px;margin-bottom:6px}
+.auth-hero .auth-logo{height:34px;width:auto;display:block;position:relative;z-index:2}
+.auth-hero .auth-logo path{fill:#CBFC40}
+.auth-hero .eyebrow{position:relative;z-index:2;margin-top:12px}
+.auth-hero h2{position:relative;z-index:2}
+.auth-hero p{position:relative;z-index:2;margin:0}
+.auth-orb{position:absolute;border-radius:50%;pointer-events:none;z-index:1}
+.auth-orb-a{width:92px;height:92px;right:-24px;top:-30px;background:radial-gradient(circle at 32% 28%,#eaffb0 0%,#CBFC40 38%,#5f7a00 100%);opacity:.9;animation:avoraOrbFloat 5.5s ease-in-out infinite}
+.auth-orb-b{width:44px;height:44px;right:64px;top:44px;background:radial-gradient(circle at 32% 28%,#ffffff 0%,#CBFC40 45%,#466000 100%);opacity:.75;animation:avoraOrbFloat 4.2s ease-in-out -1.4s infinite}
+.auth-orb-c{width:20px;height:20px;right:26px;bottom:16px;background:radial-gradient(circle at 32% 28%,#eaffb0,#CBFC40 60%,#466000);opacity:.8;animation:avoraOrbFloat 3.6s ease-in-out -.7s infinite}
+@keyframes avoraOrbFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.05,.95)}}
+.auth-route{position:absolute;left:0;right:0;bottom:0;width:100%;height:44px;z-index:1;opacity:.55;pointer-events:none}
+.auth-route path{fill:none;stroke:#CBFC40;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:340;stroke-dashoffset:340;animation:avoraRouteDraw 2.6s cubic-bezier(.22,1,.36,1) .25s forwards}
+@keyframes avoraRouteDraw{to{stroke-dashoffset:0}}
+.auth-tabs{position:relative;isolation:isolate;background:#080a09;border:1px solid var(--line);border-radius:999px;padding:5px;gap:0}
+.auth-tabs::before{content:"";position:absolute;z-index:0;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:linear-gradient(120deg,#CBFC40,#B7FF00);box-shadow:0 6px 20px #b7ff0040;transition:transform .5s cubic-bezier(.34,1.45,.4,1);transform:translateX(0) scaleX(1)}
+.auth-tabs[data-mode="signin"]::before{transform:translateX(100%) scaleX(1)}
+.auth-tab{position:relative;z-index:1;border:0;background:transparent;transition:color .3s,transform .18s}
+.auth-tab.active{background:transparent;border-color:transparent;color:var(--black)}
+.auth-tab:active{transform:scale(.96)}
+.auth-panel{animation:avoraPanelFromLeft .45s cubic-bezier(.22,1,.36,1) both}
+#modal[data-auth-mode="signin"] .auth-panel{animation-name:avoraPanelFromRight}
+@keyframes avoraPanelFromLeft{from{opacity:0;transform:translateX(-26px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes avoraPanelFromRight{from{opacity:0;transform:translateX(26px) scale(.985)}to{opacity:1;transform:none}}
+.auth-form input{transition:border-color .25s,box-shadow .25s,transform .25s}
+.auth-form input:focus{transform:translateY(-1px)}
+.auth-google{transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s}
+.auth-google:hover{transform:translateY(-2px);box-shadow:0 10px 24px #00000055}
+.auth-google:active{transform:scale(.98)}
+@media(max-width:560px){.auth-hero{padding:15px 15px 12px}.auth-hero .auth-logo{height:28px}.auth-orb-a{width:70px;height:70px}.auth-tab{min-height:46px}}
+@media(prefers-reduced-motion:reduce){.modal-backdrop.open .modal,.auth-orb,.auth-route path,.auth-panel{animation:none!important}.auth-route path{stroke-dashoffset:0}.auth-tabs::before,.auth-tab,.auth-form input,.auth-google{transition:none!important}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://avora-azure-six.vercel.app/#organizacao","name":"ÁVORA","slogan":"Faça parte desse movimento!","url":"https://avora-azure-six.vercel.app/","logo":"https://avora-azure-six.vercel.app/favicon.svg","description":"Comunidade de corrida, caminhada e ciclismo começando em Uberaba-MG.","areaServed":{"@type":"City","name":"Uberaba"},"sameAs":["https://www.instagram.com/avora_move/"]},{"@type":"WebSite","@id":"https://avora-azure-six.vercel.app/#site","name":"ÁVORA — Comunidade em Movimento","url":"https://avora-azure-six.vercel.app/","inLanguage":"pt-BR","publisher":{"@id":"https://avora-azure-six.vercel.app/#organizacao"},"description":"Grupos, eventos e registro de atividade com GPS para corrida, caminhada e ciclismo em Uberaba-MG."}]}</script>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
@@ -682,8 +718,8 @@ html.anim .rv.in{opacity:1;transform:none}
 <button class="nav-item" data-page="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Perfil</span></button>
 <button class="nav-item" data-page="evolucao"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg><span>Evolução</span></button>
 <button class="nav-item admin-nav" id="adminNavItem" data-page="adm" hidden><svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg><span>ADM</span></button></div></nav>
-<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><button class="close" id="closeModal" aria-label="Fechar">×</button><div class="eyebrow">Sua jornada começa aqui</div><h2 id="modalTitle">Entre para o ÁVORA.</h2><p id="authIntro">Crie sua conta ou entre para acompanhar sua comunidade.</p>
-<div class="auth-tabs"><button type="button" class="auth-tab active" data-auth-tab="signup">Criar conta</button><button type="button" class="auth-tab" data-auth-tab="signin">Entrar</button></div>
+<div class="modal-backdrop" id="modal" data-auth-mode="signup" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><button class="close" id="closeModal" aria-label="Fechar">×</button><div class="auth-hero"><span class="auth-orb auth-orb-a" aria-hidden="true"></span><span class="auth-orb auth-orb-b" aria-hidden="true"></span><span class="auth-orb auth-orb-c" aria-hidden="true"></span><svg class="auth-route" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path d="M-6 38 C70 8 130 44 200 24 S330 4 406 26"/></svg><svg class="auth-logo" viewBox="0 0 101 66" role="img" aria-label="ÁVORA"><path d="M0 65.6 L20.5 0 L37.2 0 L59 65.6 L44 65.6 L28.8 18 L15 65.6 Z M41.6 2.4 L56.6 2.4 L71.2 47 L86 2.4 L101 2.4 L79 65.6 L63.5 65.6 Z"/></svg><div class="eyebrow">Sua jornada começa aqui</div><h2 id="modalTitle">Entre para o ÁVORA.</h2><p id="authIntro">Crie sua conta ou entre para acompanhar sua comunidade.</p></div>
+<div class="auth-tabs" data-mode="signup"><button type="button" class="auth-tab active" data-auth-tab="signup">Criar conta</button><button type="button" class="auth-tab" data-auth-tab="signin">Entrar</button></div>
 <div id="authSignup" class="auth-panel"><form class="auth-form" id="signupForm"><label>Nome<input id="signupName" type="text" autocomplete="name" maxlength="80" placeholder="Como podemos te chamar?" required></label><label>E-mail<input id="signupEmail" type="email" autocomplete="email" placeholder="seu@email.com" required></label><label>Senha<input id="signupPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo de 8 caracteres" required></label><label>Confirmar senha<input id="signupConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="Digite a senha novamente" required></label><button class="pill auth-submit" type="submit">Criar minha conta</button></form></div>
 <div id="authSignin" class="auth-panel" hidden><form class="auth-form" id="signinForm"><label>E-mail<input id="signinEmail" type="email" autocomplete="email" placeholder="seu@email.com" required></label><label>Senha<input id="signinPassword" type="password" autocomplete="current-password" placeholder="Sua senha" required></label><button class="pill auth-submit" type="submit">Entrar</button></form><div class="auth-links"><button type="button" class="auth-link" id="showForgot">Esqueci minha senha</button></div></div>
 <label class="age-consent"><input type="checkbox" id="ageConsent"><span>Declaro que tenho 18 anos ou mais, ou que uso o ÁVORA com consentimento do meu responsável legal, e aceito os <button type="button" data-legal="terms">Termos de Uso</button> e a <button type="button" data-legal="privacy">Política de Privacidade</button>.</span></label><div class="auth-divider">ou continue com</div><button type="button" class="auth-google" id="googleSignIn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.95 46.98 31.78 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.44-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 43.62 14.62 48 24 48z"/></svg>Entrar com Google</button>
@@ -882,7 +918,7 @@ routeFromLocation();
 function openModal(){document.getElementById('modal').classList.add('open');showAuthPanel('signup');refreshAuthUi()}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
 document.getElementById('createAccount').addEventListener('click',openModal);document.getElementById('closeModal').addEventListener('click',closeModal);document.getElementById('closeAuth').addEventListener('click',closeModal);document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
-function showAuthPanel(mode){document.querySelectorAll('[data-auth-tab]').forEach(b=>b.classList.toggle('active',b.dataset.authTab===mode));document.getElementById('authSignup').hidden=mode!=='signup';document.getElementById('authSignin').hidden=mode!=='signin';document.getElementById('authIntro').textContent=mode==='signup'?'Crie sua conta para começar a fazer parte da comunidade.':'Acesse sua conta para continuar no ÁVORA';document.getElementById('backToSignIn').hidden=true;setAuthMessage('')}
+function showAuthPanel(mode){document.getElementById('modal').dataset.authMode=mode;const tabs=document.querySelector('.auth-tabs');if(tabs)tabs.dataset.mode=mode;document.querySelectorAll('[data-auth-tab]').forEach(b=>{const on=b.dataset.authTab===mode;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false')});document.getElementById('authSignup').hidden=mode!=='signup';document.getElementById('authSignin').hidden=mode!=='signin';document.getElementById('authIntro').textContent=mode==='signup'?'Crie sua conta para começar a fazer parte da comunidade.':'Acesse sua conta para continuar no ÁVORA';document.getElementById('backToSignIn').hidden=true;setAuthMessage('')}
 document.querySelectorAll('[data-auth-tab]').forEach(b=>b.addEventListener('click',()=>showAuthPanel(b.dataset.authTab)));
 function setAuthMessage(message,isError=false){const el=document.getElementById('authMessage');el.textContent=message;el.style.color=isError?'#ff9b8f':'var(--green)'}
 
