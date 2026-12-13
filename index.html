@@ -1708,8 +1708,12 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
   let deferred=null;
   const btn=document.createElement('button');
   btn.id='installAppBtn'; btn.type='button'; btn.textContent='Instalar app ÁVORA'; btn.hidden=true;
-  btn.style.cssText='position:fixed;right:16px;bottom:92px;z-index:90;background:#CBFC40;color:#080A09;border:0;border-radius:999px;padding:12px 18px;font-weight:900;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer';
+  btn.style.cssText='position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:40;background:#CBFC40;color:#080A09;border:0;border-radius:999px;padding:12px 18px;font-weight:900;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer;transition:bottom .25s ease';
   document.body.appendChild(btn);
+  // Nunca tampar o Aceitar da barra de termos/privacidade: sobe acima dela quando aberta
+  const legalBar=document.getElementById('entryLegalBar');
+  const placeInstall=()=>{const open=legalBar&&legalBar.classList.contains('show');btn.style.bottom=open?`calc(${Math.ceil(legalBar.getBoundingClientRect().height)}px + 96px + env(safe-area-inset-bottom))`:'calc(92px + env(safe-area-inset-bottom))'};
+  if(legalBar){new MutationObserver(placeInstall).observe(legalBar,{attributes:true,attributeFilter:['class']});addEventListener('resize',placeInstall);placeInstall()}
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;btn.hidden=false});
   btn.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;btn.hidden=true});
   addEventListener('appinstalled',()=>{btn.hidden=true});
