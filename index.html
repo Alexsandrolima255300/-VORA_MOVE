@@ -13,12 +13,14 @@
 <link rel="icon" type="image/png" sizes="128x128" href="/icon.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any">
 <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="apple-touch-icon" type="image/png" sizes="128x128" href="/icon.png">
 
 <meta name="description" content="ÁVORA é a comunidade de corrida, caminhada e ciclismo em Uberaba-MG: encontre grupos, eventos e treinos, registre sua atividade com GPS e se mova junto.">
 <meta name="keywords" content="corrida Uberaba, caminhada Uberaba, ciclismo Uberaba, grupo de corrida, eventos de corrida, comunidade esportiva, ÁVORA">
 <meta name="author" content="ÁVORA">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="geo.region" content="BR-MG">
+<meta name="geo.placename" content="Uberaba">
 <link rel="canonical" href="https://avora-azure-six.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -26,17 +28,25 @@
 <meta property="og:title" content="ÁVORA | Corrida, caminhada e ciclismo em Uberaba-MG">
 <meta property="og:description" content="Comunidade em movimento: grupos, eventos e GPS para corrida, caminhada e ciclismo em Uberaba-MG. Faça parte desse movimento!">
 <meta property="og:url" content="https://avora-azure-six.vercel.app/">
-<meta property="og:image" content="https://avora-azure-six.vercel.app/favicon.svg">
+<meta property="og:image" content="https://avora-azure-six.vercel.app/icon.png">
+<meta property="og:image:secure_url" content="https://avora-azure-six.vercel.app/icon.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="128">
+<meta property="og:image:height" content="128">
 <meta property="og:image:alt" content="Logo oficial do ÁVORA: símbolo AV verde-limão sobre fundo preto">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="ÁVORA | Corrida, caminhada e ciclismo em Uberaba-MG">
 <meta name="twitter:description" content="Comunidade em movimento: grupos, eventos e GPS para corrida, caminhada e ciclismo em Uberaba-MG.">
-<meta name="twitter:image" content="https://avora-azure-six.vercel.app/favicon.svg">
+<meta name="twitter:image" content="https://avora-azure-six.vercel.app/icon.png">
 <meta name="twitter:image:alt" content="Logo oficial do ÁVORA: símbolo AV verde-limão sobre fundo preto">
 <title>ÁVORA | Corrida, caminhada e ciclismo em Uberaba-MG</title>
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://hpkbftyqqagqifcndtcl.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://sportbro.com.br">
+<link rel="dns-prefetch" href="https://photos.fotop.com">
+<link rel="dns-prefetch" href="https://www.wosbrasil.com.br">
+<link rel="dns-prefetch" href="https://tiles.openfreemap.org">
 <style>
 :root{--black:#080A09;--graphite:#191E1A;--green:#B7FF00;--white:#F3F5F2;--muted:#A3AAA2;--line:#303730}
 *{box-sizing:border-box}img{max-width:100%}html,body{overflow-x:hidden}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:var(--white);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:0}button{font:inherit}
@@ -75,6 +85,7 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
 @media(max-width:560px){.event-card{grid-template-columns:66px minmax(0,1fr)}.event-image{grid-column:1/-1;min-height:0;height:auto;aspect-ratio:4/3}.event-image img{min-height:0}.event-date{grid-column:1;grid-row:2}.event-info{grid-column:2;grid-row:2}}
 
 
+.faq-list{display:grid;gap:12px;margin-top:26px}.faq-item{background:var(--graphite);border:1px solid var(--line);border-radius:16px;padding:4px 20px}.faq-item summary{cursor:pointer;font-weight:800;padding:16px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}.faq-item summary::-webkit-details-marker{display:none}.faq-item summary:after{content:'+';color:var(--green);font-size:1.3rem;font-weight:900;line-height:1}.faq-item[open] summary:after{content:'\2212'}.faq-item p{color:var(--muted);line-height:1.65;margin:0 0 18px}.faq-item a,.card-link{color:var(--green);font-weight:750;text-decoration:none;border-bottom:1px solid #b7ff0060}.faq-item a:hover,.card-link:hover{border-bottom-color:var(--green)}.card-link{display:inline-block;margin-top:14px;font-size:.88rem}.footer-nav{display:flex;justify-content:center;gap:10px 22px;flex-wrap:wrap;margin-top:14px}.footer-nav a{color:#c4cbc3;text-decoration:none;font-weight:700;font-size:.85rem}.footer-nav a:hover{color:var(--green)}
 .legal-links{display:flex;justify-content:center;gap:10px 18px;flex-wrap:wrap;margin:16px auto 0;max-width:850px}
 .legal-links button{border:0;background:none;color:#b7ff00;text-decoration:underline;text-underline-offset:3px;font-size:.78rem;cursor:pointer;padding:4px}
 .legal-overlay{position:fixed;inset:0;background:#000d;z-index:60;display:none;place-items:center;padding:18px}
@@ -304,7 +315,126 @@ html.anim .rv.in{opacity:1;transform:none}
 @media(max-width:640px){.avora-skeleton-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.avora-skeleton-line{animation:none!important}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://avora-azure-six.vercel.app/#organizacao","name":"ÁVORA","slogan":"Faça parte desse movimento!","url":"https://avora-azure-six.vercel.app/","logo":"https://avora-azure-six.vercel.app/favicon.svg","description":"Comunidade de corrida, caminhada e ciclismo começando em Uberaba-MG.","areaServed":{"@type":"City","name":"Uberaba"},"sameAs":["https://www.instagram.com/avora_move/"]},{"@type":"WebSite","@id":"https://avora-azure-six.vercel.app/#site","name":"ÁVORA — Comunidade em Movimento","url":"https://avora-azure-six.vercel.app/","inLanguage":"pt-BR","publisher":{"@id":"https://avora-azure-six.vercel.app/#organizacao"},"description":"Grupos, eventos e registro de atividade com GPS para corrida, caminhada e ciclismo em Uberaba-MG."}]}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://avora-azure-six.vercel.app/#organizacao",
+      "name": "ÁVORA",
+      "slogan": "Faça parte desse movimento!",
+      "url": "https://avora-azure-six.vercel.app/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://avora-azure-six.vercel.app/icon.png",
+        "width": 128,
+        "height": 128
+      },
+      "image": "https://avora-azure-six.vercel.app/icon.png",
+      "description": "Comunidade de corrida, caminhada e ciclismo começando em Uberaba-MG.",
+      "areaServed": {
+        "@type": "City",
+        "name": "Uberaba"
+      },
+      "sameAs": [
+        "https://www.instagram.com/avora_move/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://avora-azure-six.vercel.app/#site",
+      "name": "ÁVORA — Comunidade em Movimento",
+      "url": "https://avora-azure-six.vercel.app/",
+      "inLanguage": "pt-BR",
+      "publisher": {
+        "@id": "https://avora-azure-six.vercel.app/#organizacao"
+      },
+      "description": "Grupos, eventos e registro de atividade com GPS para corrida, caminhada e ciclismo em Uberaba-MG."
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://avora-azure-six.vercel.app/#pagina-inicial",
+      "url": "https://avora-azure-six.vercel.app/",
+      "name": "ÁVORA | Corrida, caminhada e ciclismo em Uberaba-MG",
+      "description": "ÁVORA é a comunidade de corrida, caminhada e ciclismo em Uberaba-MG: encontre grupos, eventos e treinos, registre sua atividade com GPS e se mova junto.",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@id": "https://avora-azure-six.vercel.app/#site"
+      },
+      "about": {
+        "@id": "https://avora-azure-six.vercel.app/#organizacao"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://avora-azure-six.vercel.app/icon.png",
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://avora-azure-six.vercel.app/#perguntas-frequentes",
+      "url": "https://avora-azure-six.vercel.app/#perguntas-frequentes",
+      "name": "Perguntas frequentes sobre o ÁVORA",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@id": "https://avora-azure-six.vercel.app/#site"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "O que é o ÁVORA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O ÁVORA é uma comunidade de corrida, caminhada e ciclismo que está começando em Uberaba-MG. Nela você encontra grupos, eventos e encontros, registra sua atividade com GPS e acompanha sua evolução."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quem pode participar: só quem já corre ou pedala?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. O ÁVORA é para iniciantes e para quem já pratica, em todos os ritmos. Não importa de onde você começa: caminhada, corrida leve ou pedal, existe um lugar para você nesse movimento."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como encontro eventos de corrida, caminhada e ciclismo em Uberaba?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Na página de Eventos do ÁVORA você vê provas e eventos de corrida, caminhada e ciclismo em Uberaba e região, com data, local e modalidade. Datas e inscrições devem ser confirmados diretamente com os organizadores."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como funcionam os grupos e encontros?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Na Comunidade você encontra grupos públicos de corrida, caminhada e ciclismo, pode entrar em um grupo, criar o seu e participar de treinos e encontros confirmando presença com “Vou participar”."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como registro minha corrida, caminhada ou pedal com GPS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Na página Evolução, inicie o registro da modalidade e acompanhe distância, tempo e ritmo no mapa. Ao terminar, pare e salve a atividade para ver no seu histórico e compartilhar a imagem do percurso."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Preciso instalar aplicativo para usar o ÁVORA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não precisa baixar de loja de aplicativos. O ÁVORA funciona no navegador e pode ser adicionado à tela inicial do celular como app instalável (PWA), inclusive abrindo sem internet depois da primeira abertura com conexão."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css">
 <style>#gpsMap .maplibregl-ctrl-attrib{font-size:9px;background:rgba(8,10,9,.55);color:#a3aaa2}#gpsMap .maplibregl-ctrl-attrib a{color:#c4cbc3}.avora-gps-dot{width:20px;height:20px;border-radius:50%;background:#CBFC40;border:4px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.55)}</style>
 </head>
@@ -332,11 +462,19 @@ html.anim .rv.in{opacity:1;transform:none}
 <section class="section" id="about">
 <div class="section-head"><div><div class="eyebrow">O que nos move</div><h2>Mais do que praticar esporte.</h2></div><p class="section-intro">Queremos aproximar pessoas, dar visibilidade às iniciativas locais e tornar mais fácil encontrar seu próximo movimento.</p></div>
 <div class="cards">
-<article class="card"><div class="card-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Eventos</h3><p>Encontre corridas, caminhadas, pedais e encontros em um só lugar.</p></article>
-<article class="card"><div class="card-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Conexões</h3><p>Conheça grupos e pessoas que compartilham a vontade de se movimentar.</p></article>
-<article class="card"><div class="card-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></div><h3>Histórias</h3><p>Iniciantes, grupos e atletas: cada jornada e conquista merece espaço.</p></article>
+<article class="card"><div class="card-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Eventos</h3><p>Encontre corridas, caminhadas, pedais e encontros em um só lugar.</p><a class="card-link" href="/eventos" data-route="eventos">Ver eventos em Uberaba e região</a></article>
+<article class="card"><div class="card-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Conexões</h3><p>Conheça grupos e pessoas que compartilham a vontade de se movimentar.</p><a class="card-link" href="/comunidade" data-route="comunidade">Conhecer grupos e a comunidade</a></article>
+<article class="card"><div class="card-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></div><h3>Histórias</h3><p>Iniciantes, grupos e atletas: cada jornada e conquista merece espaço.</p><a class="card-link" href="/evolucao" data-route="evolucao">Registrar atividade com GPS</a></article>
 </div></section>
 <div class="community-band"><div><div class="eyebrow">Todo começo importa</div><h2>Não importa de onde você começa.</h2><p>Existe um lugar para você nesse movimento. O ÁVORA está no início e queremos construir essa comunidade ouvindo quem vive o esporte.</p><div class="tag-row"><span class="tag">Corrida</span><span class="tag">Caminhada</span><span class="tag">Ciclismo</span></div></div><button class="pill" onclick="showPage('comunidade')">Conheça a comunidade</button></div>
+<section class="section" id="perguntas-frequentes" aria-labelledby="faq-title"><div class="section-head"><div><div class="eyebrow">Perguntas frequentes</div><h2 id="faq-title">Corrida, caminhada e ciclismo em Uberaba: tire suas dúvidas.</h2></div><p class="section-intro">O que é o ÁVORA, quem pode participar, onde encontrar eventos e grupos e como registrar sua atividade com GPS.</p></div><div class="faq-list">
+<details class="faq-item" open><summary>O que é o ÁVORA?</summary><p>O ÁVORA é uma comunidade de corrida, caminhada e ciclismo que está começando em Uberaba-MG. Nela você encontra grupos, eventos e encontros, registra sua atividade com GPS e acompanha sua evolução.</p></details>
+<details class="faq-item"><summary>Quem pode participar: só quem já corre ou pedala?</summary><p>Não. O ÁVORA é para iniciantes e para quem já pratica, em todos os ritmos. Não importa de onde você começa: caminhada, corrida leve ou pedal, existe um lugar para você nesse movimento.</p></details>
+<details class="faq-item"><summary>Como encontro eventos de corrida, caminhada e ciclismo em Uberaba?</summary><p>Na página de <a href="/eventos" data-route="eventos">Eventos</a> do ÁVORA você vê provas e eventos de corrida, caminhada e ciclismo em Uberaba e região, com data, local e modalidade. Datas e inscrições devem ser confirmados diretamente com os organizadores.</p></details>
+<details class="faq-item"><summary>Como funcionam os grupos e encontros?</summary><p>Na <a href="/comunidade" data-route="comunidade">Comunidade</a> você encontra grupos públicos de corrida, caminhada e ciclismo, pode entrar em um grupo, criar o seu e participar de treinos e encontros confirmando presença com “Vou participar”.</p></details>
+<details class="faq-item"><summary>Como registro minha corrida, caminhada ou pedal com GPS?</summary><p>Na página <a href="/evolucao" data-route="evolucao">Evolução</a>, inicie o registro da modalidade e acompanhe distância, tempo e ritmo no mapa. Ao terminar, pare e salve a atividade para ver no seu histórico e compartilhar a imagem do percurso.</p></details>
+<details class="faq-item"><summary>Preciso instalar aplicativo para usar o ÁVORA?</summary><p>Não precisa baixar de loja de aplicativos. O ÁVORA funciona no navegador e pode ser adicionado à tela inicial do celular como app instalável (PWA), inclusive abrindo sem internet depois da primeira abertura com conexão.</p></details>
+</div></section>
 </section>
 <section class="page" id="page-eventos">
 <div class="eyebrow">Calendário esportivo · Uberaba e região</div>
@@ -667,6 +805,7 @@ html.anim .rv.in{opacity:1;transform:none}
 </main>
 <footer>
   <div>ÁVORA · Comunidade em Movimento · Começando por Uberaba-MG</div>
+  <nav class="footer-nav" aria-label="Páginas do ÁVORA"><a href="/" data-route="inicio">Início</a><a href="/eventos" data-route="eventos">Eventos de corrida, caminhada e ciclismo</a><a href="/comunidade" data-route="comunidade">Grupos e comunidade</a><a href="/evolucao" data-route="evolucao">Evolução e GPS</a><a href="/#perguntas-frequentes">Perguntas frequentes</a></nav>
   <div class="legal-links">
     <button type="button" data-legal="terms">Termos de Uso</button>
     <button type="button" data-legal="privacy">Privacidade e LGPD</button>
@@ -863,11 +1002,11 @@ refreshAuthUi();
 <script>
 const routeConfig={inicio:{path:'/',title:'ÁVORA — Comunidade em Movimento',description:'O movimento é melhor quando é junto. Conecte-se por meio da corrida, caminhada e ciclismo em Uberaba e região.'},eventos:{path:'/eventos',title:'Eventos | ÁVORA',description:'Encontre corridas, caminhadas e eventos de ciclismo em Uberaba e região.'},comunidade:{path:'/comunidade',title:'Comunidade | ÁVORA',description:'Conheça pessoas, grupos e histórias de quem vive o movimento com o ÁVORA.'},perfil:{path:'/perfil',title:'Perfil | ÁVORA',description:'Monte seu perfil no ÁVORA e escolha o que deseja compartilhar.'},evolucao:{path:'/evolucao',title:'Minha evolução | ÁVORA',description:'Registre suas atividades e acompanhe sua própria evolução, sem rankings.'},adm:{path:'/admin',title:'Painel administrativo | ÁVORA',description:'Área administrativa restrita.'}};
 const pageByPath=Object.fromEntries(Object.entries(routeConfig).map(([key,value])=>[value.path,key]));
-function applyRouteMeta(name){const config=routeConfig[name]||routeConfig.inicio;document.title=config.title;const desc=document.querySelector('meta[name="description"]');if(desc)desc.content=config.description;const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href='https://avora-azure-six.vercel.app'+config.path;const robots=document.querySelector('meta[name="robots"]');if(robots)robots.content=name==='adm'?'noindex,nofollow':'index,follow';const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.content=config.title;const ogDesc=document.querySelector('meta[property="og:description"]');if(ogDesc)ogDesc.content=config.description;const ogUrl=document.querySelector('meta[property="og:url"]');if(ogUrl)ogUrl.content='https://avora-azure-six.vercel.app'+config.path;const twTitle=document.querySelector('meta[name="twitter:title"]');if(twTitle)twTitle.content=config.title;const twDesc=document.querySelector('meta[name="twitter:description"]');if(twDesc)twDesc.content=config.description}
+function applyRouteMeta(name){const config=routeConfig[name]||routeConfig.inicio;document.title=config.title;const desc=document.querySelector('meta[name="description"]');if(desc)desc.content=config.description;const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href='https://avora-azure-six.vercel.app'+config.path;const robots=document.querySelector('meta[name="robots"]');if(robots)robots.content=name==='adm'?'noindex,nofollow':'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1';const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.content=config.title;const ogDesc=document.querySelector('meta[property="og:description"]');if(ogDesc)ogDesc.content=config.description;const ogUrl=document.querySelector('meta[property="og:url"]');if(ogUrl)ogUrl.content='https://avora-azure-six.vercel.app'+config.path;const twTitle=document.querySelector('meta[name="twitter:title"]');if(twTitle)twTitle.content=config.title;const twDesc=document.querySelector('meta[name="twitter:description"]');if(twDesc)twDesc.content=config.description}
 function showPage(name,options={}){if(!routeConfig[name])name='inicio';if(name==='adm'){const admPage=document.getElementById('page-adm');if(admPage)admPage.style.visibility='hidden';avoraSupabase.auth.getUser().then(({data:{user},error})=>{if(error||user?.app_metadata?.role!=='admin'){showPage('inicio');return}if(admPage?.classList.contains('active'))admPage.style.visibility='visible'}).catch(()=>showPage('inicio'))}document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const page=document.getElementById('page-'+name);if(page)page.classList.add('active');document.querySelectorAll('.nav-item,.desktop-nav a').forEach(b=>{const active=b.dataset.page===name||b.dataset.route===name;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});applyRouteMeta(name);if(window.avoraTrackPageView)window.avoraTrackPageView(routeConfig[name].path);if(!options.fromHistory){const url=routeConfig[name].path+(name==='eventos'&&location.search?location.search:'');if(location.pathname!==routeConfig[name].path)history.pushState({page:name},'',url)}window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(name==='eventos'&&window.avoraApplyEventQuery)window.avoraApplyEventQuery()}
 function routeFromLocation(){showPage(pageByPath[location.pathname]||'inicio',{fromHistory:true})}
 document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-document.querySelectorAll('.desktop-nav a[data-route]').forEach(a=>a.addEventListener('click',event=>{event.preventDefault();showPage(a.dataset.route)}));
+document.querySelectorAll('a[data-route]').forEach(a=>a.addEventListener('click',event=>{event.preventDefault();showPage(a.dataset.route)}));
 window.addEventListener('popstate',routeFromLocation);
 routeFromLocation();
 function openModal(){document.getElementById('modal').classList.add('open');showAuthPanel('signup');refreshAuthUi()}
