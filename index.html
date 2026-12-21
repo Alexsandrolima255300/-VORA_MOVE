@@ -112,6 +112,21 @@ footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;colo
  .entry-legal-bar .entry-actions button{flex:0 0 auto;padding:7px 11px}
  body.cookie-consent-open{padding-bottom:calc(var(--entry-legal-height,132px) + 104px + env(safe-area-inset-bottom));scroll-padding-bottom:calc(var(--entry-legal-height,132px) + 104px + env(safe-area-inset-bottom))}
 }
+/* Ao rolar, o aviso de privacidade vira pílula compacta no canto e para de cobrir cards; tocar nela reabre o aviso completo. */
+.entry-legal-bar{transition:max-width .25s ease,padding .25s ease,border-radius .25s ease}
+.entry-legal-bar .entry-mini{display:none;color:#b7ff00;font-size:.75rem;font-weight:800;letter-spacing:.04em}
+.entry-legal-bar.minimized{left:auto;right:16px;max-width:none;padding:9px 14px;border-radius:999px;cursor:pointer}
+.entry-legal-bar.minimized p,.entry-legal-bar.minimized .entry-links,.entry-legal-bar.minimized .entry-actions{display:none}
+.entry-legal-bar.minimized .entry-mini{display:inline-flex}
+@media(max-width:720px){.entry-legal-bar.minimized{left:auto;right:8px;bottom:calc(84px + env(safe-area-inset-bottom))}}
+/* Cards de evento: foto do evento em destaque e data bem maior. */
+.event-card{grid-template-columns:260px 112px minmax(0,1fr)}
+.event-image{height:260px;min-height:260px}
+.event-image img{object-fit:cover}
+.event-date{min-height:150px}
+.event-date strong{font-size:3.2rem}
+.event-date span{font-size:1rem}
+@media(max-width:560px){.event-card{grid-template-columns:96px minmax(0,1fr)}.event-image{aspect-ratio:16/9}.event-date{min-height:118px}.event-date strong{font-size:2.5rem}.event-date span{font-size:.92rem}}
 
 
 
@@ -723,6 +738,7 @@ html.anim .rv.in{opacity:1;transform:none}
  </article>
 </div>
 <div class="entry-legal-bar" id="entryLegalBar" role="region" aria-label="Preferências de privacidade" aria-live="polite">
+ <span class="entry-mini" aria-hidden="true">Privacidade</span>
  <p><strong>Privacidade:</strong> usamos armazenamento necessário para lembrar suas escolhas. Não usamos cookies de publicidade; a medição de visitas é anônima, sem identificar você.</p>
  <div class="entry-links"><button type="button" data-legal="cookies">Política de Cookies e Privacidade</button></div>
  <div class="entry-actions"><button type="button" class="entry-accept" id="entryAccept">Aceitar</button><button type="button" id="entryReject">Rejeitar opcionais</button></div>
@@ -945,8 +961,12 @@ let entryTermsActive=false;
 const LEGAL_ACCEPT_KEY='avora_legal_terms_accepted_v1';
 function hasAcceptedLegalTerms(){try{return localStorage.getItem(LEGAL_ACCEPT_KEY)==='accepted'}catch(e){return false}}
 function syncEntryLegalSpace(){const bar=document.getElementById('entryLegalBar');if(bar.classList.contains('show'))document.documentElement.style.setProperty('--entry-legal-height',bar.offsetHeight+'px')}
-function showEntryTerms(){document.getElementById('entryLegalBar').classList.add('show');document.body.classList.add('cookie-consent-open');requestAnimationFrame(syncEntryLegalSpace)}
-function finishEntryTerms(){document.getElementById('entryLegalBar').classList.remove('show');document.body.classList.remove('cookie-consent-open');document.documentElement.style.removeProperty('--entry-legal-height')}
+let entryLegalPinned=false;
+function syncEntryLegalMinimize(){const bar=document.getElementById('entryLegalBar');if(!bar.classList.contains('show'))return;bar.classList.toggle('minimized',!entryLegalPinned&&window.scrollY>240);syncEntryLegalSpace()}
+function showEntryTerms(){document.getElementById('entryLegalBar').classList.add('show');document.body.classList.add('cookie-consent-open');requestAnimationFrame(syncEntryLegalMinimize)}
+function finishEntryTerms(){const bar=document.getElementById('entryLegalBar');bar.classList.remove('show','minimized');entryLegalPinned=false;document.body.classList.remove('cookie-consent-open');document.documentElement.style.removeProperty('--entry-legal-height')}
+window.addEventListener('scroll',syncEntryLegalMinimize,{passive:true});
+document.getElementById('entryLegalBar').addEventListener('click',event=>{const bar=document.getElementById('entryLegalBar');if(bar.classList.contains('minimized')&&!event.target.closest('button')){entryLegalPinned=true;bar.classList.remove('minimized');syncEntryLegalSpace()}});
 window.addEventListener('resize',syncEntryLegalSpace);
 function acceptEntryTerms(){try{localStorage.setItem(LEGAL_ACCEPT_KEY,'accepted')}catch(e){}saveCookieChoice('accepted');finishEntryTerms()}
 document.querySelectorAll('[data-legal]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('legalBody').innerHTML=legalTexts[b.dataset.legal];document.getElementById('legalOverlay').classList.add('open')}));
@@ -1373,9 +1393,13 @@ document.getElementById('rejectCookies').addEventListener('click',()=>saveCookie
   const year=/2027/.test(title+' '+detail)?2027:2026,clock=detail.match(/(?:às\s*)?(\d{1,2})h(\d{2})?/i);
   return new Date(year,month,day,clock?Number(clock[1]):23,clock&&clock[2]?Number(clock[2]):clock?0:59);
  }
+ const nextEventTime=Math.min(...cards.map(card=>eventDate(card).getTime()).filter(time=>time>=now.getTime()));
  cards.forEach(card=>{
   const date=eventDate(card);card.dataset.eventDate=date.toISOString();
-  const meta=card.querySelector('.event-meta'),existingStatus=card.querySelector('.event-status');let dateStatus=existingStatus&&existingStatus.textContent.trim()==='PRÓXIMO EVENTO'?existingStatus:null;if(!dateStatus&&meta){dateStatus=document.createElement('span');dateStatus.className='event-status event-status-muted';meta.append(dateStatus)}if(dateStatus){const isPast=date<now;dateStatus.textContent=isPast?'EVENTO PASSADO':'PRÓXIMO EVENTO';dateStatus.classList.toggle('event-status-muted',isPast)}
+  const meta=card.querySelector('.event-meta'),existingStatus=card.querySelector('.event-status');
+  if(date<now||date.getTime()===nextEventTime){
+   let dateStatus=existingStatus&&existingStatus.textContent.trim()==='PRÓXIMO EVENTO'?existingStatus:null;if(!dateStatus&&meta){dateStatus=document.createElement('span');dateStatus.className='event-status event-status-muted';meta.append(dateStatus)}if(dateStatus){const isPast=date<now;dateStatus.textContent=isPast?'EVENTO PASSADO':'PRÓXIMO EVENTO';dateStatus.classList.toggle('event-status-muted',isPast)}
+  }else if(existingStatus&&existingStatus.textContent.trim()==='PRÓXIMO EVENTO'){existingStatus.remove()}
   const heading=card.querySelector('h2'),external=card.querySelector('.event-link');
   if(heading&&external){external.setAttribute('aria-label','Abrir site externo do organizador: '+heading.textContent);if(!external.dataset.externalLabel){const label=document.createElement('small');label.textContent=' · Site externo';const arrow=external.querySelector('span');external.insertBefore(label,arrow||null);external.dataset.externalLabel='true'}if(heading&&!heading.querySelector('a')){const a=document.createElement('a');a.href=external.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=heading.textContent;heading.textContent='';heading.append(a)}}
   const image=card.querySelector('.event-image'),img=image?.querySelector('img');
